@@ -3,8 +3,8 @@ title: Tesla Optimus
 type: entity
 subtype: robot
 created: 2026-05-08
-updated: 2026-11-08
-sources: 1
+updated: 2026-11-22
+sources: 2
 tags: [optimus, tesla, humanoid, bipedal, closed-development]
 status: stub
 ---
@@ -26,6 +26,9 @@ status: stub
 
 Tesla's Q3 2026 Update says production began on high-volume lines at Fremont. It gives no rate, unit count, price or external sale date, and does not name the hardware version ([Tesla North, quoting Tesla](../sources/tesla-q3-2026-optimus-report.md)).
 
+> [!note] Secondary figures, not confirmed by Tesla's own update
+> A [Motley Fool column](../sources/motley-fool-agility-aglt-debut.md) (2026-11-18) says Tesla "plans to produce a million Optimus robots in 2027 and start selling them to external customers by the end of the year," at **$20,000–$30,000** after ramp. It cites no source, and the Q3 2026 Update above gave none of these numbers. Treat them as aspirations as reported by a third party.
+
 ## Related
 - Tesla — manufacturer.
 - [Atlas](atlas.md) / [Figure](figure.md) / [Unitree H1](unitree-h1.md) / [Apptronik Apollo](apptronik-apollo.md) — humanoid competitors.
@@ -33,7 +36,8 @@ Tesla's Q3 2026 Update says production began on high-volume lines at Fremont. It
 - [Newton + OpenUSD substrate convergence](../syntheses/simulators/newton-openusd-substrate-convergence.md) — flags Tesla Optimus as an example of closed industry stack outside the open agentic-robotics movement.
 
 ## Mentioned in
-- *(no source pages directly cite Optimus; entity built from general knowledge)*
+- [Tesla Q3 2026 Optimus report](../sources/tesla-q3-2026-optimus-report.md) — production status
+- [Motley Fool on Agility's market debut](../sources/motley-fool-agility-aglt-debut.md) — Optimus as the price and scale threat to [Agility](agility-robotics.md); unsourced volume and price figures
 
 ## Open questions / TBD
 - **No primary source ingested.** Tesla AI day presentations + Investor day materials would anchor specs and capabilities claims.

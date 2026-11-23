@@ -2,8 +2,8 @@
 title: The Robot AI industry — structure, capital, and the gap between the two
 type: synthesis
 created: 2026-08-29
-updated: 2026-11-08
-tags: [industry, physical-ai, humanoid, market-structure, capital, automotive, vertical-integration, economics-of-ml, synthesis]
+updated: 2026-11-22
+tags: [agility-robotics, public-markets, industry, physical-ai, humanoid, market-structure, capital, automotive, vertical-integration, economics-of-ml, synthesis]
 ---
 
 # The Robot AI industry — structure, capital, and the gap between the two
@@ -50,9 +50,12 @@ Ordered by how close to the physical robot the value sits.
 | **Platforms** | [Unitree](../../entities/unitree-g1.md), [Figure](../../entities/figure.md), [Apptronik](../../entities/apptronik-apollo.md), [1X](../../entities/1x-neo.md), [AgiBot](../../entities/agibot.md), [Boston Dynamics](../../entities/boston-dynamics.md), [XPENG Robotics](../../entities/xpeng-robotics.md) | Where the capital and the attention are; also where the capability gap bites |
 | **Models** | [Physical Intelligence](../../entities/physical-intelligence.md), [NVIDIA GR00T](../../entities/nvidia-groot.md), [Gemini Robotics](../../entities/gemini-robotics.md), [TRI](../../entities/tri.md) / [Walden](../../entities/walden-robotics.md), [Skild AI](../../entities/skild-ai.md) | The bet that policy generalizes across bodies, making the body a commodity |
 | **Deployment** | [Waymo](../../entities/waymo.md) (~2,500 robotaxis, ~450k weekly trips), Baidu Apollo Go (~11M driverless rides in 2025) ([AI Index](../../sources/stanford-hai-ai-index-2026.md)) | The one part of Physical AI with unambiguous commercial scale — and it is *driving*, not manipulation |
+| **Deployment (manipulation)** | [Agility](../../entities/agility-robotics.md)'s [Digit](../../entities/digit.md) — nine customer facilities "deployed or committed," **65,000+ cumulative hours** in nearly three years, **$361K** of sales in nine months of 2026 ([S-1/A](../../sources/agility-robotics-s-1a-2026-11-16.md)) | The longest humanoid record with filed numbers behind it. Paid, real, and tiny |
 
 > [!note] The most under-remarked line in that table
 > **Autonomous driving is the only layer with proven, large-scale, paid deployment**, and it solved a narrower problem than manipulation: one body, one task, enormous data, no contact. Every humanoid thesis implicitly claims manipulation will follow the same curve. Nothing in this wiki establishes that it will, and the [12.4%](#1-the-number-the-whole-industry-is-priced-against) says it has not yet.
+>
+> **The gap now has a measurement (added 2026-11-22).** Agility's 65,000 hours over three years is the equivalent of about **2.5 robots running continuously**. Waymo operates about 2,500 vehicles. On fleet size alone the best-documented humanoid deployment is roughly **three orders of magnitude** behind robotaxis, and its narrow task (moving totes) is a far smaller slice of manipulation than driving is of driving. The comparison is a derivation from the two sources, and Agility has never published a robot count.
 
 ---
 
@@ -70,6 +73,11 @@ Companies in this industry are making one of four structurally different bets.
 
 > [!note] A fifth candidate: the network (added 2026-09-11)
 > [BitRobot](../../entities/bitrobot.md)'s [whitepaper](../../sources/bitrobot-network-whitepaper.md) starts from the same observation as §2 — data flywheels, evaluation fleets and compute are concentrating in a handful of labs — and proposes to out-aggregate them with a token-paid network of subnets rather than to occupy a layer. Evidence so far is sidewalk-navigation data and one 500-hour humanoid dataset ([HIW-500](../../entities/hiw-500.md)); the evaluation-fleet-for-hire business the whitepaper describes is not yet visible. Filed as a candidate posture, not a fifth column: it has to prove it can pay for contact-rich manipulation data, which is where the four postures above are actually competing.
+
+> [!note] A split inside the first posture: generalist-first and deployment-first (added 2026-11-22)
+> [Agility](../../entities/agility-robotics.md) is vertically integrated on paper: it builds the body, runs its own factory (RoboFab) and says it "owns the physical AI layer" ([S-1/A](../../sources/agility-robotics-s-1a-2026-11-16.md)). But its bet is the opposite of Tesla's and Figure's. They aim at generality and expect deployment to follow. Agility, like [Walden](../../entities/walden-robotics.md), picked **one narrow job, put robots on a customer's floor, and sells safety and uptime**, buying compute and the safety stack from [NVIDIA](../../entities/nvidia-halos.md). Its policy recipe is ordinary (demonstrations plus RL, with teleoperation "when required"); its differentiator is three years of operating data and an NRTL field evaluation.
+>
+> The two sub-postures now have prices. The deployment-first one trades at about **$1.4B** in public markets with filed financials. The generalist-first one was last marked at **$39B** in a private round ([§5](#5-where-the-money-is-coming-from)). That gap is the market's current statement about which is worth more, with the caveat that only one of the two prices has been tested by sellers.
 
 > [!warning] The posture that has already failed once
 > [K-Scale Labs](../../entities/k-scale-labs.md) — open-source humanoid, developer-tier — **shut down in late 2025**. The consumer/prosumer tier has the weakest evidence of any: [Zeroth M1](../../entities/zeroth-m1.md) takes pre-orders on a storefront with 404s on its own company pages and publishes **no accuracy figure for the fall-detection feature it sells for elder safety**; [Sourccey](../../entities/sourccey.md) has no published price. The one genuine exception is [NORI A3](../../entities/nori-a3.md) — priced, shipped, >$300K in six weeks — whose 4 GB [Pi 5](../../entities/raspberry-pi-5.md) cannot run inference onboard, so every unit sold creates someone-else's model-serving cost ([value chain](consumer-robotics-value-chain.md)).
@@ -132,6 +140,20 @@ Four of these five have an **industrial strategic** as an anchor rather than a p
 
 That pattern is the most reliable signal on this page. **The capital is coming disproportionately from people who own the deployment environment**, which is what you would expect in a field where the constraint is not model quality in the abstract but whether the thing works in a specific building. It is also what you would expect if the returns are expected to come from *internal cost reduction* rather than from selling robots — a materially different business than the one the consumer-facing announcements describe.
 
+### The first public-market price (2026-11-22)
+
+Every row above is a private valuation. On 2026-11-05 [Agility Robotics](../../entities/agility-robotics.md) became the first of this cohort to trade publicly, through a SPAC ([release](../../sources/agility-nasdaq-aglt-listing-press-release.md)). Its [S-1/A](../../sources/agility-robotics-s-1a-2026-11-16.md) is the first filed financial statement from a humanoid maker in this wiki, and it sharpens three points made above.
+
+**The strategics pattern holds, and goes further.** Agility's named strategic investors are NVIDIA, **Amazon (8.55%)**, SoftBank, **Schaeffler**, ABICO and **Foxconn**. Schaeffler is also a customer. Part of 2025's revenue was robots sold to one of the company's own investors. And the customer behind the $300M Digit 5 order **received warrants that vest as robots are deployed**. So the owners of the deployment environment are not only funding the company; the order book itself is partly paid for in equity. Check 2 in the next section exists for this reason.
+
+**Public investors were less willing than the headline suggests.** Of "about $465M gross," only **$164.1M came from the SPAC's trust**, which held roughly $414M at its IPO; around 60% of public holders appear to have taken their money back (a derivation; no redemption rate is stated). The rest was a $201M PIPE and $100M of SAFEs. Net proceeds were **$334.1M**.
+
+**The price.** After two weeks the company was worth about **$1.42B** (242.09M shares at $5.85), down from an $11.26 open ([Motley Fool](../../sources/motley-fool-agility-aglt-debut.md), quote widget). Against that: **$361K of sales** in nine months of 2026, **$131.6M of operating cash burn**, and a headline net loss of $458.7M that is mostly non-cash stock compensation. Set it beside Figure at **$39B** and Apptronik at **~$5B**, neither of which has a comparable field record or any filed number.
+
+**The deal price and the market price.** The merger valued Agility at **$2.5B pre-money**, backed by a fairness opinion whose DCF ran from $1.7B to $7.3B on about 7,000 robots deployed by 2030 and a 10% perpetual growth rate after 2040 ([proxy](../../sources/agility-churchill-xi-proxy-prospectus-424b3.md)). Two weeks of trading put it below the bottom of that range. The same document gives the sector's first filed **unit economics**: a humanoid rented at $8,500 a month that costs about $150,000 to build at launch, so each one is cash-negative for roughly a year and a half, with the business case resting on the parts cost falling to $75,000 and then $30,000. Break-even on current operating expense needs on the order of 2,000 robots in service (a derivation). The company had $14.7M of cash at mid-2026; the listing was a rescue as well as a debut.
+
+Two readings are available and the sources cannot separate them. Either public investors price deployment-led humanoids far below what private rounds pay for model-led ones, or the private marks have not yet met a market. A SPAC listing during what the same article calls "elevated interest rates and other macro headwinds" for growth stocks is a noisy instrument, so this is one data point, not a repricing of the sector. The [industrial humanoid forecast](industrial-humanoid-forecast-2026-2028.md) turns Agility's dated commitments into predictions that the quarterly filings will score.
+
 ---
 
 > [!warning] The extreme case
@@ -142,7 +164,7 @@ That pattern is the most reliable signal on this page. **The capital is coming d
 Five checks, each earned from a specific failure documented in this wiki.
 
 1. **Separate announcement from shipment.** Most of the consumer tier is pre-order, deposit, or waitlist ([value chain](consumer-robotics-value-chain.md)).
-2. **Separate equity from purchase order.** BMW–Figure and Mercedes–Apptronik are reported in similar language and are not the same relationship.
+2. **Separate equity from purchase order.** BMW–Figure and Mercedes–Apptronik are reported in similar language and are not the same relationship. And separate a purchase order from an unconditional one: [Agility](../../entities/agility-robotics.md)'s $300M is "subject to contractual milestones, product features and specifications," a condition its secondary coverage dropped.
 3. **Ask for the denominator.** Any success rate without a rollout count is uninterpretable ([success-rate audit](../platforms/vla-success-rate-audit.md)).
 4. **Distinguish teleoperation from autonomy.** AgiBot's ~100 humanoids running up to 17 h/day are **teleoperated** ([AI Index](../../sources/stanford-hai-ai-index-2026.md)); much industry footage does not say which it is showing.
 5. **Prefer primaries over landscape tables.** The AI Index's §2.7 vendor table described [TRI](../../entities/tri.md) as a Japanese teleoperated-logistics company for two months before correcting it to a US research lab doing diffusion policy and large behavior models ([Edition history](../../sources/stanford-hai-ai-index-2026.md#edition-history)). Aggregators are weakest exactly where this page is densest — per-company facts.
@@ -151,7 +173,7 @@ Five checks, each earned from a specific failure documented in this wiki.
 
 ## Open questions
 
-- **No revenue figures anywhere.** Not one company on this page has disclosed robotics revenue in a source this wiki holds. Valuations are priced off capability that the [12.4%](#1-the-number-the-whole-industry-is-priced-against) says is not there yet, and there is no public series that would falsify or confirm the thesis.
+- **One revenue figure now, and it is near zero.** Until 2026-11 no company on this page had disclosed robotics revenue in a source this wiki holds. [Agility's S-1/A](../../sources/agility-robotics-s-1a-2026-11-16.md) gives **$1.74M for nine months of 2025 and $361K for nine months of 2026**, from the humanoid with the longest deployment record. That is one company between product generations, not a sector series, but it is the first public number against which the valuations above can be read, and it will now update quarterly. Full-year 2025 was $1.78M, 87% of it from two customers and most of it from one of the company's own investors ([proxy](../../sources/agility-churchill-xi-proxy-prospectus-424b3.md)). Every other company here remains undisclosed.
 - **Is the Chinese automaker wave a real capability programme or a capital-markets one?** AiMOGA's reported IPO preparation and XPeng's $6.3B robotics valuation suggest at least part of the answer is financing. Unresolved with what is here.
 - **Does cross-embodiment generalization actually commoditize hardware?** The entire model-layer bet depends on it. [π0/π0.6](../../entities/physical-intelligence.md) is the best evidence for; the [stable-worldmodel](../../sources/stable-worldmodel-paper.md) collapse results and the [success-rate audit](../platforms/vla-success-rate-audit.md) are the best evidence that published generalization is over-read.
 - ~~**Skild AI** has no entity page~~ — **filed 2026-08-29** ([Skild AI](../../entities/skild-ai.md)) off the [S1](../../sources/skild-s1-blog.md) ingest. Still no entity pages for most of the Chinese automaker robotics units (AiMOGA, Huilun, BYD's programme), which are named here from trade press and nowhere else in the wiki.

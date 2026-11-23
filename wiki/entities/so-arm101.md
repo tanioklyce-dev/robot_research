@@ -3,8 +3,8 @@ title: SO-ARM101 (SO-ARM100 lineage)
 type: entity
 subtype: robot
 created: 2026-05-10
-updated: 2026-11-16
-sources: 42
+updated: 2026-11-22
+sources: 43
 tags: [so-arm, so-arm100, so-arm101, the-robot-studio, low-cost-arm, open-source, lerobot, leader-follower, teleoperation]
 ---
 
@@ -52,8 +52,9 @@ The leader-follower convention is the dominant data-collection pattern for imita
 
 ## Mentioned in
 
-> [!note] Curated list — **42** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **43** source pages link here; the ones below are those that shaped this page.
 
+- [MakerMods homepage](../sources/makermods-homepage.md) — a retail price point: **$299** for a leader + follower kit, $599 bimanual (2026-11-22)
 
 - [NVIDIA Isaac Teleop and GR00T 1.7 in LeRobot (HF blog)](../sources/nvidia-isaac-teleop-gr00t17-lerobot-blog.md) — the reference platform for NVIDIA's first-party [GR00T](nvidia-groot.md) 1.7 fine-tune walkthrough (50-episode teleop → 20k-step fine-tune → rollout), incl. XR-headset teleop via [Isaac Teleop](nvidia-isaac-teleop.md).
 - [XLeRobot Documentation](../sources/xlerobot-docs.md)

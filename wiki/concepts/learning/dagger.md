@@ -3,7 +3,7 @@ title: DAgger and interactive imitation
 type: concept
 created: 2026-11-16
 updated: 2026-11-16
-sources: 17
+sources: 18
 tags: [dagger, dataset-aggregation, interactive-imitation, hg-dagger, human-gated, covariate-shift, compounding-error, behavior-cloning, teacher-student, policy-distillation, privileged-learning, sim-to-real, data-flywheel, failure-recovery]
 ---
 
@@ -68,4 +68,5 @@ DAgger is no longer one algorithm; it is the default *shape* of a robot-learning
 - [ToyBlocks GitHub](../../sources/allenai-toyblocks-github.md) — TAMPER, DAgger with a planner expert
 - [Train–test gap in world models](../../sources/train-test-gap-world-models-paper.md) — Online World Modeling
 - [RoboTTT](../../sources/robottt-paper.md) — DAgger Distillation in context
+- [MakerMods homepage](../../sources/makermods-homepage.md) — "DAgger mode" sold as a hardware feature: an identical gravity-compensated arm as the leader
 - [π\*0.6](../../sources/pistar06-paper.md) — human-gated DAgger in a value-conditioned VLA loop

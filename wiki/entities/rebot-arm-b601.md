@@ -4,7 +4,7 @@ type: entity
 subtype: robot
 created: 2026-08-27
 updated: 2026-11-16
-sources: 5
+sources: 6
 tags: [rebot-arm, gravity-compensation, torque-control, holoscan, motorbridge, b601-dm, b601-rs, seeed-studio, robot-arm, damiao, robstride, can-bus, open-hardware, lerobot, isaac-sim, groot, jetson-thor]
 ---
 

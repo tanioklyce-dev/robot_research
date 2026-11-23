@@ -3,8 +3,8 @@ title: NVIDIA Halos (for Robotics)
 type: entity
 subtype: product
 created: 2026-07-15
-updated: 2026-10-22
-sources: 12
+updated: 2026-11-22
+sources: 14
 tags: [nvidia-halos, functional-safety, riccardo-mariani, iso-iec-ts-22440, iso-iec-tr-5469, robot-safety, igx, jetson-thor, physical-ai, qnx, holoscan, certification, anab, tuv, outside-in, metropolis]
 ---
 
@@ -60,6 +60,12 @@ NVIDIA now ships **two robot-relevant safety stacks that don't reference each ot
 ## Named robotics integrators (GTC Berlin, 2026-10-21)
 Integrating Halos: **Agile Robots, Agility, Dexory, FORT Robotics, KION** (warehouse). **SICK** is *evaluating* it for dynamic safety beyond fixed zones. Advantech and NexCOBOT are building IGX-based industrial computers. **Reynolds & Moore, Accenture and TÜV SÜD** are named on certification ([release](../sources/nvidia-isaac-platform-gtc-berlin-2026.md)). For Agile's [ONE SN](agile-one-sn.md), NVIDIA says integration is *"planned"* and Agile says it is *"exploring"* it ([Agile](../sources/agile-robots-agile-one-sn-launch.md)). The vendor's partner list is a stronger claim than the partner's own.
 
+## Digit 5 standardises on IGX Thor (2026-11-05)
+
+[Agility](agility-robotics.md)'s listing release says it "recently announced plans to standardize [Digit](digit.md) 5's onboard compute on NVIDIA IGX Thor and expand its integration of NVIDIA Halos safety technology," alongside a separate safety partnership with FORT Robotics ([release](../sources/agility-nasdaq-aglt-listing-press-release.md)). The release ties Halos to a commercial claim, "cooperatively safe" operation near people, on which more than $300M of conditional orders depend. It names no standard and no certification date.
+
+Agility's [S-1/A](../sources/agility-robotics-s-1a-2026-11-16.md) (2026-11-16) is more careful than the release. It calls Digit 5 "the inaugural humanoid launch partner" for Halos for Robotics, claims **no Digit 5 certification**, records that Digit v4 passed NRTL field evaluations, and lists the unfinished humanoid standards (ANSI/A3 TR R15.108, ISO 25785-1) as a risk. The FORT arrangement is a memorandum of understanding terminable on short notice. NVIDIA is also an Agility shareholder, so Halos' flagship humanoid is a portfolio company.
+
 ## Related
 
 - [Jetson Thor](jetson-thor.md) — IGX (T3000) is the Thor-based safety module Halos runs on.
@@ -76,6 +82,8 @@ Integrating Halos: **Agile Robots, Agility, Dexory, FORT Robotics, KION** (wareh
 - [Industrial AI Podcast #352 — NVIDIA's safety strategy](../sources/industrial-ai-podcast-nvidia-safety-strategy.md) — **the first non-vendor-authored source**: [Mariani](riccardo-mariani.md) on the supervisor mechanism, the standards line, the inspection-lab structure, and the limits of simulation.
 - [NVIDIA advances Isaac platform (GTC Berlin, 2026-10-21)](../sources/nvidia-isaac-platform-gtc-berlin-2026.md)
 - [Agile Robots launches Agile ONE SN (2026-10-21)](../sources/agile-robots-agile-one-sn-launch.md)
+- [Agility begins trading on Nasdaq as AGLT](../sources/agility-nasdaq-aglt-listing-press-release.md) — Digit 5 standardises on IGX Thor and expands Halos integration
+- [Agility Form S-1/A](../sources/agility-robotics-s-1a-2026-11-16.md) — no Digit 5 certification yet; standards named as risk factors; NVIDIA as investor
 
 ## Open questions
 

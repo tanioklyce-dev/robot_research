@@ -767,6 +767,7 @@ The point estimates assume growth slowing from about 1.7× a year in the early 2
 
 ## Related
 
+- [Industrial humanoid forecast](industrial-humanoid-forecast-2026-2028.md) — a later companion (2026-11-22) on warehouse and factory humanoids, scored on the same dates
 - [Assistive robot forecast](../assistive/assistive-robot-forecast-2026-2030.md) — the companion forecast for disabled and older users, scored on the same dates
 - [Household robots compared](../platforms/household-robots-comparison.md) — the current field, and the evidence table this forecast starts from
 - [Consumer robotics value chain](consumer-robotics-value-chain.md) — who profits if these volumes happen

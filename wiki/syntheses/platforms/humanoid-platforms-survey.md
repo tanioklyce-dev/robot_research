@@ -2,7 +2,7 @@
 title: Humanoid platforms survey
 type: synthesis
 created: 2026-05-08
-updated: 2026-11-08
+updated: 2026-11-22
 tags: [humanoids, hardware, comparison, list, bipedal, education, research, figure-03, manufacturing, wheeled-base, walden-robotics, form-factor, agile-one-sn, reference-humanoid, unitree-h2, unitree-r1, atlas, tesla-optimus]
 ---
 
@@ -29,7 +29,7 @@ Companion to [Robot platforms — comparison](robot-platforms-comparison.md) foc
 | [1X NEO](../../entities/1x-neo.md) | Household (closed) | 1X Technologies | ~1.68 m / 30 kg | **$20,000 or $499/mo**; no confirmed delivery as of mid-October | Redwood AI, with scheduled remote experts |
 | [Voxel Series-1](../../entities/tuesday-labs.md) | Household (concept prototype) | Tuesday Labs (NYC) | not published | Estimated $20,000; $200 reservation; deliveries expected 2028 or later | Not stated |
 | [Apptronik Apollo](../../entities/apptronik-apollo.md) | Research / industrial | Apptronik | ~1.73 m | Industrial pilots | NVIDIA-aligned ([GR00T](../../entities/nvidia-groot.md)) |
-| [Digit](../../entities/digit.md) | Industrial (deployed) | Agility Robotics | ~1.75 m | Pilot pricing | Narrow-task BC |
+| [Digit](../../entities/digit.md) | Industrial (deployed) | [Agility Robotics](../../entities/agility-robotics.md) (Nasdaq: AGLT) | ~1.75 m (v4); 1.81 m (Digit 5) | Digit 5: **$8,500/month** RaaS or ~$200,000 + $36,000/yr ([proxy](../../sources/agility-churchill-xi-proxy-prospectus-424b3.md)) | In-house: demonstration + RL |
 | **[Walden](../../entities/walden-robotics.md)** (unnamed) | Industrial (deployed) | Walden Robotics (Cambridge MA) | **wheeled — no legs** | Selling; undisclosed | [LBMs](../../concepts/learning/large-behavior-models.md) + [Diffusion Policy](../../entities/diffusion-policy.md) |
 | **[Phantom](../../entities/foundation-robotics.md)** | **Military / industrial** | Foundation Future Industries | 1.8 m / 80 kg / 29 DoF | Claimed production; ~$100k target | Hybrid IL + physics models; RL locomotion (vendor claim, no evaluation) |
 | [Unitree H1](../../entities/unitree-h1.md) | Affordable research | Unitree Robotics | ~1.8 m | ~$90k starter | Open SDK, user-supplied AI |
@@ -61,6 +61,8 @@ The **flagship-capability tier** — Atlas (parkour, dexterous manipulation), Te
 
 ### Industrial-deployed humanoids (Digit)
 **[Digit](../../entities/digit.md)** is the outlier — Agility Robotics has Digit in **active commercial deployment at GXO Logistics and Amazon trials**, not just pilots. Narrow-task scope (warehouse package handling) is the price for getting to deployment first.
+
+**Update 2026-11-22.** Agility [listed on Nasdaq](../../sources/agility-nasdaq-aglt-listing-press-release.md) on 2026-11-05, which puts numbers on "deployed": 65,000+ fleet hours in nearly three years, 100,000+ totes at the GXO site, and customers GXO, Schaeffler and Toyota Motor Manufacturing Canada (Amazon is not named). **Digit 5** widens the scope beyond totes (50 lb lifts, interchangeable end effectors, "cooperatively safe" operation) with general availability targeted for end of 2027 and more than $300M of conditional orders. Net sales were **$361K in the first nine months of 2026** ([S-1/A](../../sources/agility-robotics-s-1a-2026-11-16.md)). Digit 5 is 1.81 m and 129 kg with a 90-minute runtime. The most-deployed humanoid in this survey is still a pre-revenue business; its progress is tracked in the [industrial humanoid forecast](../society/industrial-humanoid-forecast-2026-2028.md). See [Agility Robotics](../../entities/agility-robotics.md).
 
 ### Affordable research humanoids (Unitree H1, H2, G1, R1, Booster T1)
 The **price-floor tier**. [H1](../../entities/unitree-h1.md) at ~$90k and [G1](../../entities/unitree-g1.md) from $13.5K were the first humanoids cheap enough for individual research labs to acquire without specialized funding. [H2](../../entities/unitree-h2.md) ($29,900) and [R1](../../entities/unitree-r1.md) (from $4,900) extend the range in both directions. **Across the line, the listed price usually excludes secondary development**, so a lab should budget for the EDU quote ([G1](../../sources/unitree-g1-product-page.md), [H2 and R1](../../sources/unitree-h2-r1-product-pages.md)). Open SDKs, user-supplied AI. Rapid 2024–2026 academic adoption for locomotion / RL papers. [Booster T1](../../entities/booster-t1.md) is the only other robot in the wiki used as a whole-body-control benchmark next to the G1 ([WBC-AGILE](../../sources/wbc-agile-github.md)). Its price and specs are not documented here.

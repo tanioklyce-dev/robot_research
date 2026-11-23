@@ -141,7 +141,7 @@ Five distinct on-robot software workflows are documented — XLeRobot is explici
 
 Gallery of community and project demos — qualitative, no benchmark numbers:
 - **Astera Institute / BrainBot** — "big brain with XLeRobot" (Hackster.io)
-- **Makermods** — community implementation (makermods.ai)
+- **[Makermods](../entities/makermods.md)** — community implementation (makermods.ai)
 - VR control (sim + real); autonomous RL; YOLO-based object tracking
 - Dynamics demo by Mitchell Chen
 - "First demo v0.1.0" historical clip

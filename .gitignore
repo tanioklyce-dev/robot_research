@@ -49,3 +49,10 @@ wiki/Untitled.canvas
 # this arXiv-hosted duplicate stays excluded on genuine dedup grounds rather than
 # on the false premise. See the Edition history on sources/cosmos-3-technical-report.md.
 raw/2606.02800v4.pdf
+
+# Local-only raw copies. Large files that are immutable at their origin (an SEC
+# filing under its accession number) and already fingerprinted on their source
+# page. Kept on this machine for reading; not worth carrying in history. On a
+# clone without the file, check_source_drift.py prints one "unresolved
+# local_path" line for each, which is expected.
+raw/2026-10-13-agility-churchill-xi-424b3-proxy-prospectus.htm

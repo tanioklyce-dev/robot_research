@@ -2,7 +2,7 @@
 title: Torque-controllable arms — which motors do gravity compensation, and which arms have them
 type: synthesis
 created: 2026-11-16
-updated: 2026-11-16
+updated: 2026-11-22
 tags: [platform-comparison, gravity-compensation, torque-control, actuators, quasi-direct-drive, planetary, harmonic-drive, backdrivability, damiao, robstride, feetech, dynamixel, yam, rebot-arm, openarm, franka, unitree-z1, buying-decision]
 ---
 
@@ -44,6 +44,8 @@ A 40:1 joint holds a given torque on about a third of the current, which means m
 |---|---|---|---|---|
 | [YAM](../../entities/yam.md) (i2RT) | $2,999–$4,999 | 6 | 3× DM4340 (40:1) / 3× DM4310 (10:1) | **Vendor-documented** gravity-comp and zero-gravity modes, with model-based gravity **plus Coulomb-friction compensation** ([docs](../../sources/i2rt-yam-docs.md)) |
 | [reBot B601-DM](../../entities/rebot-arm-b601.md) (Seeed) | **$1,499** bare | 6+1 | 3× J4340P (40:1) / 4× J4310 (10:1) | **Demonstrated**: hand-guided gravity comp at 400 Hz ([Holoscan tutorial](../../sources/nvidia-holoscan-5-rebot-gravity-compensation.md)) |
+| [Maker Arm](../../entities/makermods.md#maker-arm) (MakerMods) | **$999** kit / $1,199 built | 6+1 | RobStride, models and ratios not given; 3D-printed frame | None published. 1.5 kg payload; sold as "QDD" ([homepage](../../sources/makermods-homepage.md)) |
+| [Metal Arm](../../entities/makermods.md#metal-arm) (MakerMods) | **$2,499** | 6 | Damiao, models and ratios not given; machined aluminium | **Vendor-claimed**: "DAgger mode" hand-guides one arm under gravity comp while a second follows; 3 kg, ±0.1 mm; MIT SDK and firmware ([homepage](../../sources/makermods-homepage.md)) |
 | [reBot B601-RS](../../entities/rebot-arm-b601.md) | not captured | 6+1 | Robstride 06 ×3 / 00 ×4, ratios unknown | Exposes MIT gains per joint; no gravity-comp demo |
 | [OpenArm](../../entities/openarm.md) (Enactic) | ~$5,200–$5,400 assembled ($6,500 bimanual) | 7 | J8009P (9:1), DM4340 (40:1), J4310 (10:1) | Bilateral force-feedback teleop; **records joint torque** in its datasets ([docs](../../sources/openarm-docs.md)) |
 | [Yuri](../../entities/yuri.md) (Sensori) | not captured | 2× 7 | OpenArm+ | *"Backdrivable joints"*, real-time torque feedback; integrated and supported |
@@ -65,6 +67,7 @@ A 40:1 joint holds a given torque on about a third of the current, which means m
 ## What would sharpen this
 
 - **Backdrive-torque and friction measurements** on any of these arms. No source in the wiki has one, and they are the numbers that would actually rank YAM, reBot and OpenArm on feel.
+- **MakerMods' motor list.** The Maker Arm ($999) undercuts every arm above and the Metal Arm ships a gravity-comp mode, but neither can be ranked until the docs or URDF give part numbers and ratios ([homepage](../../sources/makermods-homepage.md)).
 - **Robstride 00 / 06 datasheets**: the RS variant's gear ratios are unknown here.
 - A **continuous-stall thermal rating** for the Damiao parts. The datasheets give rated and peak values only, not how long a QDD shoulder can hold a pose.
 

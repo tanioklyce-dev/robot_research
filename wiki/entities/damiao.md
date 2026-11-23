@@ -3,12 +3,12 @@ title: Damiao (DM motors)
 type: entity
 subtype: organization
 created: 2026-08-27
-updated: 2026-11-16
-sources: 9
+updated: 2026-11-22
+sources: 10
 tags: [damiao, actuators, quasi-direct-drive, planetary, datasheet, gear-ratio, can-bus, mit-mode, robot-arm, rebot-arm, motors]
 ---
 
-**Damiao** (达妙 / DM) — Chinese manufacturer of **CAN-bus brushless joint actuators with integrated FOC drivers** for robotics. The range spans true **quasi-direct-drive** parts (DM-J4310 at 10:1, DM-J8009P at 9:1) and conventional **40:1 planetaries** (DM-J4340, DM-J4340P), so "Damiao" and "QDD" are not synonyms. In this wiki, Damiao is the motor lineage behind the **[reBot Arm B601-DM](rebot-arm-b601.md)**, [OpenArm](openarm.md), [YAM](yam.md) and the [UME](ume.md) exoskeleton.
+**Damiao** (达妙 / DM) — Chinese manufacturer of **CAN-bus brushless joint actuators with integrated FOC drivers** for robotics. The range spans true **quasi-direct-drive** parts (DM-J4310 at 10:1, DM-J8009P at 9:1) and conventional **40:1 planetaries** (DM-J4340, DM-J4340P), so "Damiao" and "QDD" are not synonyms. In this wiki, Damiao is the motor lineage behind the **[reBot Arm B601-DM](rebot-arm-b601.md)**, [OpenArm](openarm.md), [YAM](yam.md), the [MakerMods](makermods.md) Metal Arm and the [UME](ume.md) exoskeleton.
 
 ## Datasheet specs (2026-11-16)
 
@@ -65,6 +65,7 @@ Arm bus: DC 24 V 10 A, CAN at 1 Mbit/s, seven nodes ([product page](../sources/s
 
 ## Mentioned in
 
+- [MakerMods homepage](../sources/makermods-homepage.md) — Damiao actuators in the $2,499 [Metal Arm](makermods.md#metal-arm) (3 kg, ±0.1 mm claimed; part numbers not given)
 - [DM-J4310-2EC](../sources/damiao-dm-j4310-2ec-datasheet.md), [DM-J4340-2EC](../sources/damiao-dm-j4340-2ec-datasheet.md), [DM-J4340P-2EC](../sources/damiao-dm-j4340p-2ec-datasheet.md), [DM-J8009P-2EC](../sources/damiao-dm-j8009p-2ec-datasheet.md) datasheets — **primaries**: gear ratios, torque and current ratings, the MIT frame, the mode register.
 - [reBot Arm B601-DM Bundle with Jetson Thor](../sources/seeed-rebot-arm-b601-dm-thor-bundle.md) — the DM part numbers and bus spec
 - [Make a Robot Arm Feel Weightless with NVIDIA Holoscan 5](../sources/nvidia-holoscan-5-rebot-gravity-compensation.md) — DM motors in MIT-mode torque control via Seeed's `motorbridge`
