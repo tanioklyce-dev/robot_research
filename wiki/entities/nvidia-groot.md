@@ -3,8 +3,8 @@ title: NVIDIA GR00T
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-11-13
-sources: 65
+updated: 2026-11-29
+sources: 67
 tags: [groot, vla, nvidia, foundation-model, humanoid]
 ---
 
@@ -78,6 +78,10 @@ First measured latency numbers, from the [official TensorRT deployment docs](../
 - **Headline results**: real [Fourier GR-1](fourier-gr-1.md) tabletop 76.8% vs Diffusion Policy 46.4%; 10%-data GR00T within 3.8 points of full-data DP; sim average 45.0% vs DP 33.4% at 100 demos.
 - Extends the [LeRobot](lerobot.md) dataset format (`modality.json`, rotation-representation semantics) — the concrete lineage behind GR00T's presence in LeRobot-ecosystem tooling like [Rosetta](rosetta.md).
 
+## GR00T 1.7 compiled for an 8 GB Jetson (2026-11)
+
+[ExecuTorch](executorch.md)-TensorRT runs a fine-tuned GR00T N1.7 (via LeRobot) at **215 ms per 16-action chunk on a Jetson Orin Nano 8 GB**, in 5.3 GB, and **59.7 ms on Thor**; eager PyTorch runs out of memory on the Nano and takes 94.3 ms on Thor ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md); [benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). The whole policy is compiled, split into chained programs with the denoising step looped four times. NVIDIA's own [TensorRT docs](../sources/isaac-gr00t-tensorrt-deployment-docs.md) compile only the action head, cover N1.6, and do not mention the Orin Nano. The two sets of numbers are not directly comparable, and neither reports task success.
+
 ## Related
 - [NVIDIA GEAR](nvidia-gear.md) — research lab; co-leads ([Jim Fan](jim-fan.md) + [Yuke Zhu](yuke-zhu.md)) own the GR00T program.
 - [Eagle VLM](eagle-vlm.md) — VLM backbone through N1.5 (Eagle-2 → Eagle 2.5).
@@ -89,8 +93,10 @@ First measured latency numbers, from the [official TensorRT deployment docs](../
 
 ## Mentioned in
 
-> [!note] Curated list — **64** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **66** source pages link here; the ones below are those that shaped this page.
 
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — GR00T 1.7 (3B, fine-tuned) compiled end to end: 215 ms per chunk on an Orin Nano 8 GB, 59.7 ms on Thor.
+- [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — GR00T N1.7 through LeRobot: 16-action chunks, four denoising steps, tasks capped at 32 tokens by default.
 - [GR00T N1 Paper](../sources/groot-n1-paper.md) — **primary source (N1)**
 - [GR00T N1.5 research page](../sources/groot-n1_5.md) — frozen VLM + FLARE
 - [GR00T N1.6 research page](../sources/groot-n1_6.md) — Cosmos-2B backbone + state-relative actions

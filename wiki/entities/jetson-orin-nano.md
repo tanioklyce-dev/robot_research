@@ -2,8 +2,8 @@
 title: Jetson Orin Nano
 type: entity
 created: 2026-05-16
-updated: 2026-09-28
-sources: 42
+updated: 2026-11-29
+sources: 44
 tags: [jetson, nvidia, edge-ai, hardware, robotics-compute]
 ---
 
@@ -56,12 +56,15 @@ Mode persists across reboots and SC7. **Mode IDs are not portable across module 
 - **On-edge policy latency** (Orin Nano, MAXN SUPER, FP16, end-to-end camera→action; [same source](../sources/cutting-the-cord-untethered-xlerobot.md)): **ACT 36 ms → 27.8 Hz** (reactive control ✅); **Diffusion Policy 540 ms → 1.8 Hz**; **SmolVLA-450M 714 ms → 1.4 Hz** (diffusion/flow-matching action heads are the bottleneck, *not* the VLM). No thermal throttling after 30 min continuous SmolVLA (max 54.6 °C).
 - **First measured onboard-XLeRobot build:** Correll lab's untethered [XLeRobot](xlerobot.md) embeds the Orin Nano Super ($249 at the time; **$399** since NVIDIA's [2026-07 increase](../sources/nvidia-jetson-faq-pricing.md)) with ~60 W of power headroom on a 288 Wh pack — the **validated default** in the [Jetson onboard-compute comparison](../syntheses/platforms/jetson-onboard-compute-xlerobot.md).
 - **Containerized LeRobot path:** NVIDIA's archived [Jetson AI Lab LeRobot tutorial](../sources/nvidia-jetson-ai-lab-lerobot.md) lists Orin Nano **8 GB** as a supported (but caveated) target for running the full LeRobot teleop→train→eval loop via the `dustynv/lerobot` [jetson-containers](jetson-containers.md) image — the 8 GB tier is the tight one for onboard ACT training.
+- **Compiled policies (2026-11):** with [ExecuTorch](executorch.md)-TensorRT on JetPack 7.2.1, the policy call takes **ACT 26 ms, SmolVLA 120 ms, GR00T 1.7 215 ms, π0.5 467 ms** per action chunk, in 0.4 / 1.1 / 5.3 / 5.5 GB. Eager PyTorch takes 48 ms and 765 ms for the first two and runs out of memory on the last two ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md); method in the [benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). So SmolVLA's ~1.4 Hz above is an eager-mode figure, not a limit of the board: compiled, the same model returns a 50-action chunk about 8 times a second. These are policy-call times, not the camera-to-action times of Cutting the Cord, and no task-success rate accompanies them.
+- **GPU partitioning:** the Orin Nano has **8 streaming multiprocessors**, so CUDA green contexts can split it only a few ways ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)).
 
 ## Software stack
 
 - **OS / BSP**: [Jetson Linux](jetson-linux.md) — currently the R36.5 line (Ubuntu 22.04 + kernel 5.15 + UEFI + OP-TEE) for Orin-class modules ([Jetson Linux R36.5](../sources/nvidia-jetson-linux-r36-5-release.md)).
 - **SDK**: [JetPack](jetpack.md) — bundles Jetson Linux + CUDA + cuDNN + TensorRT + DeepStream + VPI on top. Current production release **JetPack 6.2.2** as of mid-2025 ([JetPack 6.2.2 release page](../sources/nvidia-jetpack-6-2-2-release.md)).
   - **Corrected 2026-08-16**: superseded. **[JetPack 7.2](../sources/nvidia-jetpack-7-2-release.md)** (Jetson Linux r39.2, **2026-06-02**) brought the Orin family onto JetPack 7 — Ubuntu 24.04 / kernel 6.8 / **CUDA 13.2.1** / TensorRT 10.16.2 — with **7.2.1** on 2026-08-12. **Caveats**: Isaac ROS was listed *"Coming soon"* on 7.2 — **it shipped: 4.6.0 (2026-08-18) added JetPack 7.2 and Jetson Orin; 5.0.0 (2026-09-21) moved to ROS 2 Lyrical, and NVIDIA's 5.0 announcement names Orin Nano as the entry point** ([release notes](../sources/isaac-ros-release-notes-and-platforms.md), [5.0 blog](../sources/nvidia-isaac-ros-5-0-blog.md)) — and NVIDIA ships an **`overlay_pcie.tbz2`** fix for *"an intermittent boot issue… on some Jetson Orin Nano and Orin NX modules during power cycles or reboots"* — worth applying on any robot that power-cycles.
+- **TensorRT 11 is not in JetPack.** Torch-TensorRT 2.15 needs TensorRT 11.4 and JetPack 7.2 ships TensorRT 10, so the [ExecuTorch](executorch.md)-TensorRT install downloads its own copy, about 2.6 GB ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)).
 - **No eMMC**: the Orin Nano module has no onboard mass storage. Booting requires microSD or NVMe; on the Dev Kit the M.2 slot is the recommended path. NVMe boot requires a sufficiently new QSPI bootloader — pre-mid-2023 Dev Kits need a bootloader update before NVMe is bootable ([Jetson Orin Nano flash howto](../syntheses/projects/jetson-orin-nano-flash-howto.md)).
 
 ## Setup paths
@@ -88,8 +91,10 @@ In-place updates use apt against NVIDIA's L4T Debian repository: `apt update && 
 
 ## Mentioned in
 
-> [!note] Curated list — **39** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **41** source pages link here; the ones below are those that shaped this page.
 
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — compiled ACT / SmolVLA / π0.5 / GR00T 1.7 on this board; π0.5 and GR00T fit in 8 GB; needs JetPack 7.2 and a side-installed TensorRT 11.4.
+- [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — the method and accuracy table behind those numbers; the out-of-memory cells are from a pre-release run.
 - [Cutting the Cord (Shaw et al., 2026)](../sources/cutting-the-cord-untethered-xlerobot.md) — measured onboard-XLeRobot build + 67-TOPS / on-edge-VLA-latency numbers.
 - [alfredang/lerobot — ChatGPT LeKiwi](../sources/alfredang-lerobot-lekiwi-chatgpt.md) — an Orin Nano 8 GB mounted onboard a LeKiwi, replacing the RPi; runs LeRobot + ROS 2 SLAM + a GPT-4o loop.
 - [NVIDIA Jetson AI Lab — HuggingFace LeRobot (archived)](../sources/nvidia-jetson-ai-lab-lerobot.md) — Orin Nano 8 GB as a containerized LeRobot target.

@@ -2,8 +2,8 @@
 title: Heterogeneous edge SoCs and the shared-memory budget
 type: concept
 created: 2026-09-13
-updated: 2026-11-16
-sources: 16
+updated: 2026-11-29
+sources: 17
 tags: [edge-ai, soc, npu, memory-bandwidth, unified-memory, onboard-compute, llm-inference, arm, rk3588, jetson, hailo, systems]
 ---
 
@@ -67,6 +67,7 @@ The wiki now has one measured bandwidth for the ARM-SBC tier and only spec-sheet
 
 ## Mentioned in
 
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../../sources/pytorch-executorch-tensorrt-robot-policies.md) — unified memory as the binding constraint for VLAs on Jetson: 5.5 GB of 8 GB for π0.5; 8 SMs on an Orin Nano and 20 on Thor limit GPU partitioning.
 - [Extreme Adaptation](../../sources/extreme-adaptation-quadcopter-controller-paper.md) — PyTorch 78.85 ms vs MNN 0.165 ms for one policy step on Qualcomm RB5.
 - [RK3588 Architecture Deep Dive (Turing Pi)](../../sources/turingpi-rk3588-architecture-deep-dive.md)
 - [Gemma 4 E2B model card + LiteRT benchmarks](../../sources/gemma-4-e2b-model-card.md)

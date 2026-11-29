@@ -3,8 +3,8 @@ title: Rhoban
 type: entity
 subtype: lab
 created: 2026-08-27
-updated: 2026-10-24
-sources: 4
+updated: 2026-11-29
+sources: 5
 tags: [rhoban, labri, bordeaux, robocup, humanoid, open-source, bam, onshape-to-robot, actuator-modeling]
 ---
 
@@ -53,6 +53,7 @@ So the actuator model that makes a $399 robot's policies transfer arrives throug
 
 ## Mentioned in
 
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — acknowledges BAM as the actuator model under the frozen walker.
 - [Microduck — Pollen Robotics launch](../sources/pollen-robotics-microduck.md) — BAM M6 on the XL330; `onshape-to-robot` for MJCF export.
 - [Gemma 4 Powers Open Duck Mini (explainx.ai)](../sources/explainx-gemma-4-open-duck-mini.md) — Pirrone's Rhoban membership, via his GitHub profile.
 - [Using AI agents to teach Microduck to walk in simulation (NVIDIA)](../sources/nvidia-microduck-ai-agents-sim-blog.md) — BAM ported natively into Isaac Lab (Newton/MJWarp).

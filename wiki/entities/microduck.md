@@ -3,8 +3,8 @@ title: Microduck
 type: entity
 subtype: robot
 created: 2026-08-27
-updated: 2026-11-17
-sources: 14
+updated: 2026-11-29
+sources: 15
 tags: [microduck, isaac-lab, newton, microduck-arena, pollen-robotics, hugging-face, biped, reinforcement-learning, sim-to-real, mjlab, dynamixel, rk3566, consumer-robotics, education]
 ---
 
@@ -98,7 +98,20 @@ The **hands-on companion** ([NVIDIA × Pollen on HF, 2026-10-21](../sources/hf-n
 - The tutorial's `git clone --branch develop` **fails**: there is no such branch. Clone `main`.
 
 > [!note] Which "depth"? Rendered camera, not ToF.
-> The companion's perception figure shows **RGB, depth and segmentation from a simulated head camera**. The sim policy's depth is a rendered image, not an emulation of the real 8×8 ToF. With no camera-frame IPC on the robot yet, the perception extension is sim-only on current hardware.
+> The companion's perception figure shows **RGB, depth and segmentation from a simulated head camera**. The sim policy's depth is a rendered image, not an emulation of the real 8×8 ToF. With no camera-frame IPC on the robot yet, the perception extension is sim-only on current hardware. **Since 2026-11-24** a separate task does emulate the ToF; see the next section.
+
+## ToF obstacle avoidance on a frozen walker (2026-11)
+
+NVIDIA's second tutorial adds obstacle avoidance without touching the walker ([NVIDIA on HF, 2026-11-24](../sources/hf-nvidia-microduck-obstacle-avoidance.md)):
+- **Two policies, stacked.** A navigation policy reads the 8×8 ToF and adjusts the operator's forward, lateral and yaw command at 50 Hz. The frozen backlash walker turns that command into joint targets. Balance is never retrained.
+- **The ToF is finally simulated.** A Newton raycast camera models the **VL53L5CX**: 8×8 at 15 Hz, 45° field of view, 0.12–4 m. Placement and floor readings were fitted from real recordings; training adds noise, delay, dropouts, and mount pitch (±10°) and height (±2 cm) randomization.
+- **Training.** PPO with an asymmetric critic; 16,384 envs × 1,500 iterations, or about 6 h on a [DGX Spark](dgx-spark.md) at 4,096 envs × 3,000 updates.
+- **On hardware, off-board.** The navigation policy runs **on a laptop** over SSH and takes over the gamepad path; only the walker runs on the RK3566. Forward speed is capped at 0.15 m/s (0.2 m/s maximum), with a hand-written brake for central ToF returns inside 0.20 m. Driving backwards bypasses avoidance.
+- **Evidence.** One clip of a real duck passing three cones, with operator interventions marked. No collision or goal-reach rate is reported, in simulation or on the robot.
+- **Where the code is.** On Isaac Lab's `exp/microduck` branch only; it is not on `main` (checked 2026-11-29).
+
+> [!note] Not Pollen's walker
+> The stack is trained against the Isaac Lab backlash walker and must be deployed with that same walker. [Microduck Arena](microduck-arena.md) reports that Pollen's mjlab reference walker does not walk below about 0.2 m/s commanded, which is this stack's top speed. Using it with the shipped walker would likely need retraining.
 
 ## Microduck Arena
 
@@ -139,6 +152,7 @@ That drives a **BAM M6** model of the XL330 (voltage control law, back-EMF, Coul
 - [Onboard robot service architecture](../concepts/robotics/onboard-robot-service-architecture.md) — the patterns its runtime demonstrates
 
 ## Mentioned in
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — a ToF-reading navigation policy rewrites gamepad commands for a frozen walker; first ToF emulation in sim, first ToF-conditioned policy on a real duck. Runs on a laptop; no success rates.
 - [SOMA Retargeter post](../sources/nvidia-soma-retargeter-blog.md) — an experiment adapting Bones human motion to MicroDuck and training one tracking controller per clip in Isaac Lab and Newton (simulation only).
 - [microduck_rl expressive-motions and dance-steps branches](../sources/microduck-rl-expressive-motions.md) — Pollen's own expressive motions and dance: eight-channel references, one phase-driven policy per motion, one reported hardware test.
 - [Microduck — Pollen Robotics launch](../sources/pollen-robotics-microduck.md)

@@ -3,8 +3,8 @@ title: Microduck Arena
 type: entity
 subtype: benchmark
 created: 2026-10-24
-updated: 2026-10-24
-sources: 2
+updated: 2026-11-29
+sources: 3
 tags: [microduck-arena, microduck, pollen-robotics, hugging-face, leaderboard, benchmark, evaluation, reproducibility, onnx]
 ---
 
@@ -38,5 +38,6 @@ It is also the first **community leaderboard attached to a purchasable robot** i
 - [NVIDIA Isaac Lab](nvidia-isaac-lab.md) — second stack whose exports qualify
 
 ## Mentioned in
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — links the Arena as the ONNX submission route; its 0.15 m/s navigation cap sits below the ~0.2 m/s floor measured for the Arena's reference walker.
 - [pollen-robotics/microduck-arena — README and guide](../sources/microduck-arena-github.md)
 - [Train in Simulation, Deploy on a Real Robot: Microduck with Isaac Lab 3.0](../sources/hf-nvidia-microduck-isaac-lab-sim-to-real.md) — points Isaac Lab users at the Arena for comparison.

@@ -2,8 +2,8 @@
 title: Sim-to-real transfer
 type: concept
 created: 2026-05-06
-updated: 2026-11-16
-sources: 90
+updated: 2026-11-29
+sources: 91
 tags: [sim-to-real, domain-gap, rl, simulation, real-to-sim, r2s2r]
 ---
 
@@ -183,10 +183,11 @@ Ai2 trained ManiFlow and a Molmo 2 planner **only** on [ToyBlocks](../../entitie
 
 ## Mentioned in
 
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../../sources/hf-nvidia-microduck-obstacle-avoidance.md) — sensor-side randomization for an 8×8 ToF (noise, delay, dropout, mount pose), fitted from real recordings; no transfer rate reported.
 - [Extreme Adaptation](../../sources/extreme-adaptation-quadcopter-controller-paper.md), [Near-hover adaptive controller](../../sources/near-hover-adaptive-quadcopter-controller-paper.md), [ProxFly](../../sources/proxfly-paper.md) — RMA's two-phase recipe moved to quadcopters; design-informed and disturbance-waveform randomization.
 - [GEN-1.5](../../sources/generalist-gen-1-5-blog.md) — prompt recorded in simulation, robot acts in reality, **no simulation data in pretraining**.
 
-> [!note] Curated list — **87** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **88** source pages link here; the ones below are those that shaped this page.
 
 - [Kober, Bagnell & Peters 2013 — RL in Robotics Survey](../../sources/kober-rl-robotics-survey-2013.md) — simulation bias, noise injection, self-stabilizing transfer.
 - [Third World Modeling Workshop — Day 2](../../sources/chicago-booth-world-modeling-workshop-2026-day2.md) — the "superset, not replica" argument, supported across four domains; see [synthetic data flywheel](synthetic-data-flywheel.md).

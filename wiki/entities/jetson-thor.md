@@ -3,8 +3,8 @@ title: Jetson Thor
 type: entity
 subtype: product
 created: 2026-05-16
-updated: 2026-11-13
-sources: 59
+updated: 2026-11-29
+sources: 61
 tags: [jetson, thor, nvidia, blackwell, edge-ai, robotics-compute, physical-ai, jetpack-7, nvfp4, mig, t3000, t2000, igx]
 ---
 
@@ -166,6 +166,12 @@ See [Jetson Thor vs DGX Spark](../syntheses/platforms/jetson-thor-vs-dgx-spark.m
 
 [Praxis-1](praxis-1.md)'s inference code has a **dedicated SM110 (Thor) NVFP4 backend** and several Thor-only kernel options. The launch post says it *"runs out of the box"* on Thor ([launch](../sources/runway-praxis-1-launch.md)). The README gives latency for H100 only (about 0.5 s per 1.6 s chunk). The NVFP4 build needs about 23.5 GB for weights, so memory is not the constraint on a 128 GB module. **Whether Thor can keep up with real time is not stated**. For scale, the 4B dense [Cosmos 3 Edge](nvidia-cosmos.md) policy takes about 1.53 s per 32-action chunk on a T5000 ([Edge post-training blog](../sources/nvidia-cosmos3-edge-post-training-blog.md)). Praxis-1 has fewer active parameters per token (about 2.8B) but holds 27B of routed weights ([README](../sources/praxis-1-oss-github.md)).
 
+## Compiled LeRobot policies on Thor (2026-11)
+
+With [ExecuTorch](executorch.md)-TensorRT, the policy call per action chunk on an AGX Thor dev kit is **ACT 3.9 ms, SmolVLA 29.6 ms, GR00T 1.7 59.7 ms, π0.5 80.5 ms**; eager PyTorch takes 9.9, 165.1, 94.3 and 218.9 ms ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md); method in the [benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). Compiled memory is 0.4–5.6 GB against 1.8–7.4 GB eager.
+
+This is the first GR00T **1.7** latency on Thor in the wiki. It is not comparable one-to-one with the N1.6 docs figure above (92 ms with only the action head compiled): the model version, the checkpoint (fine-tuned on SO-101, 16-action chunks) and the measurement boundary all differ. Thor has **20 streaming multiprocessors**, which bounds how many policies can get a dedicated share of the GPU.
+
 ## Related
 - [JetPack SDK](jetpack.md), [Jetson Linux](jetson-linux.md) — software stack.
 - [Jetson Orin Nano](jetson-orin-nano.md) — the wiki's prior-generation Jetson reference.
@@ -176,15 +182,17 @@ See [Jetson Thor vs DGX Spark](../syntheses/platforms/jetson-thor-vs-dgx-spark.m
 
 ## Open questions
 - T5000 / T4000 module pricing through distribution.
-- ~~Real measured throughput for GR00T on Thor (latency)~~ — answered 2026-07-08 (N1.6: 10.9 Hz official TRT / 22–24 Hz community; see above). Still open: **N1.7-specific** latency, concurrent-model count, and power draw during inference.
+- ~~Real measured throughput for GR00T on Thor (latency)~~ — answered 2026-07-08 (N1.6: 10.9 Hz official TRT / 22–24 Hz community; see above). **N1.7** on Thor: 59.7 ms per chunk compiled end to end ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md), 2026-11-24). Still open: concurrent-model count, and power draw during inference.
 - JetPack 7.1 timeline (referenced in NVIDIA developer forums; not yet released).
 - Per-MIG-instance performance envelope — JetPack 7 primary sources publish single-Thor numbers only.
 - Whether subsequent Jetson generations will add RT cores or whether NVIDIA's strategy is permanent: simulate-off-Jetson, deploy-on-Jetson.
 
 ## Mentioned in
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — four compiled LeRobot policies on Thor, including GR00T 1.7 at 59.7 ms per chunk; 20 SMs for green contexts.
+- [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — benchmark method; Thor is also the board that trained and exported.
 - [A Sim-to-Real VLA Pipeline with Seeed reBot Arm and NVIDIA Isaac](../sources/seeed-nvidia-dli-rebot-sim-to-real-course.md) — Thor + AGX Orin on JetPack 7.2 as GR00T TensorRT targets; USB-port and USB-CAN gotchas; Cosmos3-Nano cuBLASLt patch.
 
-> [!note] Curated list — **54** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **56** source pages link here; the ones below are those that shaped this page.
 
 - [Jetson Thor vs DGX Spark](../syntheses/platforms/jetson-thor-vs-dgx-spark.md)
 - [NVIDIA Jetson Thor product page](../sources/nvidia-jetson-thor-product-page.md)

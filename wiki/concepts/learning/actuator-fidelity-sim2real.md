@@ -2,8 +2,8 @@
 title: Actuator fidelity in sim-to-real
 type: concept
 created: 2026-08-27
-updated: 2026-11-09
-sources: 5
+updated: 2026-11-29
+sources: 6
 tags: [sim-to-real, actuator-model, domain-randomization, backlash, bam, dynamixel, locomotion, rl, system-identification]
 ---
 
@@ -58,6 +58,7 @@ Thinly sourced in this wiki — one worked example. But it is a *complete* one: 
 
 ## Mentioned in
 
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../../sources/hf-nvidia-microduck-obstacle-avoidance.md) — the BAM/backlash walker reused frozen under a navigation policy; the new randomization is on the sensor side.
 - [Microduck — Pollen Robotics launch](../../sources/pollen-robotics-microduck.md) — BAM M6 on XL330, voltage/sag/delay/friction randomization, backlash-as-hinge with output-side encoder reads.
 - [Using AI agents to teach Microduck to walk in simulation (NVIDIA)](../../sources/nvidia-microduck-ai-agents-sim-blog.md) — BAM upstreamed into Isaac Lab as a native actuator, with backlash-as-hinge support.
 - [Train in Simulation, Deploy on a Real Robot: Microduck with Isaac Lab 3.0](../../sources/hf-nvidia-microduck-isaac-lab-sim-to-real.md) — per-joint backlash and encoder-offset randomization; rough-terrain walker deployed.

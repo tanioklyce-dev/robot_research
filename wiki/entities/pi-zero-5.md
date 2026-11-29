@@ -3,8 +3,8 @@ title: π0.5
 type: entity
 subtype: model
 created: 2026-08-03
-updated: 2026-11-14
-sources: 28
+updated: 2026-11-29
+sources: 30
 tags: [pi-zero-5, physical-intelligence, vla, co-training, open-world, mobile-manipulation, hierarchical-inference, baseline]
 ---
 
@@ -38,7 +38,13 @@ tags: [pi-zero-5, physical-intelligence, vla, co-training, open-world, mobile-ma
 - [MolmoAct2](molmoact2.md) — adopts the hybrid recipe; the open-everything counterpart
 - [VLA models](../concepts/learning/vla-models.md) · [Knowledge insulation](../concepts/learning/knowledge-insulation.md)
 
+## On an 8 GB Jetson (2026-11)
+
+Compiled with [ExecuTorch](executorch.md)-TensorRT, π0.5 produces a 50-action chunk in **467 ms on a Jetson Orin Nano 8 GB**, holding 5.5 GB, where eager PyTorch runs out of memory; on Thor it takes 80.5 ms against 218.9 ms eager ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). To build on the small board the policy is split into a chain of programs, with the denoising step as one program run ten times. Checkpoints with visual or proprioceptive memory cannot be exported, and the accuracy and out-of-memory results come from a pre-release run ([benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). The measurement is latency and numerical agreement only, not task success.
+
 ## Mentioned in
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — π0.5 (3.6B) on an 8 GB Orin Nano: 467 ms per chunk, 5.5 GB; split into chained programs with the denoising step looped ten times.
+- [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — π0.5 with visual or proprioceptive memory cannot be exported; changing task costs about 2 s on the Orin Nano.
 - [π0.5 paper](../sources/pi-zero-5-paper.md) — primary source.
 - [Knowledge Insulation paper](../sources/knowledge-insulation-paper.md) — π0.5-KI.
 - [LIBERO-PRO paper](../sources/libero-pro-paper.md) · [CaP-X paper](../sources/cap-x-paper.md) · [ASPIRE paper](../sources/aspire-paper.md) · [MolmoAct2 paper](../sources/molmoact2-paper.md) — the 2026 comparisons.

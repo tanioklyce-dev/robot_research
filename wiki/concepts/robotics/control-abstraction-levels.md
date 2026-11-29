@@ -2,8 +2,8 @@
 title: Control abstraction levels
 type: concept
 created: 2026-07-27
-updated: 2026-11-16
-sources: 37
+updated: 2026-11-29
+sources: 38
 tags: [robotics, control, llm-agent, evaluation, vla, safety, access-control, frontier-red-team, code-as-policy]
 ---
 
@@ -135,8 +135,9 @@ Perceptual access moves capability as much as control access does: a **compass**
 
 ## Mentioned in
 
-> [!note] Curated list — 34 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 35 source pages link here; the ones below are those that shaped this page.
 
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../../sources/hf-nvidia-microduck-obstacle-avoidance.md) — a velocity-command policy stacked on a frozen joint-position policy, each trained separately.
 - [Extreme Adaptation](../../sources/extreme-adaptation-quadcopter-controller-paper.md) — modular low-level learning against end-to-end, 100% vs 28% off-distribution.
 
 - [How Claude Performs on Robotics Tasks](../../sources/anthropic-how-claude-performs-on-robotics-tasks.md) — the source of the taxonomy and every number here.

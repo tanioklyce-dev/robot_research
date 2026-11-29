@@ -3,8 +3,8 @@ title: NVIDIA Isaac Lab
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-11-16
-sources: 45
+updated: 2026-11-29
+sources: 46
 tags: [framework, robot-learning, nvidia, isaac-lab, rl]
 ---
 
@@ -41,6 +41,10 @@ The hands-on companion ([NVIDIA × Pollen on HF](../sources/hf-nvidia-microduck-
 > [!warning] No `develop` branch
 > The tutorial's `git clone --branch develop` fails, because `isaac-sim/IsaacLab` has only `main` as of 2026-10-24. NVIDIA's web links to `tree/develop/…` keep working only because GitHub redirects them.
 
+### ToF obstacle avoidance on an experimental branch (2026-11)
+
+PR #8979 (2026-11-16) added `contrib/microduck_obstacle` and `scripts/deploy/microduck_tof_nav` to the **`exp/microduck` branch**. The task `IsaacContrib-ObstacleAvoidance-Flat-MicroDuck` trains a navigation policy that adjusts velocity commands for a frozen walker, with an 8×8 ToF sensor modelled on Newton's raycaster and obstacle courses built from SimReady assets ([NVIDIA on HF](../sources/hf-nvidia-microduck-obstacle-avoidance.md)). As of 2026-11-29 none of it is on `main`; the branch is 8 commits ahead and 186 behind. The branch's Microduck collection also carries stand-up, sit–stand, ball-kick, ground-pick, roulade and roller-skating tasks.
+
 ## Throughput and adopters, per NVIDIA (2026-02-10)
 
 NVIDIA's [R²D² overview](../sources/nvidia-r2d2-isaac-lab-multimodal-blog.md) gives 135,000 FPS for H1 humanoid locomotion and over 150,000 FPS for Franka cabinet manipulation, held with RGB-D sensors across 4,096 environments. The GPU isn't stated. Named adopters are Agility Robotics, Skild AI, FieldAI, the Robotics and AI Institute and Under Control Robotics.
@@ -61,8 +65,9 @@ Isaac Lab inherits Isaac Sim's RT-core requirement: it cannot run on [Jetson Tho
 
 ## Mentioned in
 
-> [!note] Curated list — 38 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 39 source pages link here; the ones below are those that shaped this page.
 
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — the `IsaacContrib-ObstacleAvoidance-Flat-MicroDuck` task, a Newton raycast ToF model and laptop-side deployment tools, on the `exp/microduck` branch only.
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — the Arena extension itself: v0.3.0 alpha on Isaac Lab 3.0 / Isaac Sim 6.0 at first capture; **v0.3.1 by 2026-11-16, with `main` on Isaac Sim 6.2.0** ([edition history](../sources/isaaclab-arena-github.md#edition-history)); Arena-authored environments register back into Isaac Lab's own teleop, Mimic and RL scripts through an external-environment callback.
 - [NVIDIA Newton Physics Engine Developer Page](../sources/nvidia-newton-physics-engine-developer-page.md)
 - [NVIDIA Newton Contact-Rich Manipulation Blog](../sources/nvidia-newton-contact-rich-manipulation-blog.md)

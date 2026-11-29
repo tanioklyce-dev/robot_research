@@ -2,7 +2,7 @@
 title: XLeRobot on Jetson Orin Nano 8 GB — model stack for speech, reasoning, navigation and manipulation
 type: synthesis
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-11-29
 tags: [xlerobot, orin-nano, dgx-spark, model-selection, speech, asr, wake-word, keyword-spotting, gemma4, nav2, rtab-map, act, smolvla, groot, off-board-inference, graceful-degradation, memory-budget, pricing, projects]
 ---
 
@@ -84,6 +84,9 @@ As on every tier: **the wiki names these speech tools but has measured none of t
 | — | Diffusion Policy | (onboard) | 1.8 Hz (540 ms) | Measured; too slow for reactive control |
 | 2 | **[SmolVLA](../../entities/smolvla.md)** (450M) | **Spark, LeRobot async** | 1.4 Hz *onboard* (714 ms, measured) | The bottleneck is the iterative action expert, not memory, so it goes to the Spark |
 | 3 | **[GR00T N1.7](../../entities/nvidia-groot.md)** (3B) | **Spark** | ~6–9 Hz Wi-Fi, ~8–10 Hz wired (est.) | [GR00T over ZMQ](gr00t-spark-zmq-xlerobot.md); no Jetson below AGX Orin is benchmarked |
+
+> [!note] Update 2026-11-29: these are eager-mode numbers
+> Compiled with [ExecuTorch](../../entities/executorch.md)-TensorRT on JetPack 7.2.1, the policy call on the same board takes **SmolVLA 120 ms, ACT 26 ms, GR00T 1.7 215 ms and π0.5 467 ms** per action chunk, with π0.5 and GR00T fitting in 5.3–5.5 GB ([PyTorch blog](../../sources/pytorch-executorch-tensorrt-robot-policies.md); [benchmark README](../../sources/lerobot-compiled-policies-jetson-benchmark.md)). That weakens two premises on this page: that flow-matching VLAs are stuck near 1–2 Hz on the Orin Nano, and that 3B-class VLAs need a bigger board. It does not yet overturn them. The new figures are policy-call time rather than camera-to-action, come with no task-success data, leave under 3 GB for everything else when a 3B model is loaded, and rely on a LeRobot fork that is not upstream. Diffusion Policy was not in the released-package tables. **The verdict below has not been revised.**
 
 **ACT is the workhorse here.** It's the only learned policy that runs at control rate on this board, and a library of per-skill ACT checkpoints is what the offline command vocabulary maps onto: each fixed phrase maps to one ACT checkpoint. The [bring-up plan](xlerobot-nav-manip-teleop-bringup.md) sequences this: ~50 demos per top-down task, ACT first, then SmolVLA off-board.
 

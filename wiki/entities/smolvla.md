@@ -3,8 +3,8 @@ title: SmolVLA
 type: entity
 subtype: model
 created: 2026-05-25
-updated: 2026-11-07
-sources: 31
+updated: 2026-11-29
+sources: 33
 tags: [smolvla, vla, vision-language-action, flow-matching, hugging-face, lerobot, smolvlm-2, async-inference, community-datasets, so-arm101, affordable-vla]
 ---
 
@@ -54,6 +54,12 @@ tags: [smolvla, vla, vision-language-action, flow-matching, hugging-face, lerobo
 3. **Async inference is now a first-class VLA design topic.** SmolVLA establishes the server/client + threshold-`g` + similarity-filter pattern as a reusable primitive. The [LeRobot tutorial](../sources/lerobot-robot-learning-tutorial.md) elevates async inference to its own section.
 4. **LeRobot ecosystem flagship.** Together with [`lerobot/pi0_base`](pi-zero.md), `lerobot/smolvla_base` is one of the two named VLA exemplars in the official [LeRobot tutorial](../sources/lerobot-robot-learning-tutorial.md).
 
+## Compiled on a Jetson (2026-11)
+
+With [ExecuTorch](executorch.md)-TensorRT, SmolVLA returns a 50-action chunk in **120 ms on an Orin Nano 8 GB** (765 ms eager) and **29.6 ms on Thor** (165.1 ms eager), holding about 1.1 GB instead of 3.1 GB ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). That is the largest speedup of the four policies measured, 6.4×. The wiki's earlier onboard figure, 714 ms / 1.4 Hz from [Cutting the Cord](../sources/cutting-the-cord-untethered-xlerobot.md), is an eager-mode number.
+
+Two caveats from the [benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md): a compiled SmolVLA folder **runs only the task it was exported with**, and its actions differ from float32 PyTorch by up to about 1.4° at the 95th percentile, the same as eager reduced-precision PyTorch. No task-success comparison exists.
+
 ## Code
 
 - Checkpoint: [`lerobot/smolvla_base`](https://huggingface.co/lerobot/smolvla_base) on Hugging Face.
@@ -75,8 +81,10 @@ tags: [smolvla, vla, vision-language-action, flow-matching, hugging-face, lerobo
 ## Mentioned in
 
 
-> [!note] Curated list — 31 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 33 source pages link here; the ones below are those that shaped this page.
 
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — compiled SmolVLA: 120 ms per chunk on an Orin Nano 8 GB against 765 ms eager, in 1.1 GB.
+- [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — a compiled SmolVLA folder runs only the task it was exported with.
 - [SmolVLA Paper](../sources/smolvla-paper.md) — primary source.
 - [PACS paper](../sources/pacs-paper.md) — deployed under a path-consistent safety filter on a Franka FR3 handover task (0.77 → 0.80 success, safe success 0.00 → 0.80); shows the filter is policy-agnostic across diffusion and flow-matching action chunks.
 - [Robot Learning: A Tutorial (LeRobot)](../sources/lerobot-robot-learning-tutorial.md) — canonical VLA code example.

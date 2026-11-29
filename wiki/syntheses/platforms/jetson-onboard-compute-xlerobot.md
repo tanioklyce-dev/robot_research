@@ -2,7 +2,7 @@
 title: "Onboard compute for XLeRobot — Jetson Orin Nano vs Orin NX vs AGX Orin vs AGX Thor"
 type: synthesis
 created: 2026-06-03
-updated: 2026-11-16
+updated: 2026-11-29
 tags: [xlerobot, jetson, jetson-orin-nano, orin-nx, agx-orin, jetson-thor, onboard-compute, edge-ai, power-budget, vla, buying-decision, platforms]
 ---
 
@@ -82,6 +82,9 @@ The [paper's on-edge benchmark](../../sources/cutting-the-cord-untethered-xlerob
 | **ACT** | 36 ms | **27.8 Hz** ✅ reactive control |
 | **Diffusion Policy** | 540 ms | **1.8 Hz** ⚠️ slow |
 | **SmolVLA (450 M)** | 714 ms | **1.4 Hz** ⚠️ slow |
+
+> [!note] Update 2026-11-29: these are eager-mode numbers
+> Compiled with [ExecuTorch](../../entities/executorch.md)-TensorRT on JetPack 7.2.1, the policy call on the same board takes **SmolVLA 120 ms, ACT 26 ms, GR00T 1.7 215 ms and π0.5 467 ms** per action chunk, with π0.5 and GR00T fitting in 5.3–5.5 GB ([PyTorch blog](../../sources/pytorch-executorch-tensorrt-robot-policies.md); [benchmark README](../../sources/lerobot-compiled-policies-jetson-benchmark.md)). That weakens two premises on this page: that flow-matching VLAs are stuck near 1–2 Hz on the Orin Nano, and that 3B-class VLAs need a bigger board. It does not yet overturn them. The new figures are policy-call time rather than camera-to-action, come with no task-success data, leave under 3 GB for everything else when a 3B model is loaded, and rely on a LeRobot fork that is not upstream. Diffusion Policy was not in the released-package tables. **The verdict below has not been revised.**
 
 - **Orin Nano** runs **ACT-class transformer policies at real-time (~28 Hz)** and classical perception/SLAM comfortably — but modern **diffusion/flow-matching policies crawl at ~1–2 Hz**, fine for slow/scripted tasks, too slow for reactive closed-loop. Its **8 GB** also caps model size (SmolVLA-450 M fits; 3 B-class VLAs are a squeeze). The paper's nuance: the bottleneck is the **iterative action expert + denoising steps**, not the VLM — so more compute (not just more memory) is what unlocks fast VLAs.
 - **Orin NX 16 GB** — the **drop-in upgrade from the Nano**: same carrier/wiring, **2× RAM (16 GB)** and **~2.3× TOPS (157)** for **+~15 W and $999** (1KU list, [since 2026-07-21](../../sources/nvidia-jetson-faq-pricing.md); was $699, ~$600 street). The extra compute should pull diffusion/SmolVLA off the ~1–2 Hz floor (the paper's bottleneck is exactly the compute-bound action expert), and 16 GB comfortably fits SmolVLA + perception/SLAM concurrently (3 B-class VLAs become workable, if tight). Stays firmly inside the Nano's power/size class — the **least-disruptive way to make onboard VLAs usable**.

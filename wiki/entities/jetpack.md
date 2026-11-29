@@ -2,8 +2,8 @@
 title: JetPack SDK
 type: entity
 created: 2026-05-16
-updated: 2026-11-16
-sources: 18
+updated: 2026-11-29
+sources: 20
 tags: [nvidia, jetson, jetpack, sdk, cuda, tensorrt, jetpack-7, jetson-thor, mig, sbsa]
 ---
 
@@ -125,8 +125,14 @@ Supported AI serving frameworks shipped or documented: **vLLM**, **SGLang**, **M
 
 See [Jetson Thor](jetson-thor.md) for module-side software details.
 
+## TensorRT 11 arrives outside JetPack (2026-11)
+
+Torch-TensorRT 2.15 needs **TensorRT 11.4**, and JetPack 7.2 ships TensorRT 10. The [ExecuTorch](executorch.md)-TensorRT wheels therefore require JetPack 7.2 or newer for CUDA 13.2 but download their own TensorRT, about 2.6 GB on Arm64, rather than using the bundled one ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). The published benchmarks ran on JetPack 7.2.1 ([benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). So for this route the JetPack version fixes CUDA, not TensorRT.
+
 ## Mentioned in
 
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — JetPack 7.2 is the floor for the ExecuTorch-TensorRT wheels (CUDA 13.2); its bundled TensorRT 10 is bypassed for a pip-installed 11.4.
+- [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — measured on JetPack 7.2.1 on both an Orin Nano Super and an AGX Thor.
 - [Holoscan SDK 5.0 release notes and platform requirements](../sources/holoscan-sdk-5-0-release-notes.md) — first NVIDIA primary to name JetPack 7.2.1 (as Holoscan's tested Jetson release).
 - [Jetson Orin Nano flash howto](../syntheses/projects/jetson-orin-nano-flash-howto.md)
 - [Jetson Orin Nano](jetson-orin-nano.md)

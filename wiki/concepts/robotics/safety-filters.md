@@ -2,8 +2,8 @@
 title: Safety filters for learned policies
 type: concept
 created: 2026-08-16
-updated: 2026-09-12
-sources: 19
+updated: 2026-11-29
+sources: 20
 tags: [safety-filter, control-barrier-functions, reachability-analysis, path-consistency, out-of-distribution, diffusion-policy, constraint-enforcement, iso-ts-15066, runtime-safety, human-robot-interaction, contact-rich]
 ---
 
@@ -139,6 +139,7 @@ Two structural properties make that safe rather than reckless:
 
 ## Mentioned in
 
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../../sources/hf-nvidia-microduck-obstacle-avoidance.md) — a learned command filter between operator and walker, backed by a hand-written 0.20 m ToF brake; manual and reverse driving bypass both.
 - [`pollen-robotics/microduck` — the onboard runtime](../../sources/microduck-runtime-repo.md) — the shipped minimal-floor counterpoint; the safety layer that gates nothing it does not have to.
 
 - [PACS paper](../../sources/pacs-paper.md)

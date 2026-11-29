@@ -3,8 +3,8 @@ title: Newton physics engine
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-11-17
-sources: 16
+updated: 2026-11-29
+sources: 17
 tags: [physics-engine, gpu, openusd, usdphysics, warp, linux-foundation]
 ---
 
@@ -40,6 +40,10 @@ Newton is built on **NVIDIA Warp**. Warp is also what [NeuroMechFly v2](neuromec
 
 Isaac Lab's native **BAM servo actuator** runs only on Newton with `MJWarpSolverCfg` and `use_newton_actuators=True`. Each physics step it writes its friction budget into MuJoCo's `dof_frictionloss`. Isaac Lab's docs note that *"MJWarp has no noslip solver"*, so a stiff friction-constraint option is offered to reduce creep. This is the first Isaac Lab feature in this wiki that is **gated to Newton's MuJoCo Warp solver** rather than being backend-agnostic ([NVIDIA Microduck tutorial](../sources/nvidia-microduck-ai-agents-sim-blog.md)).
 
+## Sensor simulation: a raycast ToF (2026-11)
+
+Newton is used for sensing as well as dynamics in NVIDIA's Microduck obstacle-avoidance tutorial: `MicroDuckToFCamera` extends Newton's `LegacyMultiMeshRayCasterCamera` to emulate a VL53L5CX 8×8 time-of-flight sensor at 15 Hz, with noise, delay, dropout and mount-pose randomization ([NVIDIA on HF](../sources/hf-nvidia-microduck-obstacle-avoidance.md)). The class name says "Legacy"; the post does not say what replaces it.
+
 ## Related
 - [MuJoCo Warp](mujoco-warp.md) — a component of Newton, jointly maintained by [Google DeepMind](google-deepmind.md) and NVIDIA.
 - [OpenUSD](openusd.md) — the scene/physics substrate Newton consumes and extends.
@@ -48,6 +52,7 @@ Isaac Lab's native **BAM servo actuator** runs only on Newton with `MJWarpSolver
 - [NVIDIA](nvidia.md), [Google DeepMind](google-deepmind.md) — co-developers.
 
 ## Mentioned in
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — Newton's raycast camera used to emulate an 8×8 ToF sensor for a navigation policy.
 - [SOMA Retargeter post](../sources/nvidia-soma-retargeter-blog.md) — Newton's inverse-kinematics solver, on Warp, is the retargeting solver.
 - [NVIDIA/soma-retargeter v0.2.0](../sources/soma-retargeter-github.md) — specifically Newton's Levenberg–Marquardt IK, 24 iterations per frame with CUDA-graph capture; v0.2.0 requires Newton 1.3.0 and Warp 1.14.
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — Arena moved to Isaac Lab 3.0 (Newton) in v0.2; September 2026 commits add Newton support for DROID control, a cable asset class and a gear-insertion environment; *"contact-rich insertion, cables, and deformables"* named as the next Newton-dependent benchmarks.

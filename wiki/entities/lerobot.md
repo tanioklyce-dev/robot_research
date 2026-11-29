@@ -3,8 +3,8 @@ title: LeRobot
 type: entity
 subtype: software-framework
 created: 2026-05-10
-updated: 2026-11-14
-sources: 67
+updated: 2026-11-29
+sources: 69
 tags: [lerobot, imitation-learning, hugging-face, framework, open-source, act, mobile-manipulator, smolvla, pi0, tutorial, iclr-2026, xvla, sourccey, plugin-system]
 ---
 
@@ -184,12 +184,18 @@ Runway fine-tuned [Praxis-1](praxis-1.md) on **3,956 public SO-100/SO-101 LeRobo
 
 `lerobot.policies.rtc` has two modes. `mode="guided"`, the default, is PI's inference-time RTC with Jacobian guidance. `mode="trained"` was added in PR #4056 on 2026-08-21 and is currently π0.5-only. It hard-inpaints the previous chunk's actions into the prefix, and needs a checkpoint trained with `policy.rtc_training_max_delay > 0`. In trained mode, the shared `euler_integrate` re-clamps the prefix **after every update including the last**. That means it does **not** have the final-step prefix drift found in PI's Kinetix reference code ([Editing π0.5's weights](../sources/robotics-weight-editing-pi05.md)). It also refuses delays beyond the checkpoint's trained maximum, and raises when inference repeatedly outruns the conditioned overlap. For XLeRobot-style async inference over Wi-Fi, trained mode's hard failure on long delays is the behaviour to plan around. Guided mode degrades instead of failing.
 
+## Compiled export for Jetson (2026-11, not yet upstream)
+
+A fork's `export` branch adds scripts that compile ACT, SmolVLA, π0, π0.5 and GR00T N1.7 to [ExecuTorch](executorch.md)-TensorRT, ONNX-TensorRT or Torch-TensorRT, and `lerobot-rollout` runs the resulting folder like a checkpoint ([benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). Before the robot moves, the rollout checks the compiled policy against actions PyTorch computed at export time. NVIDIA and Meta say they are working with the LeRobot team to bring ExecuTorch export upstream ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). As of 2026-11-29 it is a personal fork. The rollout plays a whole chunk and then holds the arm still while the next is computed; [real-time chunking](#real-time-chunking-guided-and-trained-modes-checked-2026-11-14) is not part of it.
+
 ## Mentioned in
 
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — NVIDIA and Meta say they are working with the LeRobot team on ExecuTorch export; four LeRobot policies benchmarked on two Jetsons.
+- [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — the `export` branch of a personal fork: three export scripts, `lerobot-rollout` on a compiled folder, an export-time accuracy check.
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — the EnvHub recipe in detail: `lerobot-eval --env.type=isaaclab_arena --env.hub_path=nvidia/isaaclab-arena-envs` with `nvidia/smolvla-arena-gr1-microwave`; documented against Arena release/0.1.1 + Isaac Sim 5.1, with hand-pinned numpy and a reported `packaging` conflict — whether EnvHub tracks Arena v0.3 is unstated.
 - [NVIDIA to acquire Hugging Face](../sources/nvidia-hugging-face-acquisition.md) — the maintainer changes hands.
 
-> [!note] Curated list — **63** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **65** source pages link here; the ones below are those that shaped this page.
 
 
 - [LeRobot ICLR 2026 paper](../sources/lerobot-iclr-2026-paper.md) — **canonical academic reference**; Cadene, Aliberts, Capuano, …, Wolf; 17 HF authors.

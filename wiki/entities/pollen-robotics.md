@@ -3,8 +3,8 @@ title: Pollen Robotics
 type: entity
 subtype: company
 created: 2026-05-09
-updated: 2026-11-17
-sources: 12
+updated: 2026-11-29
+sources: 13
 tags: [pollen-robotics, france, bordeaux, hugging-face, open-source, humanoid, reachy, microduck, embodied-ai]
 ---
 
@@ -66,6 +66,7 @@ Microduck core team, per the launch post: **Matthieu Lapeyre**, **Antoine Pirron
 
 ## Mentioned in
 
+- [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — NVIDIA's second Microduck tutorial; Pollen is acknowledged but, unlike the first, has no co-authors.
 - [Reachy 2 product page](../sources/pollen-robotics-reachy.md)
 - [Microduck — Pollen Robotics launch](../sources/pollen-robotics-microduck.md) — the HF acquisition, Bordeaux/Inria origins, the consumer-robot line, the openness caveat.
 - [Gemma 4 Powers Open Duck Mini (explainx.ai)](../sources/explainx-gemma-4-open-duck-mini.md) — Context on Antoine Pirrone's [Open Duck Mini](open-duck-mini.md) before it became a Pollen product; corrections tabulated on the source page.

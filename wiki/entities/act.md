@@ -3,8 +3,8 @@ title: ACT (Action Chunking Transformer)
 type: entity
 subtype: method
 created: 2026-05-25
-updated: 2026-11-07
-sources: 31
+updated: 2026-11-29
+sources: 33
 tags: [act, action-chunking, transformer, imitation-learning, behavior-cloning, aloha, mobile-aloha, tony-zhao, stanford, lerobot]
 ---
 
@@ -41,6 +41,10 @@ tags: [act, action-chunking, transformer, imitation-learning, behavior-cloning, 
 
 Worth recording because it locates the bottleneck: with a **torque channel in the observation**, plain ACT handles contact-rich whole-body behaviour that the wiki's coverage usually attributes to larger policy classes. **The gating resource was the sensor, not the architecture or the compute.**
 
+## Compiled on a Jetson (2026-11)
+
+ACT gains least from compilation because it is already fast: **26 ms compiled against 48 ms eager** per 100-action chunk on an Orin Nano 8 GB, and 3.9 ms against 9.9 ms on Thor ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). The larger gain is memory, about 0.4 GB instead of 1.4 GB. **ACT with temporal ensembling cannot be exported** ([benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)).
+
 ## Related
 - [ALOHA / Mobile ALOHA](aloha.md) — the platform ACT was introduced with.
 - [ACT++](act-plus-plus.md) — the mobile-extended codebase.
@@ -61,8 +65,10 @@ From [LeRobot ICLR 2026 paper](../sources/lerobot-iclr-2026-paper.md) Tables 2 +
 
 ## Mentioned in
 
-> [!note] Curated list — 31 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 33 source pages link here; the ones below are those that shaped this page.
 
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — compiled ACT: 26 ms per 100-action chunk on an Orin Nano, 3.9 ms on Thor, in about 0.4 GB.
+- [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — ACT with temporal ensembling cannot be exported.
 - [Mobile ALOHA Paper](../sources/mobile-aloha-paper.md)
 - [Mobile ALOHA project page](../sources/mobile-aloha-project-page.md)
 - [Robot Learning: A Tutorial (LeRobot)](../sources/lerobot-robot-learning-tutorial.md)

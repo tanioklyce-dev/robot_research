@@ -3,8 +3,8 @@ title: Gemma 4
 type: entity
 subtype: model
 created: 2026-07-04
-updated: 2026-10-13
-sources: 10
+updated: 2026-11-29
+sources: 11
 tags: [gemma4, vlm, google, multimodal, moe, edge-ai, on-device, vla-backbone-candidate]
 ---
 
@@ -54,6 +54,7 @@ The gap between the CPU and GPU rows on the *same* Orin Nano — ~10× prefill, 
 - [LiteRT](litert.md) — the runtime behind every on-device figure above.
 
 ## Mentioned in
+- [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — a 26B Gemma 4 with 4-bit weights split across TensorRT and the ExecuTorch CUDA backend on an A100, with token-identical output.
 - [Gemma 4 edge blog (NVIDIA)](../sources/nvidia-gemma-4-edge-blog.md) — primary source (edge/on-device angle).
 - [Gemma 4 E2B model card + LiteRT benchmarks](../sources/gemma-4-e2b-model-card.md) — **the Google primary**: five sizes, the "effective parameters" naming, and the first per-device tok/s figures in this wiki.
 - [Gemma 4 Powers Open Duck Mini (explainx.ai)](../sources/explainx-gemma-4-open-duck-mini.md) — a secondary that gets E2B's parameter count and context window wrong; corrections tabulated there.
