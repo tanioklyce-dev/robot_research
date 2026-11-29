@@ -2,7 +2,7 @@
 title: Home robot forecast, 2026-Q4 to 2030-Q4 — dated predictions with a scorecard
 type: synthesis
 created: 2026-11-16
-updated: 2026-11-16
+updated: 2026-11-29
 tags: [forecast, predictions, scorecard, pet-care, laundry, cleaning, cooking, meal-preparation, grocery, retail-robotics, jepa, ami-labs, yann-lecun, world-model, household-robot, consumer-robotics, adoption, capability, reliability, safety, privacy, 1x-neo, figure, weave-robotics, laundry-folding, dishes, calibration]
 ---
 
@@ -47,7 +47,7 @@ Predictions made on **2026-11-16** about household robots: how many are in homes
 | [Sunday Memo](../../entities/sunday-robotics.md) | Beta *"late 2026"*, not for sale | [site](../../sources/sunday-memo-site.md) |
 | [Figure 03](../../entities/figure-03.md) | 350+ built by April 2026; no home deployment announced | [production update](../../sources/figure-ramping-03-production.md) |
 
-A web check on 2026-11-16 found no confirmed NEO, Isaac 1 or Figure home deliveries (external, not ingested: [1X status](https://physicalailab.io/en/1x-neo-price-preorder-delivery-status/), [1X factory release](https://www.globenewswire.com/news-release/2026/04/30/3285118/0/en/1x-opens-neo-factory-in-hayward-ca-america-s-first-vertically-integrated-humanoid-robot-factory-with-consumer-shipments-planned-for-2026.html), [Isaac 1 coverage](https://www.homeandrobot.com/articles/weave-robotics-isaac-1)). The full field is in the [household robots comparison](../platforms/household-robots-comparison.md).
+A web check on 2026-11-16 found no confirmed NEO, Isaac 1 or Figure home deliveries (external, not ingested: [1X status](https://physicalailab.io/en/1x-neo-price-preorder-delivery-status/), [1X factory release](https://www.globenewswire.com/news-release/2026/04/30/3285118/0/en/1x-opens-neo-factory-in-hayward-ca-america-s-first-vertically-integrated-humanoid-robot-factory-with-consumer-shipments-planned-for-2026.html), [Isaac 1 coverage](https://www.homeandrobot.com/articles/weave-robotics-isaac-1)). A second check on **2026-11-29** found the same for NEO: 1X's [order page](../../sources/1x-neo-order-page.md) still reads *"US Deliveries start 2026"*, and third-party trackers dated 2026-11-21 and 2026-11-25 report no verified customer delivery; one outlet claims shipments to early-access homes without naming a customer (external, not ingested: [Technology.org](https://www.technology.org/2026/11/21/1x-neo-home-robot-what-it-can-do-2026/), [1X status](https://physicalailab.io/en/1x-neo-price-preorder-delivery-status/), [Startup Fortune](https://startupfortune.com/1x-starts-delivering-its-20000-neo-home-robot-teleoperator-and-all/)). B1 is unresolved and no probability was changed. The full field is in the [household robots comparison](../platforms/household-robots-comparison.md).
 
 **Capability evidence.**
 - [Helix 2.5](../../sources/figure-helix-2-5.md): 56% pooled full-task success across 30 unseen homes (towels 62%, tidy 40%, bed 67%), against 8% without human-video pretraining.

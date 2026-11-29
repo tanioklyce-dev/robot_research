@@ -4,7 +4,7 @@ type: entity
 subtype: method
 created: 2026-05-25
 updated: 2026-11-29
-sources: 33
+sources: 34
 tags: [act, action-chunking, transformer, imitation-learning, behavior-cloning, aloha, mobile-aloha, tony-zhao, stanford, lerobot]
 ---
 
@@ -65,8 +65,9 @@ From [LeRobot ICLR 2026 paper](../sources/lerobot-iclr-2026-paper.md) Tables 2 +
 
 ## Mentioned in
 
-> [!note] Curated list — 33 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 34 source pages link here; the ones below are those that shaped this page.
 
+- [LeRobot v0.7.0 docs: Remote Inference](../sources/lerobot-remote-inference-docs.md) — ACT can be served remotely only with temporal ensembling disabled.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — compiled ACT: 26 ms per 100-action chunk on an Orin Nano, 3.9 ms on Thor, in about 0.4 GB.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — ACT with temporal ensembling cannot be exported.
 - [Mobile ALOHA Paper](../sources/mobile-aloha-paper.md)

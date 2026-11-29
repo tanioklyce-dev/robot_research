@@ -2,7 +2,7 @@
 title: Assistive robot forecast, 2026-Q4 to 2030-Q4 — dated predictions with a scorecard
 type: synthesis
 created: 2026-11-16
-updated: 2026-11-16
+updated: 2026-11-29
 tags: [forecast, predictions, scorecard, assistive-robotics, disability, aging-in-place, adl, feeding, dressing, bathing, medication, reimbursement, medicare, certification, iso-13482, stretch, kinova-jaco, levels-of-autonomy, calibration]
 ---
 
@@ -55,6 +55,7 @@ Predictions made on **2026-11-16** about robots that help disabled people and ol
 
 **Web check on 2026-11-16** (external, not ingested):
 - Hello Robot's own pages still say Stretch 4 lacks the certifications for home use by consumers and is not for sale to individuals; its assistive program is a small pilot run with engineers and an occupational therapist ([safety guide](https://docs.hello-robot.com/stretch-4-safety-guide/), [Stretch Assist](https://hello-robot.com/assist/)). IEEE Spectrum guesses a home version could take about a year ([article](https://spectrum.ieee.org/stretch-4-home-robot)).
+- **Added 2026-11-29:** Hello Robot and UIUC hold an NIA Phase IIB SBIR award of nearly $3M (2026-09-22 to May 2029) to ready Stretch 4 for older adults with mild cognitive impairment, with home evaluations and eight-week care-setting evaluations ([trade report](../../sources/hello-robot-nia-phase-iib-grant.md)). It is funded evidence-gathering toward a home product on a timeline ending mid-2029, which is consistent with the E1 path already assumed. **No probability was changed.** The source is one trade article.
 - Medicare has no coverage policy for assistive robotic arms, per an undated [Disability Rights California guide](https://www.disabilityrightsca.org/publications/how-to-get-medi-cal-to-cover-an-assistive-robotic-arm). At least one private plan classes them as experimental ([Molina policy](https://www.molinahealthcare.com/molinaclinicalpolicy/-/media/Molina/PublicWebsite/PDF/Common/Molina-Clinical-Policy/Wheelchair-Mounted-Robotic-Arm-Devices_R.pdf)).
 - The Obi feeding device retails for roughly $11,500–$13,000 in the US ([retailer listing](https://especialneeds.com/products/obi-robotic-self-feeder)).
 

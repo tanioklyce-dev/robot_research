@@ -1,0 +1,589 @@
+Sources: https://store.pollen-robotics.com/products/microduck and https://store.pollen-robotics.com/policies/shipping-policy
+Retrieved: 2026-11-29 (curl; <main> body text extracted from each page; images and scripts dropped)
+
+===== DOCUMENT 1: product page =====
+
+⚠️ The community ordered a lot of ducks. We're ramping up production but you should expect current pre-orders to ship after April 2027. First ordered, first shipped.
+
+          Microduck
+
+            Cream
+
+      €340,00 EUR
+
+          Sale price 
+          €340,00 EUR
+
+          Regular price 
+
+            Add to cart
+             (1)
+
+  Skip to product information
+
+          Play video
+
+          Play video
+
+          Pause video
+
+          Play video
+
+          Play video
+
+          Pause video
+
+          1/14
+
+-
+
+-
+
+          Play video
+
+          Play video
+
+          Pause video
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+          Play video
+
+          Play video
+
+          Pause video
+
+            Close
+
+-
+
+-
+
+          Play video
+
+          Play video
+
+          Pause video
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+          Play video
+
+          Play video
+
+          Pause video
+
+      Microduck
+
+# Microduck
+
+      €340,00 EUR
+
+
+===== DOCUMENT 2: shipping policy =====
+
+Shipping policy
+ – Pollen Robotics SAS
+
+  Skip to content
+
+          EUR
+
+        Region and language selector
+
+            Search
+
+##
+          Country/Region
+
+            No results found
+
+-
+
+                Austria
+
+                  EUR
+                  €
+
+-
+
+                Belgium
+
+                  EUR
+                  €
+
+-
+
+                Bulgaria
+
+                  EUR
+                  €
+
+-
+
+                Canada
+
+                  USD
+                  $
+
+-
+
+                Croatia
+
+                  EUR
+                  €
+
+-
+
+                Cyprus
+
+                  EUR
+                  €
+
+-
+
+                Czechia
+
+                  EUR
+                  €
+
+-
+
+                Denmark
+
+                  EUR
+                  €
+
+-
+
+                Estonia
+
+                  EUR
+                  €
+
+-
+
+                Finland
+
+                  EUR
+                  €
+
+-
+
+                France
+
+                  EUR
+                  €
+
+-
+
+                Germany
+
+                  EUR
+                  €
+
+-
+
+                Greece
+
+                  EUR
+                  €
+
+-
+
+                Hungary
+
+                  EUR
+                  €
+
+-
+
+                Ireland
+
+                  EUR
+                  €
+
+-
+
+                Italy
+
+                  EUR
+                  €
+
+-
+
+                Japan
+
+                  USD
+                  $
+
+-
+
+                Latvia
+
+                  EUR
+                  €
+
+-
+
+                Lithuania
+
+                  EUR
+                  €
+
+-
+
+                Luxembourg
+
+                  EUR
+                  €
+
+-
+
+                Malta
+
+                  EUR
+                  €
+
+-
+
+                Netherlands
+
+                  EUR
+                  €
+
+-
+
+                Norway
+
+                  EUR
+                  €
+
+-
+
+                Poland
+
+                  EUR
+                  €
+
+-
+
+                Portugal
+
+                  EUR
+                  €
+
+-
+
+                Romania
+
+                  EUR
+                  €
+
+-
+
+                Slovakia
+
+                  EUR
+                  €
+
+-
+
+                Slovenia
+
+                  EUR
+                  €
+
+-
+
+                South Korea
+
+                  USD
+                  $
+
+-
+
+                Spain
+
+                  EUR
+                  €
+
+-
+
+                Sweden
+
+                  EUR
+                  €
+
+-
+
+                Switzerland
+
+                  EUR
+                  €
+
+-
+
+                United Kingdom
+
+                  EUR
+                  €
+
+-
+
+                United States
+
+                  USD
+                  $
+
+            Account
+
+##
+          Your cart is empty
+
+        Have an account? [Log in](https://store.pollen-robotics.com/customer_authentication/redirect?locale=en®ion_country=FR) to check out faster.
+
+        Continue shopping
+
+      Cart
+
+0
+
+##
+          Your cart is empty
+
+        Have an account? [Log in](https://store.pollen-robotics.com/customer_authentication/redirect?locale=en®ion_country=FR) to check out faster.
+
+        Continue shopping
+
+# Shipping policy
+
+Shipping Policy
+
+Last updated: October 29, 2026
+
+1. Overview
+
+How your order ships depends on the product.
+
+Microduck ships from our warehouses in France (for European orders) and the United States (for North American orders). However the origin of the merchandise is from China, some duties may apply according to the rate at the moment of purchase.
+
+Reachy Mini currently ships worldwide from our manufacturing partner's facility in Shenzhen, China. We are migrating Reachy Mini fulfilment to our French and US warehouses; this policy will be updated when that transition is complete.
+
+Shipping costs and any applicable taxes are calculated and displayed at checkout before payment is confirmed.
+
+2. Lead Times
+
+ | Product
+ | Lead time
+
+ | Microduck
+ | Pre-order, first deliveries targeted before Christmas 2026
+
+ | Reachy Mini Lite
+ | Up to 90 days
+
+ | Reachy Mini Wireless
+ | Up to 90 days
+
+ | Hoverboard
+ | Pre-order, First orders expected to dispatch end of January 2027
+
+ | NFC Accessory Kit
+ | Pre-order, First orders expected to dispatch end of January 2027
+
+Lead times include production. Once your order ships, delivery typically takes 3 to 8 business days depending on destination. You will receive a tracking email automatically once your order leaves our warehouse; from that point, standard carrier transit times apply.
+
+For orders paid by bank transfer, delivery lead times start from the date payment is received.
+
+If you have not received a tracking notification within the stated lead time, please contact us at sales@pollen-robotics.com with your order number.
+
+3. Shipping Costs
+
+Shipping is calculated at checkout based on your order size and delivery destination. Rates are shown before you confirm payment.
+
+For large B2B orders, shipping is quoted individually based on destination, volume, and packaging requirements. Please contact sales@pollen-robotics.com for a quote on orders of 10 units or more or for orders with multiple delivery addresses.
+
+4. Delivery Regions, Taxes and Duties
+
+European Union. Orders ship from our French warehouse. VAT is calculated at checkout at the rate applicable in your delivery country, including on shipping, and added to your order total. No customs formalities or import duties apply.
+
+United States. Orders ship from our US warehouse, nevertheless some import duties apply as our prodct is originated in China and currently there are import duties in place. Sales tax is applied where we are registered to collect it, based on your delivery address.
+
+United Kingdom, Switzerland, Norway and other non-EU destinations. Orders ship from our French warehouse and are subject to customs clearance in the destination country. Import VAT and any applicable duties may be payable by the recipient to the carrier or customs authority on delivery, unless collected at checkout.
+
+Reachy Mini orders shipped from China are sent DDP (Delivered Duty Paid). Pollen Robotics manages customs clearance, and applicable import duties and taxes are calculated and charged at checkout. No additional charges apply on delivery.
+
+5. Carriers
+
+We ship via DHL, FedEx, Colissimo and Mondial Relay depending on your destination and the delivery option selected. The carrier and tracking details are confirmed in your shipping notification email.
+
+Certain orders require a signature on delivery. Where a signature is required, this is indicated at checkout.
+
+6. Delivery Issues
+
+If your package arrives damaged:
+
+- Note the damage with the carrier at the time of delivery
+
+- Take photos of the packaging and the product
+
+- Contact us at sales@pollen-robotics.com within 15 days of delivery
+
+If your package is marked as delivered but you have not received it, contact us at sales@pollen-robotics.com with your order number. We will open an investigation with the carrier on your behalf.
+
+Pollen Robotics cannot be held responsible for delays caused by customs processing, carrier issues, strikes, natural events, or other circumstances beyond our control.
+
+7. Contact
+
+For any shipping-related questions:
+
+Pollen Robotics SAS, a Hugging Face company
+2 Place Jean Jaurès, 33000 Bordeaux, France
+sales@pollen-robotics.com
+
+          [
+            Youtube
+
+          ](https://www.youtube.com/pollen-robotics)
+
+          [
+            Twitter
+
+          ](https://x.com/pollenrobotics)
+
+          [
+            Linkedin
+
+          ](https://www.linkedin.com/company/pollen-robotics)
+
+          [
+            Github
+
+          ](https://github.com/pollen-robotics)
+
+  About us
+
+  Help & Questions
+
+  Refund Policy
+
+  Legal Notice
+
+  Terms of Service
+
+  Privacy Policy
+
+  Shipping Policy
+
+  Terms of Sale
+
+##
+      Search
+
+            Search
+
+              Clear
+
+####
+      Products
+
+-
+
+      Accessory Pack
+
+Accessory Pack
+
+      €33,00
+
+          Regular price 
+
+          Sale price 
+          €33,00
+
+-
+
+      Charger Pack
+
+Charger Pack
+
+      €33,00
+
+          Regular price 
+
+          Sale price 
+          €33,00
+
+-
+
+      Dev Pack
+
+Dev Pack
+
+      €99,99
+
+          Regular price 
+
+          Sale price 
+          €99,99
+
+-
+
+      Microduck
+
+Microduck
+
+      €340,00
+
+          Regular price 
+
+          Sale price 
+          €340,00
+
+              View all
+
+    Download Quote

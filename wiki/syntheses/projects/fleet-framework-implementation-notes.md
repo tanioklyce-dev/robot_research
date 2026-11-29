@@ -2,7 +2,7 @@
 title: Fleet framework — implementation notes (MCP tool schema + scheduled training on the Spark)
 type: synthesis
 created: 2026-07-04
-updated: 2026-07-04
+updated: 2026-11-29
 tags: [project-scope, implementation, mcp, tool-schema, so-arm101, lerobot, rosetta, dgx-spark, scheduled-training, hil-serl, systemd, async-inference, fleet]
 ---
 
@@ -207,6 +207,9 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 ```
+> [!note] Updated for LeRobot v0.7.0 (2026-11-29)
+> Experiment tracking moved from Weights & Biases to Trackio ([migration table](../../sources/lerobot-remote-inference-docs.md)). Local Trackio logging needs no key; add `--trackio.space_id=<org>/<space>` to sync to a Hugging Face Space with the existing `HF_TOKEN`. Checkpoints are no longer uploaded as artifacts by default.
+
 ```ini
 # /etc/systemd/system/fleet-train.service
 [Unit]
@@ -215,7 +218,7 @@ After=network-online.target
 [Service]
 Type=oneshot
 User=fleet
-Environment=HF_TOKEN=%S/fleet/hf_token WANDB_API_KEY=%S/fleet/wandb
+Environment=HF_TOKEN=%S/fleet/hf_token
 ExecStart=/opt/fleet/train_fleet.sh
 TimeoutStartSec=6h
 ```
@@ -246,7 +249,7 @@ for ckpt in "${!DATASET[@]}"; do
     --policy.type=act --policy.device=cuda \
     --batch_size=64 --steps=100000 \
     --output_dir="$out" \
-    --wandb.enable=true --job_name="$ckpt"
+    --trackio.enable=true --job_name="$ckpt"   # LeRobot >=0.7.0; on <=0.6.x use --wandb.enable=true and export WANDB_API_KEY
 
   score=$(python /opt/fleet/eval_policy.py "$out" "$repo:val")
   base=$(cat "$CKPT_ROOT/$ckpt/deployed_score" 2>/dev/null || echo 0)

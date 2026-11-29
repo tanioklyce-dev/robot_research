@@ -3,8 +3,8 @@ title: MolmoAct2
 type: entity
 subtype: model
 created: 2026-07-25
-updated: 2026-11-07
-sources: 12
+updated: 2026-11-29
+sources: 13
 tags: [molmoact2, molmoact, vla, vision-language-action, flow-matching, per-layer-kv-conditioning, adaptive-depth, fast-tokenizer, hybrid-action-head, allen-institute, molmo, real-world-deployment, open-source, open-data]
 ---
 
@@ -105,6 +105,7 @@ From the [GitHub repo](../sources/molmoact2-github-repo.md) and the [SO-100/101 
 
 ## Mentioned in
 
+- [RoboTrack blog (Ai2)](../sources/ai2-robotrack-blog.md) — MolmoAct 2 footage is one of four video sources in RoboTrack-Bench.
 - [MolmoAct2 paper (Fang, Duan et al. 2026)](../sources/molmoact2-paper.md) — the primary source.
 - [MolmoAct2-SO100_101 model card](../sources/molmoact2-so100-101-model-card.md) — the SO-100/101 checkpoint; 5B params, ~16 GB bf16, absolute joint-pose control.
 - [MolmoAct2 GitHub repo](../sources/molmoact2-github-repo.md) — full checkpoint family, LeRobot-native training, FastAPI deployment servers, ManiSkill sim eval.

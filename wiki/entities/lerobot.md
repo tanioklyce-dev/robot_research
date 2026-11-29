@@ -4,7 +4,7 @@ type: entity
 subtype: software-framework
 created: 2026-05-10
 updated: 2026-11-29
-sources: 69
+sources: 71
 tags: [lerobot, imitation-learning, hugging-face, framework, open-source, act, mobile-manipulator, smolvla, pi0, tutorial, iclr-2026, xvla, sourccey, plugin-system]
 ---
 
@@ -188,14 +188,36 @@ Runway fine-tuned [Praxis-1](praxis-1.md) on **3,956 public SO-100/SO-101 LeRobo
 
 A fork's `export` branch adds scripts that compile ACT, SmolVLA, π0, π0.5 and GR00T N1.7 to [ExecuTorch](executorch.md)-TensorRT, ONNX-TensorRT or Torch-TensorRT, and `lerobot-rollout` runs the resulting folder like a checkpoint ([benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). Before the robot moves, the rollout checks the compiled policy against actions PyTorch computed at export time. NVIDIA and Meta say they are working with the LeRobot team to bring ExecuTorch export upstream ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). As of 2026-11-29 it is a personal fork. The rollout plays a whole chunk and then holds the arm still while the next is computed; [real-time chunking](#real-time-chunking-guided-and-trained-modes-checked-2026-11-14) is not part of it.
 
+## v0.7.0 (2026-11-05): language in the loop, scale, remote inference
+
+The release *"rebuilds installation, training, inference and the hardware layer"* ([release notes and blog](../sources/lerobot-v0-7-0-release.md)).
+
+**What changes for an existing setup:**
+- Linux installs pull **CUDA 13 torch** and need NVIDIA driver 580.65+.
+- Feetech and Dynamixel move to one rustypot-backed `SerialMotorsBus`; the vendor-SDK helpers are removed, calibration files are kept.
+- `lerobot.async_inference` is **removed**. The replacement is `lerobot-policy-server` plus `lerobot-rollout --inference.type=remote`, over Zenoh. It admits only drivers that declare position-hold support (mobile bases do not), and five policies are validated on hardware through it: ACT, SmolVLA, XVLA, EVO1 and LaWAM ([remote inference docs](../sources/lerobot-remote-inference-docs.md)).
+- Weights & Biases is replaced by Trackio; FSDP checkpoints from ≤0.6.x cannot be resumed.
+- Two silent bugs are fixed: `use_peft=true` used to fully fine-tune, and seven image augmentations did nothing on uint8 frames. Runs trained before this release that relied on either should be read with that in mind.
+
+**What is new:**
+- `--interactive=true` rollouts take `/subtask`, `/vqa` and `/autosteer` from the terminal, with an external VLM planner as an option.
+- Disk-less streaming and LanceDB datasets; the blog counts 300 TB of open data in LeRobot format.
+- Seven world action models now ship (Cosmos 3, FLUX 3 Action, LaWAM, Long-WAM added), plus G0.5, LingBot-VLA 2.0, DM0.5 and Wall-OSS-0.5.
+- YAM and reBot B601 arms; SONIC's decoder on the Unitree G1.
+- `lerobot-eval` reports 95% Wilson confidence intervals.
+
+The CUDA 13 move lines up with the [ExecuTorch-TensorRT](executorch.md) wheels (CUDA 13.2), and the unfamiliar policy names in that project's tracking issue are this release's additions.
+
 ## Mentioned in
 
+- [LeRobot v0.7.0 docs: Remote Inference](../sources/lerobot-remote-inference-docs.md) — commands, admitted robots (position-hold required; mobile bases excluded) and policies, Zenoh TLS/ACL setup, W&B to Trackio table.
+- [LeRobot v0.7.0 release notes and blog (2026-11-05)](../sources/lerobot-v0-7-0-release.md) — interactive language-steered rollouts, disk-less streaming, FSDP2 training, four more world action models, Zenoh remote inference; a long list of breaking changes.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — NVIDIA and Meta say they are working with the LeRobot team on ExecuTorch export; four LeRobot policies benchmarked on two Jetsons.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — the `export` branch of a personal fork: three export scripts, `lerobot-rollout` on a compiled folder, an export-time accuracy check.
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — the EnvHub recipe in detail: `lerobot-eval --env.type=isaaclab_arena --env.hub_path=nvidia/isaaclab-arena-envs` with `nvidia/smolvla-arena-gr1-microwave`; documented against Arena release/0.1.1 + Isaac Sim 5.1, with hand-pinned numpy and a reported `packaging` conflict — whether EnvHub tracks Arena v0.3 is unstated.
 - [NVIDIA to acquire Hugging Face](../sources/nvidia-hugging-face-acquisition.md) — the maintainer changes hands.
 
-> [!note] Curated list — **65** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **67** source pages link here; the ones below are those that shaped this page.
 
 
 - [LeRobot ICLR 2026 paper](../sources/lerobot-iclr-2026-paper.md) — **canonical academic reference**; Cadene, Aliberts, Capuano, …, Wolf; 17 HF authors.

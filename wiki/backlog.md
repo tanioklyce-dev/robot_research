@@ -10,6 +10,15 @@ tags: [backlog, lint, todo, knowledge-gaps]
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
 
+## [2026-11-29] From the news-sweep ingest
+- **Read the Business Insider funding roundup and the Crunchbase data behind it.** The [funding tally](sources/robotics-funding-2026-crunchbase-tally.md) rests on three secondaries; the $47.4B figure appears elsewhere as an H1-2026 total, not a 2025 total.
+- **Find the NIH RePORTER record** for Hello Robot's Phase IIB award (title: "Stretching their Reach…") and replace the trade article as the citation for amount and dates.
+- ~~Project syntheses still give `lerobot.async_inference` commands~~ — swept 2026-11-29 (see log). **Follow-up:** read the remote-inference policy and hardware support tables (not captured readably) and check whether the XLeRobot and Rosetta drivers declare position-hold on v0.7.0.
+- **RoboTrack tech report** not read; per-source tables and tracker speed are there if anywhere.
+- **Apptronik primaries** (Apollo 2 page) and a **GXO entity page**: GXO now appears as customer of both Agility and Apptronik.
+- **Not ingested from the same sweep:** UBTECH Walker S3 (2026-11-29), Physical Intelligence's reported $1.05B Series C (unconfirmed by the company).
+- **Microduck:** re-check the store banner and look for a first confirmed delivery in January 2027.
+
 ## [2026-11-16] Forecast scoring schedule
 Score **both** forecasts in the first two weeks after each quarter ends: the [home robot forecast](syntheses/society/home-robot-forecast-2026-2028.md) (sets A, B, C for JEPA, D for grocery, F for cooking, G for laundry and cleaning and H for pet care) and the [assistive robot forecast](syntheses/assistive/assistive-robot-forecast-2026-2030.md) (set R homes tally, 22 set-E events). Build the set-A delivery tally with sources, resolve the 20 set-B events and the 13 set-C (JEPA) events, compute a Brier score for each set, and append to the page's scorecard. **Never edit the forecasts themselves.**
 - [ ] **Checkpoint 1**: quarter ended 2026-12-31; score in January 2027.

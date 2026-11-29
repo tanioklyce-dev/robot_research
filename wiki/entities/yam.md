@@ -3,8 +3,8 @@ title: YAM (i2RT)
 type: entity
 subtype: robot
 created: 2026-07-04
-updated: 2026-11-16
-sources: 21
+updated: 2026-11-29
+sources: 22
 tags: [yam, i2rt, robot-arm, teleoperation, data-collection, affordable, groot, bimanual, molmoact2]
 ---
 
@@ -32,6 +32,7 @@ tags: [yam, i2rt, robot-arm, teleoperation, data-collection, affordable, groot, 
 
 ## Mentioned in
 
+- [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — native single and bimanual YAM support with a gravity feed-forward term.
 - [DM-J4340-2EC](../sources/damiao-dm-j4340-2ec-datasheet.md) / [DM-J4310-2EC](../sources/damiao-dm-j4310-2ec-datasheet.md) datasheets — the 40:1 / 10:1 gearing behind YAM's gravity-comp mode.
 - [Torque-controllable arms](../syntheses/platforms/torque-controllable-arms.md) — YAM is the one arm in the wiki whose vendor documents a gravity-comp mode.
 - [i2RT YAM Arm Documentation](../sources/i2rt-yam-docs.md) — primary source.

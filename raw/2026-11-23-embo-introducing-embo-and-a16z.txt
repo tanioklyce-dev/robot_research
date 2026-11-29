@@ -1,0 +1,680 @@
+Sources: https://embo.com/introducing-embo (company post, Nov 23 2026) and https://a16z.com/announcement/investing-in-embo/ (lead investor post)
+Retrieved: 2026-11-29 (curl; text extracted)
+
+===== DOCUMENT 1: Introducing Embo =====
+
+Introducing Embo | Embo
+
+#
+      Embo
+
+      News
+      Company
+      Careers
+
+      Contact
+
+    News
+    Company
+    Careers
+    Contact
+
+# Introducing Embo
+
+        Nov 23, 2026
+
+Embo is building the next generation of frontier AI models, with a deep understanding of physical reality and fine-grained motor skills. We are partnering with a16z in a $110M Seed round.
+
+Today, we are excited to introduce Embo.
+
+We are building the brain for intelligent robots to help people around the
+world.
+
+We believe intelligent robots will unlock an era of abundance, making goods and
+services affordable for everybody. But to deploy robots at scale and help
+people around the world, they need to work out of the box in unfamiliar
+scenarios. At Embo, we are building the next generation of frontier AI models,
+with a deep understanding of physical reality and fine-grained motor skills.
+
+Today's robot skills are fragile. When facing new situations or objects, they
+often get confused and break down. Demonstrations can teach robots repetitive
+behaviors, but they cannot cover every object or situation a robot will
+encounter in the world. We need general pretraining at internet scale to fill
+the gaps between individual tasks and practice to develop reliable motor
+skills.
+
+World models unlock a path to general robots. Instead of being limited to task
+demonstrations, our robot brain pretrains from massive amounts of internet
+videos. Predicting video teaches it about objects, physical interactions, and
+how tasks unfold. World models also provide a training ground for
+self-improvement at scale. Our robot brain practices motor skills in diverse
+imagined scenarios, making it robust to unexpected situations in the real
+world. Physical understanding and practice prepare our robot brain to work in
+unfamiliar situations out of the box.
+
+Our team has pioneered seminal work in AI including Dreamer, VideoGPT, and
+Diffusion Forcing, with experience from Google DeepMind, Meta Superintelligence
+Labs, NVIDIA Cosmos, UC Berkeley, and MIT. Previously, we have built world
+model agents and developed the infrastructure to train multimodal models across
+70,000 GPUs. At Embo, we are applying that experience to solve robotics with a
+frontier AI approach, focusing on generalization.
+
+We are building one unified model, pretrained from scratch at internet scale,
+finetuned on robot experience from our humanoid fleet, and post-trained by
+reinforcement learning. Our architecture and algorithms handle the information
+density of streaming video and high-frequency motor skills that language models
+lack. This requires performant infrastructure and algorithms that advance the
+field. We are focused on pushing general robot capabilities and will share our
+progress as it unfolds.
+
+We have raised a $110M Seed round led by Andreessen Horowitz. We are excited to
+partner with them, Khosla Ventures, DST Global, NVIDIA, and other strategic
+investors to bring reliable intelligent robots into the world.
+
+We have a unique opportunity to advance technology and accelerate the world
+toward a future of abundance.
+
+If you want to solve physical AI, join us.
+
+#### Embo
+
+      Home
+      News
+      Company
+      Careers
+      Contact
+
+        [](https://x.com/emboai)
+        [](https://youtube.com/@Embo_AI)
+        [](https://linkedin.com/company/EmboAI)
+        [](https://www.facebook.com/61596881907474)
+        [](https://instagram.com/embo_inc)
+
+        Terms
+        Privacy
+
+        Embo © 2026
+
+===== DOCUMENT 2: a16z, Investing in Embo =====
+
+Investing in Embo | Andreessen Horowitz
+
+                Portfolio
+
+                Team
+
+                Focus Areas
+
+                  Focus Areas
+
+                            AI
+
+                            American Dynamism
+
+                            Bio + Health
+
+                            Consumer
+
+                            Cultural Leadership Fund
+
+                            Enterprise
+
+                            Fintech
+
+                          [
+                            Frontier                                                      ](https://a16zfrontier.com/)
+
+                            Growth
+
+                            Infrastructure
+
+                            Perennial
+
+                            Speedrun
+
+                Content
+
+                  Content
+
+                            News & Content
+
+        News & Content
+
+#### The Latest
+
+				Infra
+
+####
+
+					new
+
+			[
+				Investing in Embo			](https://a16z.com/announcement/investing-in-embo/)
+
+					Justine Moore, Raghu Raghuram, and Matt Bornstein
+
+				Consumer
+
+####
+
+					new
+
+			[
+				Welcome to the B2A Economy: How Agents Buy			](https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy/)
+
+					Olivia Moore and Justine Moore
+
+				General
+
+####
+
+					new
+
+			[
+				Welcome Edgard Kagan			](https://a16z.com/welcome-edgard-kagan/)
+
+					Anne Neuberger
+
+				Enterprise
+
+####
+
+			[
+				Investing in Linq			](https://a16z.com/announcement/investing-in-linq/)
+
+					Kimberly Tan, Josh Elman, and Kenan Saleh
+
+                            Newsletters
+
+                            Podcast Network
+
+                            New Media
+
+                            Books
+
+                Programs
+
+                  Programs
+
+                          [
+                            a16z Build                                                      ](https://build.a16z.com/)
+
+                            College Talent
+
+                Company
+
+                  Company
+
+                            About
+
+                          [
+                            Jobs                                                      ](https://jobs.a16z.com/jobs)
+
+                            Offices
+
+                          [
+                            a16z Global                                                      ](https://a16z.com/global/)
+
+                            Strategic Partnerships
+
+                      [
+              Twitter
+
+            ](https://x.com/a16z)
+                      [
+              Linkedin
+
+            ](https://www.linkedin.com/company/a16z/)
+                      [
+              Facebook
+
+            ](https://www.facebook.com/andreessenhorowitz)
+                      [
+              Instagram
+
+            ](https://www.instagram.com/a16z/)
+                      [
+              Youtube-alt
+
+            ](https://www.youtube.com/@a16z)
+                      [
+              Substack
+
+            ](https://a16z.substack.com)
+
+              Close
+
+                                Infra
+
+# Investing in Embo
+
+          [Justine Moore](https://a16z.com/author/justine-moore/), [Raghu Raghuram](https://a16z.com/author/raghu-raghuram/), and [Matt Bornstein](https://a16z.com/author/matt-bornstein/)
+
+            Posted
+            November 23, 2026
+
+        Subscribe
+
+     Share
+
+           Share
+
+            Email
+
+            X
+
+            LinkedIn
+
+            Facebook
+
+            Hacker News
+
+            WhatsApp
+
+            Flipboard
+
+            Reddit
+
+                  [
+
+              ](https://embo.com/)
+
+     Share
+
+           Share
+
+            Email
+
+            X
+
+            LinkedIn
+
+            Facebook
+
+            Hacker News
+
+            WhatsApp
+
+            Flipboard
+
+            Reddit
+
+Robots can already do remarkable things in demos: fold laundry, prepare food, and sort objects. But demos often hide how fragile those skills still are. Move an object, change the lighting, or introduce something unfamiliar, and the robot can struggle.
+
+AI is now moving off the screen and into the physical world, and that requires models that understand how the physical world works. What kind of model will get us there remains an open question. Some teams are building vision-language-action models, while others are extending general-purpose language models to control robots. [Embo](https://embo.com/)’s conviction is that world models are the next generation of frontier AI: models that learn how the world works, enabling robots to anticipate the consequences of their actions, recover from mistakes, and adapt to unfamiliar situations.
+
+For Danijar Hafner, world model agents have been a decade-long pursuit. His doctoral thesis, Embodied Intelligence Through World Models, explored the foundations of this approach. His work on Dreamer showed how an agent can learn to act by practicing inside a learned world model. Most recently, Dreamer 4 learned to obtain diamonds in Minecraft from previously collected data, training its behavior entirely through imagined experience. He’s now bringing that research to Embo, which is building the brain for the humanoid workforce.
+
+To achieve general robot capabilities, the company is tackling two closely related problems: generalization and resilience. A robot trained in one kitchen needs to work in any other kitchen it has never seen before. And when an object slips or a drawer sticks, it needs to recover and keep going. World models allow robots to learn general knowledge and turn that knowledge into reliable skills.
+
+Robotics has traditionally struggled to produce enough general data to train on. Learning from human demonstrations has driven significant progress, but we can’t demonstrate every task in every environment or every way it might go wrong. World models unlock a much larger source: internet video, which contains an enormous record of how objects move, how materials interact, and how people perform tasks. Embo’s approach starts here, training a world model on massive amounts of video and robot demonstrations so that robots learn general knowledge far beyond what could be collected on their hardware.
+
+Then an agent practices skills inside that model, trying different actions across imagined scenarios and improving through reinforcement learning. The world model provides physical knowledge, and practice turns that knowledge into skills.
+
+This creates a path for robot learning to scale with compute. An agent can learn from far more experience than we could practically collect on physical hardware, including the failures and unexpected situations that demonstrations rarely capture, so it practices recovering as well as succeeding. Video models have made extraordinary progress in modeling the physical world, and Embo aims to turn that progress into a foundation for robot skills. The team is building a unified multimodal model that combines internet-scale pretraining with reinforcement learning, both in imagination and in the real world. Early results have been remarkably promising.
+
+Danijar has teamed up with Wilson Yan, whose work includes VideoGPT and years of collaboration with Danijar on world models. The broader team has pioneered research including Dreamer, VideoGPT, and Diffusion Forcing, bringing together experience from Google DeepMind, Meta Superintelligence Labs, NVIDIA Cosmos, Berkeley, and MIT. They’ve spent years developing the world models and learning algorithms this effort requires. Now they’re bringing them together at a much larger scale.
+
+A robot that can enter a new environment and work reliably could transform how we manufacture goods, move products, and deliver services. Building the intelligence that makes this possible is an enormous technical undertaking, with the potential to make goods and services more abundant and affordable. We’re excited to lead Embo’s round and partner with Danijar, Wilson, and the team as they build the brain for that future.
+
+    About the Contributors
+
+#### Justine Moore
+
+- [X](https://x.com/venturetwins)
+
+- [Linkedin](https://www.linkedin.com/in/justinemoore94/)
+
+is a partner on the investing team at Andreessen Horowitz, where she focuses on AI — both foundation models and applications.
+
+                More From this Contributor
+
+- [X](https://x.com/venturetwins)
+
+- [Linkedin](https://www.linkedin.com/in/justinemoore94/)
+
+-
+        [
+          Welcome to the B2A Economy: How Agents Buy
+          Olivia Moore and Justine Moore
+        ](https://a16z.com/welcome-to-the-b2a-economy-how-agents-buy/)
+
+-
+        [
+          Welcome to the B2A Economy
+          Olivia Moore and Justine Moore
+        ](https://a16z.com/welcome-to-the-b2a-economy/)
+
+-
+        [
+          Investing in Highstock
+          Olivia Moore and Justine Moore
+        ](https://a16z.com/announcement/investing-in-highstock/)
+
+-
+        [
+          AI Micro Dramas, Generative Media, and the Future of Creativity
+          Justine Moore
+        ](https://a16z.com/podcast/ai-micro-dramas-generative-media-and-the-future-of-creativity/)
+
+-
+        [
+          AI, Design, and the Power of Open Models
+          Mohammad Norouzi, Justine Moore, and Yoko Li
+        ](https://a16z.com/podcast/ai-design-and-the-power-of-open-models/)
+
+#### Raghu Raghuram
+
+- [X](https://x.com/RaghuRaghuram)
+
+- [Linkedin](https://www.linkedin.com/in/raghuraghuram/)
+
+is a managing partner at Andreessen Horowitz as well as a general partner on the Growth and Infrastructure investing teams.
+
+                More From this Contributor
+
+- [X](https://x.com/RaghuRaghuram)
+
+- [Linkedin](https://www.linkedin.com/in/raghuraghuram/)
+
+-
+        [
+          What iPhone Packaging Reveals About the Robotics Opportunity
+          Raghu Raghuram, Josh Gruenstein, and Martin Casado
+        ](https://a16z.com/podcast/what-iphone-packaging-reveals-about-the-robotics-opportunity/)
+
+-
+        [
+          Investing in Tutor Intelligence
+          Raghu Raghuram, Martin Casado, and Jamie Sullivan
+        ](https://a16z.com/announcement/investing-in-tutor-intelligence/)
+
+-
+        [
+          Investing in Eka Robotics
+          Raghu Raghuram and Yoko Li
+        ](https://a16z.com/announcement/investing-in-eka-robotics/)
+
+-
+        [
+          Former Intel CEO: Why This is the Best Time to Build Hardware
+          Pat Gelsinger, Raghu Raghuram, and Guido Appenzeller
+        ](https://a16z.com/podcast/former-intel-ceo-why-this-is-the-best-time-to-build-hardware/)
+
+-
+        [
+          Building the Cloud for AI Agents | AWS CEO Matt Garman
+          Matt Garman and Raghu Raghuram
+        ](https://a16z.com/podcast/building-the-cloud-for-ai-agents-aws-ceo-matt-garman/)
+
+#### Matt Bornstein
+
+- [X](https://x.com/BornsteinMatt)
+
+- [Linkedin](https://www.linkedin.com/in/mattbornstein/)
+
+is a general partner at Andreessen Horowitz focused on AI and data systems.
+
+                More From this Contributor
+
+- [X](https://x.com/BornsteinMatt)
+
+- [Linkedin](https://www.linkedin.com/in/mattbornstein/)
+
+-
+        [
+          Inside Cursor: The Anatomy of a Generational Startup
+          Matt Bornstein, Sarah Wang, and Martin Casado
+        ](https://a16z.com/podcast/inside-cursor-the-anatomy-of-a-generational-startup/)
+
+-
+        [
+          Cursor + SpaceXAI: the fastest iterating team wins
+          Sarah Wang, Matt Bornstein, and Martin Casado
+        ](https://a16z.com/cursor-spacexai-the-fastest-iterating-team-wins/)
+
+-
+        [
+          The Engine Powering Open-Source AI 
+          Simon Mo, Elena Burger, and Matt Bornstein
+        ](https://a16z.com/podcast/the-engine-powering-open-source-ai/)
+
+-
+        [
+          Investing in Mirendil
+          Matt Bornstein and Malika Aubakirova
+        ](https://a16z.com/announcement/investing-in-mirendil/)
+
+-
+        [
+          Why We Need Continual Learning
+          Malika Aubakirova and Matt Bornstein
+        ](https://a16z.com/why-we-need-continual-learning/)
+
+                  [
+
+              ](https://embo.com/)
+
+          Want More a16z Infra?
+
+Analysis and news covering the latest trends reshaping AI and infrastructure.
+
+              Learn More
+
+      Recommended For You
+
+                      Enterprise
+
+####
+                        [Investing in Linq](https://a16z.com/announcement/investing-in-linq/)
+
+                Kimberly Tan, Josh Elman, and Kenan Saleh
+
+                      Bio + Health
+
+####
+                        [Investing in Boltz](https://a16z.com/announcement/investing-in-boltz/)
+
+                Jorge Conde and Zak Doric
+
+                      Infra
+
+####
+                        [Investing in First Person Labs](https://a16z.com/announcement/investing-in-first-person-labs/)
+
+                Joel de la Garza and Martin Casado
+
+      Recommended For You
+
+                                  Enterprise
+
+####
+                                    [Investing in Linq](https://a16z.com/announcement/investing-in-linq/)
+
+                      Kimberly Tan, Josh Elman, and Kenan Saleh
+
+                                  Bio + Health
+
+####
+                                    [Investing in Boltz](https://a16z.com/announcement/investing-in-boltz/)
+
+                      Jorge Conde and Zak Doric
+
+                                  Infra
+
+####
+                                    [Investing in First Person Labs](https://a16z.com/announcement/investing-in-first-person-labs/)
+
+                      Joel de la Garza and Martin Casado
+
+                                  Infra
+
+####
+                                    [Investing in General Translation](https://a16z.com/announcement/investing-in-general-translation/)
+
+                      Jennifer Li, Martin Casado, and Jason Cui
+
+                                  Infra
+
+####
+                                    [Investing in Phaze](https://a16z.com/announcement/investing-in-phaze/)
+
+                      Martin Casado
+
+      Recommended for You
+
+                              Enterprise
+
+####
+                                [Investing in Linq](https://a16z.com/announcement/investing-in-linq/)
+
+                    Kimberly Tan, Josh Elman, and Kenan Saleh
+
+                              Bio + Health
+
+####
+                                [Investing in Boltz](https://a16z.com/announcement/investing-in-boltz/)
+
+                    Jorge Conde and Zak Doric
+
+                              Infra
+
+####
+                                [Investing in First Person Labs](https://a16z.com/announcement/investing-in-first-person-labs/)
+
+                    Joel de la Garza and Martin Casado
+
+                              Infra
+
+####
+                                [Investing in General Translation](https://a16z.com/announcement/investing-in-general-translation/)
+
+                    Jennifer Li, Martin Casado, and Jason Cui
+
+                              Infra
+
+####
+                                [Investing in Phaze](https://a16z.com/announcement/investing-in-phaze/)
+
+                    Martin Casado
+
+                              Growth
+
+####
+                                [Investing in Tutor Intelligence](https://a16z.com/announcement/investing-in-tutor-intelligence/)
+
+                    Raghu Raghuram, Martin Casado, and Jamie Sullivan
+
+                              Infra
+
+####
+                                [Investing in Eka Robotics](https://a16z.com/announcement/investing-in-eka-robotics/)
+
+                    Raghu Raghuram and Yoko Li
+
+                              Infra
+
+####
+                                [Investing in TypeSafe AI](https://a16z.com/announcement/investing-in-typesafe-ai/)
+
+                    Jennifer Li, Sarah Wang, Martin Casado, Marc Andreessen, and Ben Horowitz
+
+                              Infra
+
+####
+                                [Investing in Preference Model](https://a16z.com/announcement/investing-in-preference-model/)
+
+                    Jennifer Li
+
+                              Bio + Health
+
+####
+                                [Investing in General Medicine](https://a16z.com/announcement/investing-in-general-medicine/)
+
+                    Vineeta Agarwala, Jorge Conde, Daisy Wolf, and Eva Steinman
+
+                              Frontier
+
+####
+                                [Investing in Conway, the Creator of Underdog](https://a16z.com/announcement/investing-in-conway-the-creator-of-underdog/)
+
+                    Chris Dixon, Gabriel Vasquez, and Elizabeth Harkavy
+
+                              Infra
+
+####
+                                [Investing in doxxnet](https://a16z.com/announcement/investing-in-doxxnet/)
+
+                    Joel de la Garza and Martin Casado
+
+            Load More
+
+## Expert News by a16z
+
+We have built a network of experts who are deeply rooted in technology and how it’s shaping our future. Subscribe to our newsletters to receive their perspectives.
+
+                            See All Newsletters
+
+## Expert News by a16z
+
+We have built a network of experts who are deeply rooted in technology and how it’s shaping our future. Subscribe to our newsletters to receive their perspectives.
+
+                See All Newsletters
+
+Views expressed in “posts” (including podcasts, videos, and social media) are those of the individual a16z personnel quoted therein and are not the views of a16z Capital Management, L.L.C. (“a16z”) or its respective affiliates. a16z Capital Management is an investment adviser registered with the Securities and Exchange Commission. Registration as an investment adviser does not imply any special skill or training. The posts are not directed to any investors or potential investors, and do not constitute an offer to sell — or a solicitation of an offer to buy — any securities, and may not be used or relied upon in evaluating the merits of any investment.
+
+The contents in here — and available on any associated distribution platforms and any public a16z online social media accounts, platforms, and sites (collectively, “content distribution outlets”) — should not be construed as or relied upon in any manner as investment, legal, tax, or other advice. You should consult your own advisers as to legal, business, tax, and other related matters concerning any investment. Any projections, estimates, forecasts, targets, prospects and/or opinions expressed in these materials are subject to change without notice and may differ or be contrary to opinions expressed by others. Any charts provided here or on a16z content distribution outlets are for informational purposes only, and should not be relied upon when making any investment decision. Certain information contained in here has been obtained from third-party sources, including from portfolio companies of funds managed by a16z. While taken from sources believed to be reliable, a16z has not independently verified such information and makes no representations about the enduring accuracy of the information or its appropriateness for a given situation. In addition, posts may include third-party advertisements; a16z has not reviewed such advertisements and does not endorse any advertising content contained therein. All content speaks only as of the date indicated.
+
+Under no circumstances should any posts or other information provided on this website — or on associated content distribution outlets — be construed as an offer soliciting the purchase or sale of any security or interest in any pooled investment vehicle sponsored, discussed, or mentioned by a16z personnel. Nor should it be construed as an offer to provide investment advisory services; an offer to invest in an a16z-managed pooled investment vehicle will be made separately and only by means of the confidential offering documents of the specific pooled investment vehicles — which should be read in their entirety, and only to those who, among other requirements, meet certain qualifications under federal securities laws. Such investors, defined as accredited investors and qualified purchasers, are generally deemed capable of evaluating the merits and risks of prospective investments and financial matters.
+
+There can be no assurances that a16z’s investment objectives will be achieved or investment strategies will be successful. Any investment in a vehicle managed by a16z involves a high degree of risk including the risk that the entire amount invested is lost. Any investments or portfolio companies mentioned, referred to, or described are not representative of all investments in vehicles managed by a16z and there can be no assurance that the investments will be profitable or that other investments made in the future will have similar characteristics or results. A list of investments made by funds managed by a16z is available here: [https://a16z.com/investments/](https://a16z.com/investments/). Past results of a16z’s investments, pooled investment vehicles, or investment strategies are not necessarily indicative of future results. Excluded from this list are investments (and certain publicly traded cryptocurrencies/ digital assets) for which the issuer has not provided permission for a16z to disclose publicly. As for its investments in any cryptocurrency or token project, a16z is acting in its own financial interest, not necessarily in the interests of other token holders. a16z has no special role in any of these projects or power over their management. a16z does not undertake to continue to have any involvement in these projects other than as an investor and token holder, and other token holders should not expect that it will or rely on it to have any particular involvement.
+
+With respect to funds managed by a16z that are registered in Japan, a16z will provide to any member of the Japanese public a copy of such documents as are required to be made publicly available pursuant to Article 63 of the Financial Instruments and Exchange Act of Japan. Please contact compliance@a16z.com to request such documents.
+
+For other site terms of use, please go [here](https://a16z.com/terms-of-use-privacy/). Additional important information about a16z, including our Form ADV Part 2A Brochure, is available at the SEC’s website: [http://www.adviserinfo.sec.gov](http://www.adviserinfo.sec.gov).
+
+        WR25 Back to Top
+
+                        Software Is Eating the World
+
+-
+                                    [](https://x.com/a16z)
+
+-
+                                    [](https://www.linkedin.com/company/a16z)
+
+-
+                                    [](https://www.facebook.com/andreessenhorowitz)
+
+-
+                                    [](https://www.instagram.com/a16z/)
+
+-
+                                    [](https://www.youtube.com/@a16z)
+
+-
+                                    [](https://a16z.substack.com)
+
+                        © 2026 Andreessen Horowitz
+
+-
+                                    [
+                                        Terms of Use                                    ](https://a16z.com/terms-of-use/)
+
+-
+                                    [
+                                        Privacy Policy                                    ](https://a16z.com/privacy-policy/)
+
+-
+                                    [
+                                        Disclosures                                    ](https://a16z.com/disclosures/)
+
+-
+                                    [
+                                        Sitemap                                    ](https://a16z.com/sitemap/)
+
+### Power User Menu
+
+-
+
+				No commands found

@@ -3,8 +3,8 @@ title: Danijar Hafner
 type: entity
 subtype: person
 created: 2026-07-09
-updated: 2026-08-31
-sources: 6
+updated: 2026-11-29
+sources: 7
 tags: [hafner, dreamer, planet, daydreamer, mbrl, world-model, rssm, deepmind]
 ---
 
@@ -23,12 +23,17 @@ The researcher whose through-line **is** the imagination-training branch of mode
 
 The consistent bet: a learned generative dynamics model + policy learning inside it beats both model-free RL (sample cost) and simulators (fidelity/adaptation) — the position [DayDreamer](../sources/daydreamer-paper.md) states most sharply.
 
+## Embo (2026-11)
+
+Hafner is a co-founder of [Embo](embo.md), which announced a $110M seed round on 2026-11-23 to build a world-model "robot brain" for humanoids: video pretraining, practice in imagination, RL post-training ([launch post and a16z announcement](../sources/embo-introducing-embo.md)). It is the Dreamer recipe aimed at physical robots; nothing has been shown yet.
+
 ## Related
 
 - [Dreamer / DreamerV3](dreamer.md) — the method family; [World model](../concepts/world-models/world-model.md) — the concept his line anchors.
 - Downstream of his RSSM: [S5WM](../sources/s5wm-paper.md) (replaces it), [EAWM](../sources/eawm-paper.md) (re-targets its objective).
 
 ## Mentioned in
+- [Introducing Embo / Investing in Embo (2026-11-23)](../sources/embo-introducing-embo.md) — named by a16z as co-founder of Embo, a $110M-seed world-model robotics startup.
 - [Third World Modeling Workshop, Chicago Booth 2026](../sources/chicago-booth-world-modeling-workshop-2026.md) — *"Predict Everything"* keynote on Dreamer 4, plus the panel where he reports that explicitly representing the full belief state lost to sampling from a probabilistic model.
 
 - [PlaNet paper](../sources/planet-paper.md) — first author.

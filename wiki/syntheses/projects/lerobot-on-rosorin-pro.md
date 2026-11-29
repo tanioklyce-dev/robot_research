@@ -2,7 +2,7 @@
 title: LeRobot on ROSOrin Pro — adaptation plan for in-home floor-pickup-and-tidy
 type: synthesis
 created: 2026-05-28
-updated: 2026-05-28
+updated: 2026-11-29
 tags: [lerobot, rosorin-pro, hiwonder, hx-12h, openclaw, smolvla, act, dobb-e, robot-utility-models, async-inference, floor-pickup, in-home, feasibility, project-plan, rosetta]
 ---
 
@@ -76,9 +76,12 @@ From [LeRobot ICLR 2026 paper Tables 2 + 3](../../sources/lerobot-iclr-2026-pape
 | [ACT](../../entities/act.md) | 52 M | 211 MB | **5 ms** | **Real-time; recommended starting point.** |
 | [Diffusion Policy](../../entities/diffusion-policy.md) | 263 M | 1.12 GB | 69.8 ms | Borderline (CPU latency was 3454 ms, 100% timeout in paper); needs TensorRT. |
 | [SmolVLA](../../entities/smolvla.md) | 450 M | 1.75 GB | 99.2 ms | Feasible but **<5 Hz** without TensorRT compilation; the *only* frontier VLA that runs on CPU at all. |
-| [π0](../../entities/pi-zero.md) | 3.5 B | 13.32 GB | 209 ms | **Won't fit on Orin Nano.** Must use LeRobot's [async inference stack](../../sources/lerobot-iclr-2026-paper.md) with a server (laptop/desktop GPU). |
+| [π0](../../entities/pi-zero.md) | 3.5 B | 13.32 GB | 209 ms | **Won't fit on Orin Nano.** Must be served from another machine (laptop/desktop GPU): LeRobot's [async inference stack](../../sources/lerobot-iclr-2026-paper.md) up to v0.6.x, [remote inference](../../sources/lerobot-remote-inference-docs.md) from v0.7.0. |
 
-ACT is the obvious starting point. SmolVLA via async inference (laptop policy server + Orin Nano client over WiFi) is the next step.
+ACT is the obvious starting point. SmolVLA served remotely (laptop policy server + Orin Nano client over WiFi) is the next step.
+
+> [!warning] LeRobot v0.7.0 (checked 2026-11-29)
+> `lerobot.async_inference` is removed. The replacement, [remote inference](../../sources/lerobot-remote-inference-docs.md), admits only robot drivers that declare position-hold support. The listed ones are LeRobot's own followers (SO, Koch, OMX, HopeJr, reBot, YAM). A custom driver for the ROSOrin Pro's HX-12H arm would have to declare it, and its mobile base would not qualify. On ≤0.6.x the original async commands still apply.
 
 ## Three paths to the in-home tidy goal
 
@@ -104,7 +107,7 @@ The canonical LeRobot collect→train→deploy loop uses a leader-follower pair.
 
 ### Path C — Zero-shot pretrained SmolVLA
 
-Try [`lerobot/smolvla_base`](../../entities/smolvla.md) zero-shot via the async inference stack (laptop GPU as policy server, Orin Nano as client). SmolVLA beats π0 by +16.6 pts on real-world SO-100 multi-task ([SmolVLA paper](../../sources/smolvla-paper.md)) — but it was trained on SO-100/SO-101 and the embodiment gap to ROSOrin's HX-12H arm is unproven.
+Try [`lerobot/smolvla_base`](../../entities/smolvla.md) zero-shot via a remote policy server (laptop GPU as server, Orin Nano as client; see the v0.7.0 warning above). SmolVLA beats π0 by +16.6 pts on real-world SO-100 multi-task ([SmolVLA paper](../../sources/smolvla-paper.md)) — but it was trained on SO-100/SO-101 and the embodiment gap to ROSOrin's HX-12H arm is unproven.
 
 **Pros**: zero collection cost.
 **Cons**: likely a baseline, not a solution. Reserve for an early sanity check.

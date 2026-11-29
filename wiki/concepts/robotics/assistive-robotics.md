@@ -2,8 +2,8 @@
 title: Assistive Robotics
 type: concept
 created: 2026-05-09
-updated: 2026-11-16
-sources: 61
+updated: 2026-11-29
+sources: 62
 tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot, accessibility]
 ---
 
@@ -114,8 +114,9 @@ Dated, scoreable predictions through 2030 (homes with an assistive mobile manipu
 
 ## Mentioned in
 
-> [!note] Curated list — **54** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **55** source pages link here; the ones below are those that shaped this page.
 
+- [Hello Robot NIA Phase IIB grant](../../sources/hello-robot-nia-phase-iib-grant.md) — a federally funded three-year study of a mobile manipulator for cognitive, not mobility, impairment.
 - [IEEE Spectrum — Stretch assistive robot](../../sources/ieee-spectrum-stretch-assistive.md)
 - [ITU AI for Good — assistive robots](../../sources/itu-aiforgood-assistive-robots.md)
 - [RELab tenoexo](../../sources/relab-ethz-tenoexo.md)

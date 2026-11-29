@@ -3,8 +3,8 @@ title: Agility Robotics
 type: entity
 subtype: company
 created: 2026-11-22
-updated: 2026-11-22
-sources: 4
+updated: 2026-11-29
+sources: 5
 tags: [agility-robotics, digit, humanoid, logistics, manufacturing, spac, nasdaq, aglt, robofab, robot-as-a-service, nvidia-halos, amazon, sec-filing, industry, capital]
 ---
 
@@ -94,6 +94,7 @@ Earlier wiki text recorded 2024 Amazon warehouse trials of Digit. The filings si
 
 ## Mentioned in
 
+- [GXO and Apptronik letter of intent (2026-11-12)](../sources/gxo-apptronik-loi-1000-apollo.md) — Agility's launch logistics customer signs a conditional intent for up to 1,000 of a competitor's humanoids.
 - [Merger proxy/prospectus, Form 424B3 (2026-10-13)](../sources/agility-churchill-xi-proxy-prospectus-424b3.md) — unit economics, full-year results, the fairness opinion, related-party terms
 - [Form S-1/A (2026-11-16)](../sources/agility-robotics-s-1a-2026-11-16.md) — financials, capital, holders, the backlog's terms, Digit 5 specs
 - [Agility begins trading on Nasdaq as AGLT](../sources/agility-nasdaq-aglt-listing-press-release.md) — the listing, Digit 5 timing, partners, footprint

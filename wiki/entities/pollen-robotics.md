@@ -4,7 +4,7 @@ type: entity
 subtype: company
 created: 2026-05-09
 updated: 2026-11-29
-sources: 13
+sources: 14
 tags: [pollen-robotics, france, bordeaux, hugging-face, open-source, humanoid, reachy, microduck, embodied-ai]
 ---
 
@@ -66,6 +66,7 @@ Microduck core team, per the launch post: **Matthieu Lapeyre**, **Antoine Pirron
 
 ## Mentioned in
 
+- [Pollen store: Microduck shipping status (2026-11-29)](../sources/pollen-store-microduck-shipping-2026-11.md) — demand has pushed new Microduck orders past April 2027.
 - [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — NVIDIA's second Microduck tutorial; Pollen is acknowledged but, unlike the first, has no co-authors.
 - [Reachy 2 product page](../sources/pollen-robotics-reachy.md)
 - [Microduck — Pollen Robotics launch](../sources/pollen-robotics-microduck.md) — the HF acquisition, Bordeaux/Inria origins, the consumer-robot line, the openness caveat.

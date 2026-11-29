@@ -2,7 +2,7 @@
 title: The Robot AI industry — structure, capital, and the gap between the two
 type: synthesis
 created: 2026-08-29
-updated: 2026-11-22
+updated: 2026-11-29
 tags: [agility-robotics, public-markets, industry, physical-ai, humanoid, market-structure, capital, automotive, vertical-integration, economics-of-ml, synthesis]
 ---
 
@@ -158,6 +158,12 @@ Two readings are available and the sources cannot separate them. Either public i
 
 > [!warning] The extreme case
 > **[Foundation Future Industries](../../entities/foundation-robotics.md)** reports ~$24M in government research contracts, **$100M in contracted ARR**, and a 50,000-unit-by-2027 target — against **zero published performance data**, a product page whose payload figure contradicts itself by 2×, an actuator its own company describes two incompatible ways, and a GM partnership claim that GM denied in the plainest available language (*"never had an agreement of any kind"*). It is the sharpest instance in this wiki of the gap this page is built around, and a reminder that the checks below are not academic.
+
+### Late-2026 additions (2026-11-29)
+
+- **Sector total, as reported.** A Business Insider roundup citing Crunchbase puts 2026 robotics and physical AI funding at **$97.3B across 1,200+ deals so far**, against $47.4B in 2025 ([secondary coverage](../../sources/robotics-funding-2026-crunchbase-tally.md)). The original was not read, no data cutoff is given, and the category includes robotaxis (Waymo, $16B), an engineering-simulation company (Prometheus, $12B) and defense drones. Only one humanoid maker appears among the named rounds. It is not comparable with the $8.7B humanoid-venture figure in §1.
+- **A world-model-first entrant.** [Embo](../../entities/embo.md) raised a $110M seed (a16z lead; Khosla, DST Global, NVIDIA) to build a from-scratch video-and-action model for humanoids, founded by the author of Dreamer ([launch post](../../sources/embo-introducing-embo.md)). In §3's terms it is a brain-only posture with its own robot fleet for data; nothing has been shown.
+- **Logistics demand, conditional.** GXO's letter of intent for up to 1,000 Apptronik Apollo units over four years is gated on KPIs and commits no quantity ([press release](../../sources/gxo-apptronik-loi-1000-apollo.md)). GXO is also Agility's customer, so one operator is now trialling two vendors.
 
 ## 6. How to read industry claims in this field
 

@@ -3,8 +3,8 @@ title: Digit
 type: entity
 subtype: robot
 created: 2026-05-08
-updated: 2026-11-22
-sources: 8
+updated: 2026-11-29
+sources: 9
 tags: [digit, agility-robotics, humanoid, bipedal, logistics, gxo, amazon, functional-safety, nvidia-halos]
 ---
 
@@ -58,6 +58,7 @@ Digit is the **inaugural humanoid partner** for **[NVIDIA Halos](nvidia-halos.md
 - [Humanoid platforms survey](../syntheses/platforms/humanoid-platforms-survey.md) — landscape; Digit is the "deployed-at-scale" data point.
 
 ## Mentioned in
+- [GXO and Apptronik letter of intent (2026-11-12)](../sources/gxo-apptronik-loi-1000-apollo.md) — GXO, where Digit operates, will also trial Apollo from 2027.
 - [NVIDIA Halos for Robotics](../sources/nvidia-halos-robotics.md) — Digit as inaugural humanoid Halos partner (Inside-Out safety).
 - [Agility begins trading on Nasdaq as AGLT](../sources/agility-nasdaq-aglt-listing-press-release.md) — the first Agility primary: Digit 5, the deployment record, the order backlog.
 - [Agility / Churchill XI merger proxy](../sources/agility-churchill-xi-proxy-prospectus-424b3.md) — Digit 5 price and build cost, v4 runtime, the five-robot Amazon order.

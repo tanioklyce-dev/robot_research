@@ -2,7 +2,7 @@
 title: XLeRobot on Jetson AGX Orin 64 GB — model stack for speech, reasoning, navigation and manipulation
 type: synthesis
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-11-29
 tags: [xlerobot, agx-orin, dgx-spark, model-selection, speech, asr, tts, wake-word, gemma4, molmo2-er, nav2, rtab-map, act, smolvla, groot, molmoact2, hybrid-inference, memory-budget, power-modes, projects]
 ---
 
@@ -118,7 +118,7 @@ As on every tier, the wiki names the speech tools (sherpa-onnx, Whisper, Parler-
 | exp. | **[MolmoAct2-SO100_101](../../entities/molmoact2.md)** (5B) | **Unmeasured**; fits in memory | — | No Jetson support in the repo; runs as a FastAPI server, here onboard |
 
 - **ACT stays the reflex layer.** It's fast on every tier, and it's the baseline for judging whether the bigger policies are worth their latency.
-- **SmolVLA onboard is plausible here and not on the Orin NX.** Run it through LeRobot's async inference so the arm keeps executing the current chunk while the next one computes. Measure before relying on it.
+- **SmolVLA onboard is plausible here and not on the Orin NX.** Run it asynchronously so the arm keeps executing the current chunk while the next one computes. From LeRobot v0.7.0 the onboard way to do that is local RTC (`--inference.type=rtc`) or a policy server on the same host; the `async_inference` module is removed ([remote inference docs](../../sources/lerobot-remote-inference-docs.md)). Remote admission needs a driver that declares position-hold, which mobile bases do not. Measure before relying on it.
 - **GR00T onboard is slow but works.** With chunked execution (the LeRobot rollout executes 8–16 actions per call), ~4–6 Hz is adequate for tabletop picks. The cost is reactivity, not smoothness. When the Spark is reachable, route GR00T there. Keep the onboard copy loaded, so a Wi-Fi drop mid-task degrades speed but doesn't stop the robot.
 - **One unmeasured upside.** The [Seeed × NVIDIA DLI course](../../sources/seeed-nvidia-dli-rebot-sim-to-real-course.md) documents a **seven-engine full-graph TensorRT build of GR00T 1.7 on AGX Orin under JetPack 7.2**. The official path compiles only the action head. No latency was published, but it's the likeliest route to beating 5.8 Hz on this board ([GR00T on Jetson](../platforms/gr00t-inference-on-jetson.md#a-full-graph-tensorrt-path-exists-unbenchmarked)).
 
@@ -155,7 +155,7 @@ As on every tier, the wiki names the speech tools (sherpa-onnx, Whisper, Parler-
 
 1. **GR00T N1.7 on AGX Orin at MAXN, 50 W and 30 W, official vs full-graph TensorRT.** Six cells. Tests the "memory clock survives" argument (§2) and the full-graph upside.
 2. **Onboard GR00T vs Spark over Wi-Fi, head to head** on the same task and network. Decides whether the hybrid routing in §4 is worth building.
-3. **SmolVLA onboard with async inference**: the unmeasured middle step.
+3. **SmolVLA onboard with asynchronous inference** (local RTC or a same-host policy server from LeRobot v0.7.0): the unmeasured middle step.
 4. **Gemma-4-E4B and 12B tokens/sec on AGX Orin**: replaces §3's extrapolated table.
 5. **MolmoAct2-SO100_101 onboard**: the first Jetson number for any MolmoAct2 checkpoint, on the smallest board it fits.
 

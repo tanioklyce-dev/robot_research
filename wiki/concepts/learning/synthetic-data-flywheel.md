@@ -2,8 +2,8 @@
 title: The synthetic flywheel (supersets, curricula, self-improvement)
 type: concept
 created: 2026-09-02
-updated: 2026-11-10
-sources: 10
+updated: 2026-11-29
+sources: 11
 tags: [synthetic-data, curriculum-learning, autorl, self-improvement, domain-randomization, in-context-learning, self-correction, sim-to-real, waymax, faust, cost, simulation-economics]
 ---
 
@@ -93,6 +93,7 @@ The day after Faust's keynote, [Amir Zadeh](../../entities/lambda.md) priced the
 - [Chain of thought](chain-of-thought.md) / [adaptive depth reasoning](adaptive-depth-reasoning.md) — sequential self-correction vs. parallel sampling.
 
 ## Mentioned in
+- [RoboTrack blog (Ai2)](../../sources/ai2-robotrack-blog.md) — a first synthetic set that gave no gain until its point-motion distribution was matched to real video.
 - [Third World Modeling Workshop — Day 2](../../sources/chicago-booth-world-modeling-workshop-2026-day2.md) — Aleksandra Faust keynote.
 - [Third World Modeling Workshop — Day 3](../../sources/chicago-booth-world-modeling-workshop-2026-day3.md) — Amir Zadeh (Lambda): the cost of a flywheel turn, and [Sim2Reason](../../entities/sim2reason.md).
 - [ToyBlocks (Ai2 blog)](../../sources/ai2-toyblocks-blog.md) — a TAMP-driven generator with a user-controlled training mixture (85,336 demonstrations); world-model rollouts used to fill a held-out spatial region.

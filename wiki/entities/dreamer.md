@@ -3,8 +3,8 @@ title: Dreamer / DreamerV3
 type: entity
 subtype: method
 created: 2026-05-10
-updated: 2026-09-03
-sources: 20
+updated: 2026-11-29
+sources: 21
 tags: [dreamer, dreamer-v3, world-model, model-based-rl, mbrl, hafner, generative-wm]
 ---
 
@@ -68,6 +68,7 @@ The objection is that stability is bought at the cost of representation quality,
 
 ## Mentioned in
 
+- [Introducing Embo / Investing in Embo (2026-11-23)](../sources/embo-introducing-embo.md) — Dreamer's author co-founds a company to apply imagination training to humanoids; a16z cites Dreamer 4's Minecraft result.
 - [DreamerV3 Paper](../sources/dreamer-v3-paper.md)
 - [LeWorldModel Paper](../sources/leworldmodel-paper.md) (as a baseline)
 - [S5WM paper](../sources/s5wm-paper.md) — RSSM→SSM swap

@@ -3,8 +3,8 @@ title: NVIDIA Cosmos
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-11-13
-sources: 62
+updated: 2026-11-29
+sources: 64
 tags: [cosmos, world-model, omnimodal, mixture-of-transformers, world-action-model, video-generation, nvidia, foundation-model, edge]
 ---
 
@@ -64,8 +64,9 @@ Cosmos is the underlying generative video model that's enabling the rise of [Wor
 
 ## Mentioned in
 
+- [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — Cosmos 3 Nano (16.5B) and Edge (4.6B) as LeRobot policies; 97.90% / 97.95% on LIBERO per the blog.
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — Cosmos policies are a v0.3 Arena integration, with shipped experiment configs pairing π0 and Cosmos on 2/18/20 RoboLab tasks and 2/17 kitchen tasks; the January blog also names Cosmos for future *"world-model-driven neural simulation and scenario generation"* inside Arena.
-> [!note] Curated list — **59** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **61** source pages link here; the ones below are those that shaped this page.
 
 - [Cosmos 3 Technical Report](../sources/cosmos-3-technical-report.md)
 - [GR00T N1.6 research page](../sources/groot-n1_6.md) — Cosmos-2B VLM backbone

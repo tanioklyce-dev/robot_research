@@ -2,8 +2,8 @@
 title: Laboratory automation and self-driving labs
 type: concept
 created: 2026-08-30
-updated: 2026-08-30
-sources: 3
+updated: 2026-11-29
+sources: 4
 tags: [lab-automation, self-driving-lab, liquid-handler, workcell, microscopy, qpcr, drug-discovery, mhs, agentic-robotics]
 ---
 
@@ -62,4 +62,5 @@ As of the [MHS preview](../../sources/anthropic-model-hardware-standard-preview.
 
 ## Mentioned in
 
+- [RoboTrack blog (Ai2)](../../sources/ai2-robotrack-blog.md) — pipetting between vials from one demonstration: point tracking 17/20, object masks 8/20, optical flow 5/20.
 - [Previewing the Model Hardware Standard](../../sources/anthropic-model-hardware-standard-preview.md)

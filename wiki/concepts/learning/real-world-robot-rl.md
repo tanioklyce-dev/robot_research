@@ -2,8 +2,8 @@
 title: Real-world robotic reinforcement learning
 type: concept
 created: 2026-07-05
-updated: 2026-11-16
-sources: 33
+updated: 2026-11-29
+sources: 34
 tags: [reinforcement-learning, real-world-rl, manipulation, human-in-the-loop, off-policy-rl, sample-efficiency]
 ---
 
@@ -120,6 +120,7 @@ Real-world RL for manipulation went from "considered infeasible" to **100% succe
 
 ## Mentioned in
 
+- [Introducing Embo](../../sources/embo-introducing-embo.md) — RL named as the post-training stage of a humanoid foundation model, with practice done in a learned world model.
 - [ProxFly](../../sources/proxfly-paper.md) — residual RL trained in simulation only, on a cascaded quadcopter controller.
 - [Human-in-the-loop transfer learning in collision avoidance](../../sources/hitl-transfer-learning-collision-avoidance.md) — the hand-written-prior counterpart, and the measurement of when a prior stops paying.
 

@@ -3,8 +3,8 @@ title: Unitree G1
 type: entity
 subtype: robot
 created: 2026-05-08
-updated: 2026-11-17
-sources: 31
+updated: 2026-11-29
+sources: 32
 tags: [unitree-g1, humanoid, bipedal, china, affordable, accessible, groot, whole-body-control]
 ---
 
@@ -77,6 +77,7 @@ The same paper gives the assessed unit's compute as an RK3588 with 8 GB RAM, run
 - [Humanoid platforms survey](../syntheses/platforms/humanoid-platforms-survey.md) — landscape; G1 is the educational-research bridge.
 
 ## Mentioned in
+- [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — SONIC decoder on the G1 (64-dimensional motion tokens to 50 Hz joint targets) and a 23-DoF variant.
 - [SOMA Retargeter post](../sources/nvidia-soma-retargeter-blog.md) — the default configuration in SOMA Retargeter v0.2, with a bundled reference walk; SONIC's SOMA converter targets G1.
 - [Unitree G1 and G1-D pages](../sources/unitree-g1-product-page.md) — the primary for G1, G1 Pro and EDU pricing.
 - [AI Index 2026](../sources/stanford-hai-ai-index-2026.md) — G1 "from $13,500."

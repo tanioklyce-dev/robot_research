@@ -2,7 +2,7 @@
 title: Industrial humanoid forecast, 2026-Q4 to 2028-Q4 — Agility's commitments as a scorecard
 type: synthesis
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 tags: [forecast, predictions, scorecard, industrial-humanoid, agility-robotics, digit, digit-5, logistics, manufacturing, robot-as-a-service, backlog, safety-certification, capital, calibration]
 ---
 
@@ -111,6 +111,7 @@ Scored with the [home robot forecast](home-robot-forecast-2026-2028.md#scoring) 
 ## Known weaknesses
 
 - **One company.** Twelve of fourteen events are about Agility. This scores a firm, not a sector. Figure, Apptronik, Tesla and the Chinese makers may move faster and would be invisible here except through I13 and I14.
+- **A second vendor at the same customer (added 2026-11-29).** GXO signed a letter of intent with Apptronik on 2026-11-12 for up to 1,000 [Apollo](../../entities/apptronik-apollo.md) humanoids over four years, conditional on unpublished KPIs, with first deployment in North America in late 2027 ([GXO press release](../../sources/gxo-apptronik-loi-1000-apollo.md)). It does not resolve any event here. It bears on I1 and I10, since Agility's GXO sites now sit beside a competing trial at the same operator, and it is the kind of sector movement the weakness above says this forecast cannot see. **No probability was changed**; the next scheduled scoring should consider it.
 - **Two thresholds are soft.** The proxy confirms an 800-robot figure but gives it no year, and the $37.8M revenue threshold is an analyst consensus reported by a secondary. Both are kept as fixed thresholds.
 - **Filed before the proxy was read.** The numbers were set a few hours before the unit economics were known. The proxy's build cost and thin mid-2026 cash would, if anything, argue for a higher I11 (new capital) than was filed; the row is left as filed and this is noted so the scoring can be read in that light.
 - **Disclosure sets resolvability.** Agility has never published a unit count. If it keeps reporting hours and facilities, the unit rows stay unresolved.

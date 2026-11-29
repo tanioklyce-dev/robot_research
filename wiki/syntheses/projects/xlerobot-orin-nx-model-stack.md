@@ -2,7 +2,7 @@
 title: XLeRobot on Jetson Orin NX 16 GB — model stack for speech, reasoning, navigation and manipulation
 type: synthesis
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-11-29
 tags: [xlerobot, orin-nx, dgx-spark, model-selection, speech, asr, tts, wake-word, gemma4, molmo2-er, nav2, rtab-map, act, smolvla, groot, off-board-inference, graceful-degradation, memory-budget, projects]
 ---
 
@@ -41,7 +41,7 @@ This is the per-robot instance of the [fleet agentic framework](fleet-agentic-fr
 | **Planner** | **Gemma-4-E2B** (measured class) or **E4B** | Gemma-4-31B / 26B-A4B for requests the small planner can't handle | Small planner only |
 | **Spatial grounding** | — (doesn't fit alongside the rest) | **Molmo2-ER-4B** (`point_at`) | Named-pose goals only |
 | **Navigation** | **Nav2 + RTAB-Map + D435i + wheel odometry** | — | Fully onboard: works |
-| **Manipulation** | **ACT**, one checkpoint per skill | **SmolVLA**, then **GR00T N1.7** (LeRobot async or ZMQ) | ACT skills only |
+| **Manipulation** | **ACT**, one checkpoint per skill | **SmolVLA**, then **GR00T N1.7** (LeRobot remote inference or ZMQ) | ACT skills only |
 | **Speech out** | TTS on the CPU | — | Works |
 
 ## 1. The memory budget
@@ -85,7 +85,7 @@ What changes on the Orin NX:
 | Step | Policy | Where | Rate | Evidence |
 |---|---|---|---|---|
 | 1 | **[ACT](../../entities/act.md)**, one checkpoint per skill | **Onboard** | ≥27.8 Hz | 36 ms on an Orin Nano ([Cutting the Cord](../../sources/cutting-the-cord-untethered-xlerobot.md)); the Orin NX is the stronger board |
-| 2 | **[SmolVLA](../../entities/smolvla.md)** (450M), multi-task | **Spark, LeRobot async** | Unmeasured; well above onboard | 1.4 Hz on an Orin Nano, where the bottleneck is the iterative action expert, not memory ([bring-up plan](xlerobot-nav-manip-teleop-bringup.md)) |
+| 2 | **[SmolVLA](../../entities/smolvla.md)** (450M), multi-task | **Spark, LeRobot remote inference** | Unmeasured; well above onboard | 1.4 Hz on an Orin Nano, where the bottleneck is the iterative action expert, not memory ([bring-up plan](xlerobot-nav-manip-teleop-bringup.md)) |
 | 3 | **[GR00T N1.7](../../entities/nvidia-groot.md)** (3B) | **Spark, ZMQ or async** | **~6–9 Hz on good Wi-Fi**, ~8–10 Hz wired (estimate) | [GR00T on Spark over ZMQ](gr00t-spark-zmq-xlerobot.md); below the memory floor onboard ([GR00T on Jetson](../platforms/gr00t-inference-on-jetson.md)) |
 | — | [MolmoAct2-SO100_101](../../entities/molmoact2.md) (5B) | Spark only | — | ~16 GB bf16; the repo's own design is off-robot behind a FastAPI server |
 
@@ -128,6 +128,9 @@ The [GR00T-over-ZMQ page](gr00t-spark-zmq-xlerobot.md) made the key observation:
 3. **CPU ASR on the Orin NX** (sherpa-onnx vs Whisper small): real-time factor and word error rate with the servos and fan running.
 4. **Wi-Fi round-trip distribution to the Spark** for GR00T and SmolVLA: the number that decides whether off-board manipulation is reliable enough.
 5. **SmolVLA onboard on the Orin NX:** confirms or refutes the extrapolation that it's still too slow (1.4 Hz on the Nano).
+
+> [!note] LeRobot v0.7.0 (checked 2026-11-29)
+> "LeRobot async" on this page now means [remote inference](../../sources/lerobot-remote-inference-docs.md) (`lerobot-policy-server` plus `lerobot-rollout --inference.type=remote`); the old module is removed in [v0.7.0](../../sources/lerobot-v0-7-0-release.md). Two things to check before relying on it for XLeRobot: the client requires a driver that declares position-hold (mobile bases do not; bimanual wrappers depend on configuration), and GR00T is not among the policies validated on hardware through this path, so the ZMQ route stays the documented one for GR00T.
 
 ## Related
 

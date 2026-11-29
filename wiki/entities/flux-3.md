@@ -3,8 +3,8 @@ title: FLUX 3
 type: entity
 subtype: model
 created: 2026-09-07
-updated: 2026-11-12
-sources: 6
+updated: 2026-11-29
+sources: 7
 tags: [flux-3, black-forest-labs, multimodal, flow-matching, self-flow, video-generation, audio, action-prediction, world-model, video-action-model, open-weights]
 ---
 
@@ -74,6 +74,7 @@ These also confirm that FLUX 3 Action exists as a runnable model outside the mim
 
 ## Mentioned in
 
+- [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — FLUX 3 Action as a LeRobot policy: base, SO-101 and DROID checkpoints; inference and LoRA only.
 - [FLUX 3 and FLUX-mimic launch](../sources/flux-3-launch.md)
 - [Praxis-1 technical report](../sources/runway-praxis-1-technical-report.md) — competitor-run FLUX 3 Action numbers: RoboLab-120 42.9%, real Franka 80/100, RT-1 SimplerEnv 39.7%.
 - [Praxis-1 launch](../sources/runway-praxis-1-launch.md) — FLUX 3 Action as the runner-up on RoboLab-120.

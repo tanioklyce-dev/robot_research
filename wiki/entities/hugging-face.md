@@ -4,7 +4,7 @@ type: entity
 subtype: organization
 created: 2026-05-10
 updated: 2026-10-24
-sources: 35
+sources: 36
 tags: [hugging-face, foundation-models, open-source, lerobot, robotics, ml-platform, nvidia, acquisition, open-weights]
 ---
 
@@ -50,7 +50,7 @@ tags: [hugging-face, foundation-models, open-source, lerobot, robotics, ml-platf
 ## Mentioned in
 
 
-> [!note] Curated list — 34 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 35 source pages link here; the ones below are those that shaped this page.
 
 - [NVIDIA to acquire Hugging Face](../sources/nvidia-hugging-face-acquisition.md) — $12.93 B; the terms, the neutrality commitments, and where they sit in the filing.
 

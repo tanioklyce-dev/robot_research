@@ -2,8 +2,8 @@
 title: World-action model (WAM)
 type: concept
 created: 2026-06-02
-updated: 2026-11-13
-sources: 43
+updated: 2026-11-29
+sources: 45
 tags: [world-action-model, wam, flux-3, video-action-model, frozen-backbone, world-model, vla, forward-dynamics, inverse-dynamics, policy, cosmos, dreamzero]
 ---
 
@@ -133,8 +133,10 @@ By November 2026 the architecture had reached a flagship product line. [GR00T 2]
 
 ## Mentioned in
 
-> [!note] Curated list — 42 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 44 source pages link here; the ones below are those that shaped this page.
 
+- [LeRobot v0.7.0 release](../../sources/lerobot-v0-7-0-release.md) — seven world action models now ship in LeRobot, with a training stack rebuilt for 5–20B models.
+- [Introducing Embo](../../sources/embo-introducing-embo.md) — a $110M seed for a from-scratch video-and-action model trained by RL in imagination; nothing shown yet.
 - [History-Guided Video Diffusion (DFoT)](../../sources/history-guided-video-diffusion-paper.md) — sampling-time score composition (History Guidance) as a control knob for action-conditioned video models; physical-robot IL result (83%) composing memory + reactivity behaviors never co-present in training data.
 - [Cosmos 3 Technical Report](../../sources/cosmos-3-technical-report.md)
 - [Develop Physical AI with NVIDIA Cosmos 3 (HF blog)](../../sources/nvidia-cosmos-3-hf-blog.md)

@@ -3,8 +3,8 @@ title: Stretch
 type: entity
 subtype: product
 created: 2026-05-07
-updated: 2026-11-08
-sources: 36
+updated: 2026-11-29
+sources: 37
 tags: [stretch, stretch-3, stretch-4, mobile-manipulation, hello-robot, research-robot, holonomic-base, lidar, ros2-jazzy, hesai-lidar, luxonis, feetech]
 ---
 
@@ -101,8 +101,9 @@ These were all demonstrated on **Stretch 2 / 3**; whether they transfer to Stret
 
 ## Mentioned in
 
-> [!note] Curated list — 35 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 36 source pages link here; the ones below are those that shaped this page.
 
+- [Hello Robot NIA Phase IIB grant (2026-10-04)](../sources/hello-robot-nia-phase-iib-grant.md) — Stretch 4 as the platform for a three-year dementia-care study with home and care-setting evaluations.
 - [Stretch 4 Datasheet (Rev 5)](../sources/hello-robot-stretch-4-datasheet.md) — canonical Stretch 4 spec sheet.
 - [Stretch 4 launch — Hello Robot purchase + product + forum announcement](../sources/hello-robot-stretch-4-launch.md) — launch announcement + pricing.
 - [Hello Robot Stretch Documentation](../sources/hello-robot-stretch-docs.md)

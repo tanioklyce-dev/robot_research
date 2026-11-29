@@ -4,13 +4,13 @@ type: entity
 subtype: robot
 created: 2026-08-27
 updated: 2026-11-29
-sources: 15
+sources: 16
 tags: [microduck, isaac-lab, newton, microduck-arena, pollen-robotics, hugging-face, biped, reinforcement-learning, sim-to-real, mjlab, dynamixel, rk3566, consumer-robotics, education]
 ---
 
 **Vendor page:** [pollen-robotics.com/microduck](https://pollen-robotics.com/microduck/) · **Code:** [`pollen-robotics/microduck`](https://github.com/pollen-robotics/microduck) (runtime, Rust) · [`pollen-robotics/microduck_rl`](https://github.com/pollen-robotics/microduck_rl) (training, Python)
 
-**Microduck** — a 25 cm, sub-800 g bipedal robot from [Pollen Robotics](pollen-robotics.md) ([Hugging Face](hugging-face.md)'s robotics team), announced **2026-08-27** at an introductory **$399**, shipping before Christmas 2026. Pollen's second consumer robot after [Reachy Mini](reachy-mini.md), and the first robot in this wiki whose **complete RL training recipe ships with the product** ([launch bundle](../sources/pollen-robotics-microduck.md)).
+**Microduck** — a 25 cm, sub-800 g bipedal robot from [Pollen Robotics](pollen-robotics.md) ([Hugging Face](hugging-face.md)'s robotics team), announced **2026-08-27** at an introductory **$399**, with first deliveries targeted before Christmas 2026. **As of 2026-11-29 the store says current pre-orders ship after April 2027**, first ordered first shipped ([store snapshot](../sources/pollen-store-microduck-shipping-2026-11.md)); no delivery is confirmed in any ingested source. Pollen's second consumer robot after [Reachy Mini](reachy-mini.md), and the first robot in this wiki whose **complete RL training recipe ships with the product** ([launch bundle](../sources/pollen-robotics-microduck.md)).
 
 Positioning, per the launch post: *"Reachy Mini is a platform for AI that **interacts**, while Microduck is a platform for AI that **acts**."*
 
@@ -152,6 +152,7 @@ That drives a **BAM M6** model of the XL330 (voltage control law, back-EMF, Coul
 - [Onboard robot service architecture](../concepts/robotics/onboard-robot-service-architecture.md) — the patterns its runtime demonstrates
 
 ## Mentioned in
+- [Pollen store: product page and shipping policy (2026-11-29)](../sources/pollen-store-microduck-shipping-2026-11.md) — current pre-orders ship after April 2027; the policy page still lists first deliveries before Christmas 2026.
 - [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — a ToF-reading navigation policy rewrites gamepad commands for a frozen walker; first ToF emulation in sim, first ToF-conditioned policy on a real duck. Runs on a laptop; no success rates.
 - [SOMA Retargeter post](../sources/nvidia-soma-retargeter-blog.md) — an experiment adapting Bones human motion to MicroDuck and training one tracking controller per clip in Isaac Lab and Newton (simulation only).
 - [microduck_rl expressive-motions and dance-steps branches](../sources/microduck-rl-expressive-motions.md) — Pollen's own expressive motions and dance: eight-channel references, one phase-driven policy per motion, one reported hardware test.

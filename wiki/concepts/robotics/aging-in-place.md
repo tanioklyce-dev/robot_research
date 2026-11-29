@@ -2,8 +2,8 @@
 title: Aging in place
 type: concept
 created: 2026-07-13
-updated: 2026-08-17
-sources: 9
+updated: 2026-11-29
+sources: 10
 tags: [aging-in-place, elder-care, assistive-robotics, adl, iadl, home-modification, caregiving, demand-side]
 ---
 
@@ -51,6 +51,7 @@ Notably, the 2023 NIA guide's *only* named technology is **emergency medical ale
 
 ## Mentioned in
 
+- [Hello Robot NIA Phase IIB grant](../../sources/hello-robot-nia-phase-iib-grant.md) — NIA funding Stretch 4 toward in-home use by older adults with mild cognitive impairment.
 - [Aging in Place: Growing Older at Home (NIA)](../../sources/nia-aging-in-place.md)
 - [Zeroth M1 — product page](../../sources/zeroth-m1-product-page.md)
 - [Matter 1.6 Standard Namespaces](../../sources/matter-1-6-standard-namespaces.md)

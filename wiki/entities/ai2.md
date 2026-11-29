@@ -3,8 +3,8 @@ title: Ai2 (Allen Institute for AI)
 type: entity
 subtype: research-lab
 created: 2026-07-24
-updated: 2026-11-07
-sources: 16
+updated: 2026-11-29
+sources: 17
 tags: [ai2, allen-institute, research-lab, open-source, open-data, seattle, nonprofit, robotics, vla, ai-for-science, ai-for-the-planet, asta, olmoearth]
 ---
 
@@ -35,6 +35,10 @@ means; these are the ends:
 ## ToyBlocks and FoundationWorlds (2026-11-06)
 
 [ToyBlocks](toyblocks.md) is Ai2's first **FoundationWorld**: a narrow simulated domain (one arm, lettered blocks) with automatic TAMP-driven demonstration generation in Isaac Lab, metrics beyond success, and zero-shot transfer to a Franka FR3. Its launch post uses it to test VLA spatial extrapolation, a [Molmo 2](molmo.md) + ManiFlow hierarchy, Claude agents acting through MCP, and video and latent world models (including [LeWM](leworldmodel.md)) against ground-truth state ([Ai2 blog](../sources/ai2-toyblocks-blog.md)). The post also names two Ai2 robotics releases the wiki has not ingested, **MolmoBot** and **MolmoSpaces**. It is a shift in what Ai2's openness means for robotics: from releasing a model to releasing a controllable experimental world.
+
+## RoboTrack (2026-11-23)
+
+[RoboTrack](robotrack.md) is a point-tracking benchmark (307 real videos, 2,522 human-verified tracks), a synthetic training set of 15 million tracks generated in MolmoSpaces, and two fine-tuned trackers ([Ai2 blog](../sources/ai2-robotrack-blog.md)). Leading trackers score 3.0–6.6 AJ lower on it than on RoboTAP; the synthetic data recovers 0.8–2.1. In a pipetting test learned from one demonstration, point tracking completed 17 of 20 trials against 8 for object masks and 5 for optical flow.
 
 ## What Ai2 has built (as tracked here)
 
@@ -79,6 +83,7 @@ counterweight to the closed frontier labs the wiki otherwise tracks.
 
 ## Mentioned in
 
+- [RoboTrack blog (2026-11-23)](../sources/ai2-robotrack-blog.md) — benchmark, 15M-track synthetic set and two trackers for point tracking in manipulation.
 - [OLMo](../sources/olmo-paper.md), [OLMo 2](../sources/olmo-2-paper.md), [OLMoE](../sources/olmoe-paper.md) — the open LLM releases.
 - [Dolma](../sources/dolma-paper.md) — the open corpus.
 - [Molmo and PixMo](../sources/molmo-pixmo-paper.md) — the open VLM + data.

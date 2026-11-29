@@ -2,7 +2,7 @@
 title: XLeRobot — navigate, pick-and-place, teleoperate — sequenced bring-up plan
 type: synthesis
 created: 2026-08-13
-updated: 2026-09-28
+updated: 2026-11-29
 tags: [xlerobot, so-arm101, lerobot, act, smolvla, nav2, rtab-map, orin-nx, dgx-spark, rosetta, teleoperation, data-collection, projects]
 ---
 
@@ -88,9 +88,18 @@ Once one task works, ACT's limits bite — it is single-task and does not genera
 - **+26.6 pts** from community pretraining on an *out-of-distribution* SO-101 pick-and-place task (51.7 → 78.3). Your demos land on a base checkpoint that already understands this arm.
 - Ships as `lerobot/smolvla_base`.
 
-**Architecture: serve it from the Spark over LeRobot's async inference stack**, robot as client. Three reasons, in order of weight:
+> [!warning] LeRobot v0.7.0 changes this path (checked 2026-11-29)
+> The async inference stack this plan was written against is **removed** in [v0.7.0](../../sources/lerobot-v0-7-0-release.md). Its replacement is [remote inference](../../sources/lerobot-remote-inference-docs.md): `lerobot-policy-server` on the GPU machine and `lerobot-rollout --inference.type=remote` on the robot, over Zenoh.
+> - **The robot may not be admitted as a whole.** The client requires the driver to declare position-hold support. The docs say *"mobile bases do not"* and that bimanual wrappers *"depend on their configuration."* XLeRobot is a bimanual arm pair on a mobile base with a third-party driver, so check admission before building on this. Serving the arms only, with the base driven separately, is the likely shape.
+> - **Validated policies** on real robots through this path are ACT, SmolVLA, XVLA, EVO1 and LaWAM. GR00T is not in that list.
+> - **Tuning knobs changed.** The threshold-`g` queue and similarity filter are replaced by `refill_seconds`, `chunk_merge` and blending.
+> - **The default endpoint is unauthenticated TCP.** Over Wi-Fi, use the documented TLS and ACL configuration.
+> - **Onboard alternative:** local RTC (`--inference.type=rtc`) runs inference in a background thread on the same machine, with no server.
+> On LeRobot ≤0.6.x the original text still applies.
+
+**Architecture: serve it from the Spark over LeRobot's remote inference path** (the async inference stack before v0.7.0; see the warning below), robot as client. Three reasons, in order of weight:
 1. **It's the only way to run it fast.** 1.4 Hz onboard is unusable; the Spark is bandwidth-class comparable to Thor, and at 450 M rather than GR00T's 3 B it should sit far under the [~90–120 ms Spark estimate for GR00T](gr00t-spark-zmq-xlerobot.md).
-2. **LeRobot's async client/server is built for this** — threshold-`g` queue management and an observation-similarity filter, designed to keep control responsive across a network hop.
+2. **LeRobot's client/server split is built for this**: the robot keeps executing buffered actions while the server computes the next chunk. Before v0.7.0 this meant threshold-`g` queue management and an observation-similarity filter; from v0.7.0 it is `refill_seconds`, `chunk_merge` and blending ([remote inference docs](../../sources/lerobot-remote-inference-docs.md)).
 3. **Power.** Keeping heavy inference off the robot leaves the 288 Wh pack running the Orin NX and motors only, preserving the stock multi-hour runtime rather than collapsing it.
 
 ---
@@ -147,7 +156,7 @@ Legs A and B are independent. Run them in parallel; the integration is the join.
 | **B1** | RTAB-Map mapping run of the operating area; save the map. | A map you can localize against. |
 | **B2** | Nav2 bringup, costmaps, footprint tuned for the differential base. | `navigate_to` reaches a named pose reliably. |
 | **C1** | Time-sliced bus arbitration; sequence nav → pick as one scripted task. | **Nav-to-object-then-pick runs** — ladder step 1, interim form. |
-| **A3** | Fine-tune SmolVLA from `smolvla_base` on your demos; serve from the Spark via LeRobot async. | Multi-task pick beats the single-task ACT baseline. |
+| **A3** | Fine-tune SmolVLA from `smolvla_base` on your demos; serve from the Spark via LeRobot remote inference (`lerobot-policy-server`; "async" before v0.7.0). | Multi-task pick beats the single-task ACT baseline. |
 | **C2** | Rosetta arm-bus contract, replacing the time-slice. | Arm state available during navigation. |
 
 Phases 0/A1/B1 can all start now. **A2 is the highest-value single milestone** — it is the first point where the robot does something learned, and it validates the whole data flywheel.

@@ -4,7 +4,7 @@ type: entity
 subtype: robot
 created: 2026-05-10
 updated: 2026-11-29
-sources: 44
+sources: 46
 tags: [so-arm, so-arm100, so-arm101, the-robot-studio, low-cost-arm, open-source, lerobot, leader-follower, teleoperation]
 ---
 
@@ -52,8 +52,10 @@ The leader-follower convention is the dominant data-collection pattern for imita
 
 ## Mentioned in
 
-> [!note] Curated list — **44** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **46** source pages link here; the ones below are those that shaped this page.
 
+- [LeRobot v0.7.0 docs: Remote Inference](../sources/lerobot-remote-inference-docs.md) — the SO-101 follower is the worked example and declares position-hold support.
+- [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — the Feetech bus moves to a rustypot-backed `SerialMotorsBus` (calibration files unchanged); a FLUX 3 Action SO-101 checkpoint is published.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — the arm and dataset behind the compiled-policy benchmarks on Orin Nano and Thor.
 - [MakerMods homepage](../sources/makermods-homepage.md) — a retail price point: **$299** for a leader + follower kit, $599 bimanual (2026-11-22)
 

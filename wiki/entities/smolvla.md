@@ -4,7 +4,7 @@ type: entity
 subtype: model
 created: 2026-05-25
 updated: 2026-11-29
-sources: 33
+sources: 35
 tags: [smolvla, vla, vision-language-action, flow-matching, hugging-face, lerobot, smolvlm-2, async-inference, community-datasets, so-arm101, affordable-vla]
 ---
 
@@ -81,8 +81,10 @@ Two caveats from the [benchmark README](../sources/lerobot-compiled-policies-jet
 ## Mentioned in
 
 
-> [!note] Curated list — 33 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 35 source pages link here; the ones below are those that shaped this page.
 
+- [LeRobot v0.7.0 docs: Remote Inference](../sources/lerobot-remote-inference-docs.md) — SmolVLA is one of five policies validated on real robots through the new remote path.
+- [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — the `lerobot.async_inference` module that SmolVLA's server/client pattern used is removed in favour of `lerobot-policy-server`.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — compiled SmolVLA: 120 ms per chunk on an Orin Nano 8 GB against 765 ms eager, in 1.1 GB.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — a compiled SmolVLA folder runs only the task it was exported with.
 - [SmolVLA Paper](../sources/smolvla-paper.md) — primary source.

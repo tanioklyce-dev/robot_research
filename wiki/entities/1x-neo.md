@@ -3,7 +3,7 @@ title: 1X NEO
 type: entity
 subtype: robot
 created: 2026-05-08
-updated: 2026-11-08
+updated: 2026-11-29
 sources: 7
 tags: [1x-neo, humanoid, bipedal, household, consumer, redwood-ai, norway]
 ---
@@ -40,6 +40,10 @@ tags: [1x-neo, humanoid, bipedal, household, consumer, redwood-ai, norway]
 | Price signal | $200 deposit | Not public | from $13.5K |
 
 The **tendon-driven / soft-touch / quiet** design philosophy is a deliberate household-safety choice — traded payload and speed headroom for human-safe operation.
+
+## Delivery status (checked 2026-11-29)
+
+No customer delivery is confirmed. The [order page](../sources/1x-neo-order-page.md) still says *"US Deliveries start 2026"*, unchanged from the 2026-11-08 capture. Third-party trackers dated 2026-11-21 and 2026-11-25 found no verified delivery; one outlet reports shipments to early-access homes without naming a customer. With a month of 2026 left, the company's own date is at risk. Tracked as event B1 in the [home robot forecast](../syntheses/society/home-robot-forecast-2026-2028.md).
 
 ## Related
 - 1X Technologies — manufacturer (Norway / US)

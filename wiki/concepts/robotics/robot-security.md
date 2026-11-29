@@ -2,8 +2,8 @@
 title: Robot Security (Robot Cybersecurity)
 type: concept
 created: 2026-07-15
-updated: 2026-11-08
-sources: 21
+updated: 2026-11-29
+sources: 22
 tags: [robot-security, cybersecurity, ros2, security-assessment, alias-robotics, rsf, misra, safety-vs-security]
 ---
 
@@ -87,6 +87,7 @@ This is an **RSF Application-layer** concern (third-party components, data integ
 - [AI guardrails](../safety/ai-guardrails.md), [LLM-agent architecture / input rail](../agents/llm-agent-architecture.md) — the AI-layer security thread.
 
 ## Mentioned in
+- [LeRobot v0.7.0 docs: Remote Inference](../../sources/lerobot-remote-inference-docs.md) — the policy-server endpoint is unauthenticated TCP by default; TLS, mutual certificates and role ACLs are documented but opt-in.
 - [Frontier-agent containment incidents, summer 2026](../../syntheses/agents/frontier-agent-containment-incidents-2026.md)
 - [Where Security Fits in an AI Agent Stack](../../sources/nvidia-where-security-fits-agent-stack.md)
 

@@ -1,0 +1,98 @@
+Sources (all secondary coverage of one Business Insider roundup of 2026-11-27 citing Crunchbase; the Business Insider article itself was not retrieved):
+ https://www.archyde.com/robotics-and-physical-ai-funding-doubles-to-record-97-3-billion-in-2026/
+ https://runtimewire.com/article/robotics-raised-97-3b-in-2026-and-waymo-and-prometheus-took-28b-of-it (free preview only)
+ https://hyper.ai/en/stories/4ecee991301eccadbf66c7febd0f4912
+Retrieved: 2026-11-29 (curl; text extracted)
+
+===== DOCUMENT 1: archyde =====
+
+[Home](https://www.archyde.com) » [Technology](https://www.archyde.com/category/technology/) » Robotics and Physical AI Funding Doubles to Record $97.3 Billion in 2026
+
+# Robotics and Physical AI Funding Doubles to Record $97.3 Billion in 2026
+
+			November 27, 2026 by [Technology Desk](https://www.archyde.com/author/technology-desk-23747/)
+
+[Robotics and physical AI](https://businessinsider.com/meet-10-robotics-companies-that-raised-most-money-2026-far-2026-11) companies raised a record $97.3 billion across more than 1,200 deals globally in 2026, more than double the $47.4 billion raised in all of 2025, according to Crunchbase.
+
+The investment boom spans established autonomous vehicle fleets, futuristic humanoids, and military contractors building battlefield machines. Defense companies, particularly drone makers, account for some of the [biggest financing rounds](https://briefly.co/anchor/Venture/story/from-waymo-to-jeff-bezos-prometheus-meet-the-biggest-fundraisers-in-robotics-and-physical-ai?f=bluesky_formaela&hl=1) of the year.
+
+According to Crunchbase research lead Gené Teare, who spoke with Business Insider, unmanned aircraft pull in greater financial backing because the underlying tech enjoys higher maturity compared to other experimental robotics sectors.
+
+Waymo landed the sector’s biggest financing round of the year. Its Jaguar robotaxis and new Ojai vehicles operate in 15 US cities, with more expansion planned for 2027.
+
+The company announced a $16 billion Series D in February, valuing Waymo at $126 billion. Dragoneer Investment Group, DST Global, and Sequoia Capital led the round, with backing from majority investor Alphabet.
+
+Jeff Bezos returned to the CEO seat to co-lead Prometheus with former Google X executive Vik Bajaj. The company is building an artificial general engineer to help engineers develop and test products in computer simulations before manufacturing them in the real [world](https://www.archyde.com/category/world/).
+
+Photo: khanlist.com
+
+Prometheus announced a $12 billion Series B in June, valuing the company at roughly $41 billion. Investors included Bezos himself, JPMorgan, BlackRock, and Goldman Sachs.
+
+Palmer Luckey’s defense tech company Anduril Industries secured a $5 billion Series H, doubling its valuation to $61 billion.
+
+Shield AI raised two $2 billion rounds of financing this year. In March, the company raised a $1 billion Series H and a $1 billion equity investment, followed by plans in November to raise another $2 billion to fund the acquisition of radar maker Echodyne.
+
+Zipline International raised $2.3 billion across two rounds, including an $800 million Series H that closed in March and a $1.5 billion Series I in November that valued the company at $21.5 billion. Munich-based Helsing raised a $1.8 billion Series E in July at an $18 billion valuation.
+
+Austin-based Saronic secured a $1.75 billion round in March, valuing the firm at $9.25 billion in a round led by Kleiner Perkins.
+
+Photo: dailyartifact.ai
+
+Uber cofounder Travis Kalanick unveiled Atoms, a Los Angeles-based company building robots for food, mining, and transportation that also absorbed his ghost-kitchen business, CloudKitchens. Atoms announced a $1.7 billion funding round on July 22, led by Andreessen Horowitz.
+
+Skild AI secured a $1.4 billion Series C on January 14, valuing the Pittsburgh-based firm at more than $14 billion in a round led by SoftBank Group. Germany’s Neura Robotics raised a $1.4 billion Series C in June, led by Tether Investments with backing from Amazon, Nvidia, and Bosch.
+
+F-Prime venture capital partner Sanjay Aggarwal identified four primary catalysts fueling the expansion: the rise of autonomous vehicles and defense applications, efforts to rebuild local manufacturing capacity, investments in generational founders, and advanced technologies like humanoids.
+
+Anduril Industries drove its rapid expansion by developing advanced autonomous systems and securing major contracts with the U.S. Department of Defense and border officials. Fueling this growth, the company announced a series of Arsenal projects in January 2025 as hyperscale manufacturing facilities designed to build advanced autonomous weapons systems at scale.
+
+Aggarwal expects the first three categories to keep attracting big checks next year while investors scrutinize humanoids more closely. "You can only raise money on the promise of future revenue for so long," he said.
+
+More on this
+
+- [Why YouTube’s Stricter Policies Are Ending the Era of Extreme Mukbang Creators](https://www.archyde.com/why-youtubes-stricter-policies-are-ending-the-era-of-extreme-mukbang-creators/)
+- [Leaked Footage Reveals EA’s Canceled Open-World Star Wars Game Project Orca](https://www.archyde.com/leaked-footage-reveals-eas-canceled-open-world-star-wars-game-project-orca/)
+- [Credit Card Debt Hits Record $1.29 Trillion but Trails 2008 After Inflation](https://daybreakwire.com/business/credit-card-debt-record-new-york-fed-cost/) (daybreakwire.com)
+- [North Dakota Turkey Trot Draws Record 2,100 Runners, Walkers](https://news-usa.today/north-dakota-turkey-trot-draws-record-2100-runners-walkers/) (news-usa.today)
+
+[Technology Desk](https://www.archyde.com/author/technology-desk-23747/)
+
+Technology Desk at Archyde.
+
+			Categories [Technology](https://www.archyde.com/category/technology/) Tags [business insider](https://www.archyde.com/tag/business-insider/), [Company](https://www.archyde.com/tag/company/), [future](https://www.archyde.com/tag/future/), [humanoid](https://www.archyde.com/tag/humanoid/), [jeff bezos](https://www.archyde.com/tag/jeff-bezos/), [Physical AI](https://www.archyde.com/tag/physical-ai/), [shield ai](https://www.archyde.com/tag/shield-ai/), [technology](https://www.archyde.com/tag/technology/), [Waymo](https://www.archyde.com/tag/waymo/)
+
+===== DOCUMENT 2: RuntimeWire =====
+
+# Waymo and Prometheus account for nearly 29% of reported 2026 robotics funding
+
+Business Insider's November 27th roundup cites Crunchbase data showing $97.3 billion raised so far in 2026, led by Waymo's $16 billion and Prometheus's $12 billion. The roundup gives no data cutoff, and Shield AI's $4 billion entry includes planned November financing.
+
+        By RuntimeWire Staff
+        · Published Nov 27th, 2026, 5:06am CT
+        · Updated Nov 27th, 2026, 9:04am CT
+
+Jeff Bezos, the Amazon founder, co-leads the second-largest fundraiser in a sector tally that Business Insider published on November 27th. Business Insider's November 27th roundup cites Crunchbase data showing $97.3 billion in robotics and physical AI funding so far in 2026, across more than 1,200 deals globally, compared with $47.4 billion in all of 2025. Business Insider's text says "so far"; Business Insider does not establish a data cutoff, and November 27th is the roundup's publication date. The underlying rounds are separate announcements spread across the year.…
+
+## Choose how you keep reading.
+
+Create an account for a 7-day welcome period of unlimited reading of non-Pro stories. After that, your free account includes 3 stories per rolling 7 days. Already registered? Sign in to use your remaining allowance. Pro unlocks unlimited reading, including Pro-only reporting.
+
+          Sign in or create an account
+
+===== DOCUMENT 3: hyper.ai =====
+
+# 10 robotics companies raised the most funding in 2026 so far
+
+Robotics and physical AI funding hit a record in 2026, with $97.3 billion raised across more than 1,200 deals globally so far, according to Crunchbase. That is more than double the $47.4 billion raised in all of 2025, reflecting Silicon Valley’s expanding bet on robotaxis, military drones, humanoids, and other physical AI systems. The boom spans established players such as Waymo and newer humanoid ventures such as Neura Robotics, while defense drone makers including Anduril, Shield AI, Helsing, and Saronic account for some of the largest rounds. Gené Teare, a research lead at Crunchbase, said drones attract more capital because the technology is more mature than other experimental robotics areas.
+
+Sanjay Aggarwal, a partner at F-Prime, cited four drivers: growth in autonomous vehicles and defense, efforts to revive domestic manufacturing, bets on “once-in-a-generation” founders such as Jeff Bezos and Travis Kalanick, and futuristic technologies such as humanoids. He expects the first three categories to keep drawing large checks in 2027, while investors scrutinize humanoids more closely, warning that “you can only raise money on the promise of future revenue for so long.”
+
+Waymo led the sector with a $16 billion Series D announced in February, valuing the Alphabet-majority-owned company at $126 billion. Dragoneer Investment Group, DST Global, and Sequoia Capital led the round. Waymo’s Jaguar robotaxis and new Ojai vehicles operate in 15 US cities, with more planned for 2027. Other top raises include Anduril Industries at $5 billion, Zipline International at $2.3 billion, Atoms at $1.7 billion, and Neura Robotics at $1.4 billion. The figures underscore how autonomous driving and defense have become the most bankable robotics categories, even as investors continue to place speculative bets on humanoids and other emerging physical AI applications.
+
+This news is intelligently aggregated by AI to deliver industry updates efficiently. It does not constitute opinions or advice.
+
+## Related Links
+
+[Meet 10 robotics companies that raised the most money in 2026 (so far)](https://www.businessinsider.com/meet-10-robotics-companies-that-raised-most-money-2026-far-2026-11)
+
+Business Insider

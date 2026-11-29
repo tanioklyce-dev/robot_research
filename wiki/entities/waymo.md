@@ -3,8 +3,8 @@ title: Waymo
 type: entity
 subtype: company
 created: 2026-07-13
-updated: 2026-09-12
-sources: 5
+updated: 2026-11-29
+sources: 6
 tags: [company, autonomous-driving, self-driving, alphabet, world-model, simulation]
 ---
 
@@ -24,6 +24,7 @@ Waymo is the autonomous-driving-domain analog to the manipulation-robotics compa
 
 ## Mentioned in
 
+- [Robotics and physical AI funding in 2026 (reported, secondary)](../sources/robotics-funding-2026-crunchbase-tally.md) — Waymo's $16B Series D at a $126B valuation is the largest round in a reported $97.3B sector total.
 - [The Waymo World Model blog](../sources/waymo-world-model.md)
 - [Stanford HAI — AI Index Report 2026](../sources/stanford-hai-ai-index-2026.md) (Waymo cited in AV context)
 - [TechCrunch — Hello Robot in homes](../sources/techcrunch-hello-robot-homes-2026.md) — Edsinger's self-comparison: Hello Robot as the Waymo of home robots, safety-first.

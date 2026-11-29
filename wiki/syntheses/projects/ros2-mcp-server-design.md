@@ -2,7 +2,7 @@
 title: ROS 2 ↔ MCP server — design doc
 type: synthesis
 created: 2026-07-04
-updated: 2026-07-05
+updated: 2026-11-29
 tags: [project-scope, mcp, ros2, fleet, agent, tool-schema, design, rosetta, nav2, so-arm101]
 ---
 
@@ -114,7 +114,7 @@ tests/          config filtering + envelope + skill + policy tests (pass without
 The `ros_bridge.py` methods are the only TODOs:
 1. ~~`start()` — `rclpy.init()`, node, spin an executor~~ **wired** (`5921d35`) **and hardware-validated** (2026-07-05, ROS 2 Humble); the **action clients** it should create are still TODO.
 2. `navigate_to_pose` → Nav2 `NavigateToPose`. *(Deferred on the XLeRobot — no nav stack yet.)*
-3. `run_policy` → the [Rosetta](../../entities/rosetta.md)/LeRobot async policy action at `policy_endpoint` (skills: pick/place/handover).
+3. `run_policy` → the [Rosetta](../../entities/rosetta.md)/LeRobot async policy action at `policy_endpoint` (from LeRobot v0.7.0 the async module is replaced by [remote inference](../../sources/lerobot-remote-inference-docs.md) over Zenoh; whether Rosetta has moved to it is unchecked) (skills: pick/place/handover).
 4. `detect_objects` → an open-vocab detector/VLM service. **Also the unlock for the [execution rail's Tier 2](#the-execution-rail-what-it-catches-and-what-it-does-not)** — an `id → label` cache over this service's replies is what would let `policy.py` refuse `pick_object` on a knife.
 5. `joint_states` — on LeRobot-native robots this needed a publisher first; **written 2026-07-13** ([`feetech-joint-states`](../../sources/ros2-mcp-server-github.md#feetech--joint_states-publisher-added-2026-07-13-commit-8087288), commit `8087288`, **not yet run on hardware** — start with `--probe`). With it running, `joint_states()` is just a `sensor_msgs/JointState` subscription. Then `speak`, `start_recording` (Rosetta episode_recorder), `estop`.
 6. Named-waypoint resolution; SSE transport for the fleet-master deployment (**add auth** — the tool set is a real actuator surface).

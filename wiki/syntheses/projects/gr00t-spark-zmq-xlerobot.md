@@ -2,7 +2,7 @@
 title: GR00T on DGX Spark, served over ZMQ to XLeRobot (Orin NX 16 GB) — performance estimate
 type: synthesis
 created: 2026-07-08
-updated: 2026-09-28
+updated: 2026-11-29
 tags: [gr00t, dgx-spark, zmq, xlerobot, orin-nx, off-board-inference, latency, vla, fleet, projects]
 ---
 
@@ -78,5 +78,6 @@ What you pay is **reactivity**: actions execute ~150–250 ms after the observat
 ## Open questions
 
 - Actual GR00T latency on a DGX Spark (someone will publish it eventually; verify the ~90–120 ms band).
+- **Note 2026-11-29:** LeRobot v0.7.0 replaces this path with Zenoh-based [remote inference](../../sources/lerobot-remote-inference-docs.md); GR00T is not among the policies validated on hardware through it, and mobile-base drivers are not admitted. The question below now applies to that path.
 - Whether LeRobot's async/gRPC serving path (used by [Rosetta](../../entities/rosetta.md)) beats sync ZMQ REQ/REP under Wi-Fi jitter — architecturally it should (no head-of-line blocking).
 - Measured Wi-Fi round-trip distribution on the actual fleet network.
