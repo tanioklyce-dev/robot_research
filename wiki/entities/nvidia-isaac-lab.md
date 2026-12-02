@@ -3,8 +3,8 @@ title: NVIDIA Isaac Lab
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-11-29
-sources: 46
+updated: 2026-12-01
+sources: 47
 tags: [framework, robot-learning, nvidia, isaac-lab, rl]
 ---
 
@@ -64,6 +64,7 @@ Isaac Lab inherits Isaac Sim's RT-core requirement: it cannot run on [Jetson Tho
 - [MuJoCo Playground](mujoco-playground.md) — competing/parallel learning framework with overlapping backends.
 
 ## Mentioned in
+- [Cosmos3-Edge SO-101 on Thor (HIL repo)](../sources/so101-cosmos-edge-thor-hil.md) — porting a benchmark from 2.3 to 3.0: the quaternion order changes from wxyz to xyzw, and Isaac Sim 6's renderer made frames about 3× darker than the training data. Isaac Sim 5.1 segfaults on an RTX PRO 5000 Blackwell laptop with driver 595.
 
 > [!note] Curated list — 39 source pages link here; the ones below are those that shaped this page.
 

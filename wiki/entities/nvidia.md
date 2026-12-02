@@ -3,8 +3,8 @@ title: NVIDIA
 type: entity
 subtype: company
 created: 2026-05-06
-updated: 2026-11-17
-sources: 97
+updated: 2026-12-01
+sources: 98
 tags: [nvidia, gpu, simulation, physical-ai]
 ---
 
@@ -41,6 +41,8 @@ GPU vendor and the dominant force in the agentic-robotics simulation stack as of
 > [!note] Updated 2026-09-29: the enforcement layer shipped
 > On **2026-09-28** NVIDIA launched the **Open Agent Safety Platform** ([newsroom](../sources/nvidia-newsroom-open-agent-safety-platform.md)). It has two parts. **OpenShell 0.1.0** is open source (Apache-2.0, Rust) and *"now broadly available"* ([walkthrough](../sources/nvidia-openshell-runtime-controls-blog.md)), so the "no GA artifact" line above no longer holds. **[Sentry](nvidia-sentry.md)** is an out-of-band watchdog on **[BlueField-4](nvidia-bluefield.md)** DPUs via DOCA, published as a reference design ([Sentry blog](../sources/nvidia-open-agent-safety-platform-sentry-blog.md)). It is optimized for the **Vera** CPU, and the adopter list is 100+ organizations, including [Anthropic](anthropic.md), [Figure](figure.md) and [Skild AI](skild-ai.md). Governance goes through the Linux-Foundation-hosted **Open Secure AI Alliance**. This is the hardware-vendor move this page would predict: agent safety sold as a reason to buy a CPU and a DPU.
 
+**[Model Risk Bench](model-risk-bench.md)** (2026-11-29), with [Microsoft](microsoft.md), is a CC-BY index that maps third-party LLM evaluations to a 5-category, 25-type risk taxonomy for open-weight models in enterprises ([repo](../sources/nvidia-model-risk-bench-github.md)). It has **no physical or embodied harm category**, so NVIDIA's LLM-risk work and its robot-safety work ([Halos](nvidia-halos.md)) remain separate. At ingest, the repository was three days old and its taxonomy and paper had just been deleted.
+
 ## Related
 - [NVIDIA Isaac Sim](nvidia-isaac-sim.md), [NVIDIA Isaac Lab](nvidia-isaac-lab.md), [Newton physics engine](newton-physics-engine.md), [NVIDIA Cosmos](nvidia-cosmos.md), [NVIDIA Brev](nvidia-brev.md) — products.
 - [NVIDIA GEAR](nvidia-gear.md) — in-house research lab (Jim Fan + Yuke Zhu).
@@ -50,6 +52,7 @@ GPU vendor and the dominant force in the agentic-robotics simulation stack as of
 - [AGIBOT](agibot.md) — major downstream user.
 
 ## Mentioned in
+- [Model Risk Bench (GitHub)](../sources/nvidia-model-risk-bench-github.md) — joint risk taxonomy and evaluation index with Microsoft; no embodied-harm category.
 - [Nemotron 3.5 Super VL launch post](../sources/nvidia-nemotron-3-5-super-vl-blog.md) — the open-weights model line as a platform play: weights, post-training recipes, NIM and Dynamo serving, and a long partner list.
 
 - [NVIDIA to acquire Hugging Face](../sources/nvidia-hugging-face-acquisition.md) — $12.93 B; the terms and the neutrality commitments.

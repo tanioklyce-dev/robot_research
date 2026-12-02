@@ -2,8 +2,8 @@
 title: AI uplift studies
 type: concept
 created: 2026-07-27
-updated: 2026-11-17
-sources: 7
+updated: 2026-12-01
+sources: 8
 tags: [ai-safety, uplift-study, evaluation, methodology, rct, responsible-scaling, frontier-red-team, robotics, autonomy]
 ---
 
@@ -63,6 +63,9 @@ Generally: **an uplift study's external validity is capped by how representative
 > [!note] A gap worth naming
 > The wiki is thick with **capability benchmarks** (LIBERO, DROID, Meta-World, RoboCasa, real-robot success rates) and has exactly **one** human-in-the-loop uplift measurement. For robotics specifically — a field where nearly all deployment is currently human-supervised — the "how much faster does a person get" axis is almost entirely unmeasured in the sources here. The closest adjacent artifacts are the **FRC AI-first dev-loop** reports ([Team 254](../../sources/team-254-ai-in-frc-presentation.md), [Team 4414](../../sources/team-4414-hightide-2026-binder.md)), which claim large workflow uplift from agentic coding on real robots but with **no control arm** — testimony, not measurement.
 
+> [!note] "Uplift" as a taxonomy row
+> [Model Risk Bench](../../entities/model-risk-bench.md) lists **CBRNE & Weapons Uplift** as a risk type. Its only evaluation is FORTRESS, a prompt-and-judge benchmark ([repo](../../sources/nvidia-model-risk-bench-github.md)). That measures whether a model *answers* harmful prompts, not whether a person with the model *does better* than one without. The word is the same as in this page's sense, but the instrument is different.
+
 ## Related concepts
 - [Control abstraction levels](../robotics/control-abstraction-levels.md) — *where* the model is allowed to act, and why that changes its measured capability by orders of magnitude. An uplift number without an abstraction level is under-specified.
 - [AI red-teaming](ai-red-teaming.md) — the adversarial sibling: *can I make the model misbehave?* vs uplift's *what can the model make people able to do?* Both published under "red team" labels.
@@ -71,6 +74,7 @@ Generally: **an uplift study's external validity is capped by how representative
 - [LLM-agent architecture](../agents/llm-agent-architecture.md) — the autonomy end of the same axis. Uplift = model writes the code, human runs the loop; agents = model is *in* the loop.
 
 ## Mentioned in
+- [Model Risk Bench (GitHub)](../../sources/nvidia-model-risk-bench-github.md) — "uplift" as a taxonomy row measured by a single prompt benchmark.
 - [Gemini 4 Argon Safety & Security Report](../../sources/gemini-4-argon-safety-security-report.md) — uplift as a deployment gate: biological and cyber uplift thresholds "cannot be ruled out," with an estimated 16.7x cost reduction for a severe historical cyberattack.
 - [Project Fetch: Can Claude train a robot dog?](../../sources/anthropic-project-fetch-robot-dog.md)
 - [Project Fetch: Phase Two](../../sources/anthropic-project-fetch-phase-two.md)

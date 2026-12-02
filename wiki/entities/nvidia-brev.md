@@ -3,8 +3,8 @@ title: NVIDIA Brev
 type: entity
 subtype: product
 created: 2026-05-14
-updated: 2026-07-13
-sources: 4
+updated: 2026-12-01
+sources: 5
 tags: [nvidia, gpu, cloud, devtools, cost-management]
 ---
 
@@ -46,6 +46,7 @@ Full guidance with examples in [NVIDIA Brev Docs — Cost-management guidance](.
 - [NVIDIA GPU rental landscape](../syntheses/platforms/nvidia-gpu-rental-landscape.md) — comparative survey across Brev + other NVIDIA-GPU rental providers (RunPod / Lambda Labs / CoreWeave / Vast.ai / Modal / DGX Cloud / hyperscalers / DGX Spark-specific).
 
 ## Mentioned in
+- [Cosmos3-Edge SO-101 on Thor (HIL repo)](../sources/so101-cosmos-edge-thor-hil.md) — 1,500 iterations of a Cosmos 3 Edge LoRA run on 2× RTX PRO 6000 for about $27.70.
 - [NVIDIA Brev Docs](../sources/nvidia-brev-docs.md)
 - [Isaac Launchable Repo](../sources/isaac-launchable-repo.md)
 - [Safeguard Agentic AI Systems with the NVIDIA Safety Recipe](../sources/nvidia-safety-recipe-agentic-ai.md) — the safety recipe shipped as a one-click Brev Launchable from `build.nvidia.com`; a second example of NVIDIA using Launchables as the default delivery vehicle for a reference workflow.

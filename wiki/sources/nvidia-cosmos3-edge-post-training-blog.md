@@ -121,4 +121,4 @@ Three things in it matter more than the recipe. **First, the latency number the 
 - **Does the shipped client overlap inference with execution?** The snippet does not; the prose claims continuity.
 - **60K or 10K iterations?**
 - **Any real-robot result** for the Edge policy. None here — RoboLab only.
-- **SO-101 post-training**: listed as supported; no data, config, or score shown.
+- **SO-101 post-training**: listed as supported; no data, config, or score shown. *Partly answered 2026-12-01 by a community run*: a LoRA fine-tune reached 5.1% in simulation and ~1.5 s per chunk on Thor ([repo](so101-cosmos-edge-thor-hil.md)).

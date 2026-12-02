@@ -3,8 +3,8 @@ title: Jetson Thor
 type: entity
 subtype: product
 created: 2026-05-16
-updated: 2026-11-29
-sources: 61
+updated: 2026-12-01
+sources: 62
 tags: [jetson, thor, nvidia, blackwell, edge-ai, robotics-compute, physical-ai, jetpack-7, nvfp4, mig, t3000, t2000, igx]
 ---
 
@@ -134,6 +134,7 @@ First real numbers (previously an open question on this page). End-to-end, batch
 | GR00T N1.6 | Community hand-written CUDA kernels | 41–45 ms | **22–24 Hz** | [NVIDIA forums (May 2026)](../sources/nvidia-forum-thor-realtime-vla-inference.md) |
 | π0.5 | Community hand-written CUDA kernels | 44 ms | 23 Hz | [NVIDIA forums (May 2026)](../sources/nvidia-forum-thor-realtime-vla-inference.md) |
 | **Cosmos 3 Edge (4B) policy** | NVIDIA-reported, AGX Thor T5000, 640×540, **32-action chunk** | **~1.53 s / chunk** | **~0.65 Hz** replanning; 15 Hz is the *playback* rate of the chunk | [Post-training tutorial](../sources/nvidia-cosmos3-edge-post-training-blog.md) (2026-08-19), correcting the reading of the [HF launch blog](../sources/nvidia-cosmos3-edge-hf-blog.md) |
+| Cosmos 3 Edge, SO-101 fine-tune | Independent measurement. AGX Thor at MAXN, 640×960. Eager with stock cuDNN 9.15 → `torch.compile` with cuDNN 9.26 | **4.3 s → ~1.5 s / chunk** (2.1 s synthetic) | ~0.65 Hz replanning after tuning | [so101 Thor HIL repo](../sources/so101-cosmos-edge-thor-hil.md) (2026-09-19) |
 
 **Cosmos 3 Edge does not land above GR00T on this board — corrected 2026-09-12.** The launch blog's "15 Hz" was read here as an inference rate; NVIDIA's own [post-training tutorial](../sources/nvidia-cosmos3-edge-post-training-blog.md) gives **~1.53 s per 32-action chunk**, with 15 Hz being the rate at which the chunk's actions play out (~2.13 s of motion). On the inference axis the Edge policy replans at **~0.65 Hz** — an open-loop-chunk policy like π0's 50-step chunks, not a reactive one. The trade NVIDIA states is explicit: a 4B *world* model fully on-robot (~9 GB BF16) at 22.9% on RoboLab, versus Nano's 36.8% off-robot. Deployment note from the same post: **`TORCHDYNAMO_DISABLE=1` is required on Thor** because stock Triton wheels lack sm_110a kernels — a second Thor software-maturity workaround beside the cuBLASLt patch above. See the [control-rate ladder](../syntheses/platforms/control-rate-ladder.md).
 
@@ -166,6 +167,14 @@ See [Jetson Thor vs DGX Spark](../syntheses/platforms/jetson-thor-vs-dgx-spark.m
 
 [Praxis-1](praxis-1.md)'s inference code has a **dedicated SM110 (Thor) NVFP4 backend** and several Thor-only kernel options. The launch post says it *"runs out of the box"* on Thor ([launch](../sources/runway-praxis-1-launch.md)). The README gives latency for H100 only (about 0.5 s per 1.6 s chunk). The NVFP4 build needs about 23.5 GB for weights, so memory is not the constraint on a 128 GB module. **Whether Thor can keep up with real time is not stated**. For scale, the 4B dense [Cosmos 3 Edge](nvidia-cosmos.md) policy takes about 1.53 s per 32-action chunk on a T5000 ([Edge post-training blog](../sources/nvidia-cosmos3-edge-post-training-blog.md)). Praxis-1 has fewer active parameters per token (about 2.8B) but holds 27B of routed weights ([README](../sources/praxis-1-oss-github.md)).
 
+## Cosmos 3 Edge measured independently (2026-09)
+
+A community SO-101 deployment ([repo](../sources/so101-cosmos-edge-thor-hil.md)) reproduces NVIDIA's ~1.5 s per chunk. Following NVIDIA's documented setup, it measured **4.3 s**. Two fixes bring it down to ~1.5 s:
+- **cuDNN ≥ 9.22.** torch 2.10 ships 9.15, so attention falls back to a path about 5× slower. flash-attn has no aarch64 build, and NATTEN's fused kernels don't target **sm_110**. A later `uv sync` silently reverts the upgrade.
+- **Pointing Triton at JetPack's CUDA 13 `ptxas`.** The bundled one rejects `sm_110a`. This replaces the `TORCHDYNAMO_DISABLE=1` workaround and makes `torch.compile` usable on Thor.
+
+**First measured power for a world-action model on this board:** while computing a chunk, the board draws **100–139 W at input (VIN)** and **50–68 W on the GPU rail**, with the GPU 97–98% busy. Idle draw is about 30 W. The server uses about 24 GB of unified memory.
+
 ## Compiled LeRobot policies on Thor (2026-11)
 
 With [ExecuTorch](executorch.md)-TensorRT, the policy call per action chunk on an AGX Thor dev kit is **ACT 3.9 ms, SmolVLA 29.6 ms, GR00T 1.7 59.7 ms, π0.5 80.5 ms**; eager PyTorch takes 9.9, 165.1, 94.3 and 218.9 ms ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md); method in the [benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). Compiled memory is 0.4–5.6 GB against 1.8–7.4 GB eager.
@@ -182,12 +191,13 @@ This is the first GR00T **1.7** latency on Thor in the wiki. It is not comparabl
 
 ## Open questions
 - T5000 / T4000 module pricing through distribution.
-- ~~Real measured throughput for GR00T on Thor (latency)~~ — answered 2026-07-08 (N1.6: 10.9 Hz official TRT / 22–24 Hz community; see above). **N1.7** on Thor: 59.7 ms per chunk compiled end to end ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md), 2026-11-24). Still open: concurrent-model count, and power draw during inference.
+- ~~Real measured throughput for GR00T on Thor (latency)~~ — answered 2026-07-08 (N1.6: 10.9 Hz official TRT / 22–24 Hz community; see above). **N1.7** on Thor: 59.7 ms per chunk compiled end to end ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md), 2026-11-24). Still open: concurrent-model count. Power draw during inference was measured for Cosmos 3 Edge in 2026-09: 100–139 W board input while computing ([repo](../sources/so101-cosmos-edge-thor-hil.md)). There is still no GR00T power figure.
 - JetPack 7.1 timeline (referenced in NVIDIA developer forums; not yet released).
 - Per-MIG-instance performance envelope — JetPack 7 primary sources publish single-Thor numbers only.
 - Whether subsequent Jetson generations will add RT cores or whether NVIDIA's strategy is permanent: simulate-off-Jetson, deploy-on-Jetson.
 
 ## Mentioned in
+- [Cosmos3-Edge SO-101 on Thor (HIL repo)](../sources/so101-cosmos-edge-thor-hil.md) — an independent Cosmos 3 Edge measurement: 4.3 s → ~1.5 s per chunk via cuDNN 9.26 and the JetPack `ptxas` for `torch.compile`; 100–139 W board input under load.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — four compiled LeRobot policies on Thor, including GR00T 1.7 at 59.7 ms per chunk; 20 SMs for green contexts.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — benchmark method; Thor is also the board that trained and exported.
 - [A Sim-to-Real VLA Pipeline with Seeed reBot Arm and NVIDIA Isaac](../sources/seeed-nvidia-dli-rebot-sim-to-real-course.md) — Thor + AGX Orin on JetPack 7.2 as GR00T TensorRT targets; USB-port and USB-CAN gotchas; Cosmos3-Nano cuBLASLt patch.

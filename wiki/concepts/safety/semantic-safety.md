@@ -2,8 +2,8 @@
 title: Semantic safety
 type: concept
 created: 2026-08-03
-updated: 2026-11-17
-sources: 19
+updated: 2026-12-01
+sources: 20
 tags: [semantic-safety, robot-safety, constitutional-ai, asimov, red-teaming, google-deepmind, vlm, alignment, terminology, contact-rich]
 ---
 
@@ -153,7 +153,11 @@ What would change this: a safety architecture where the semantic layer's *output
 >
 > **Semantic safety has no such oracle.** "Don't put the soft toy on the hot stove" is not a predicate over observable state that any simulator scores; that is the whole content of the enumerability problem. So SafeVLA does not show that the enforcement gap is closing — it shows that enforcement is available exactly where a ground-truth cost signal is, and the semantic layer is defined by not having one.
 
+> [!note] Absent from the enterprise risk taxonomy (2026-12)
+> NVIDIA and Microsoft's [Model Risk Bench](../../entities/model-risk-bench.md) taxonomy has 25 LLM risk types and **none for physical harm** ([repo](../../sources/nvidia-model-risk-bench-github.md)). The nearest, "Malicious Tool Call Generation," gives API, shell, browser and file actions as examples. Semantic safety therefore doesn't appear in the industry's general model-risk framework, even one published by the largest physical-AI vendor.
+
 ## Mentioned in
+- [Model Risk Bench (GitHub)](../../sources/nvidia-model-risk-bench-github.md) — no physical-harm category among 25 LLM risk types.
 - [ASIMOV Benchmark paper](../../sources/asimov-benchmark-paper.md) — defines the term; the benchmark and the constitution framework.
 - [Gemini Robotics: Bringing AI into the Physical World](../../sources/gemini-robotics-report-2025.md) — the model report released with ASIMOV: "semantic action safety" placed above lower-level controllers that VLAs "need... to be interfaced with."
 - [Responsibly advancing AI and robotics](../../sources/deepmind-gemini-robotics-safety-page.md) — the three-layer public framing.

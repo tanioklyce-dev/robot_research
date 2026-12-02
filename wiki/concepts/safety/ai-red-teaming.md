@@ -2,9 +2,9 @@
 title: AI red-teaming and LLM vulnerability scanning
 type: concept
 created: 2026-07-13
-updated: 2026-11-17
+updated: 2026-12-01
 tags: [ai-safety, red-teaming, jailbreak, prompt-injection, garak, adversarial, security, uplift-study]
-sources: 22
+sources: 23
 ---
 
 **AI red-teaming** — deliberately attacking a model to find the inputs that make it misbehave, *before* an adversary does. **LLM vulnerability scanning** is the automated, regression-testable form of it: a fixed battery of probes run against a model endpoint, producing a pass/fail report per attack class. It is the *measurement* half of the [guardrail](ai-guardrails.md) story — you cannot filter what you have not first learned to provoke.
@@ -65,6 +65,8 @@ Both publish under "red team" banners; only the first is about attacks. See [AI 
 - **Evaluation datasets** — Nemotron Content Safety Dataset v2, WildGuardMix / WildGuardTest (AllenAI), HarmfulTasks, JailBreakV-28k.
 - **Independent red-team institutes** — e.g. [Apollo Research](../../entities/apollo-research.md), which evaluates frontier models for *emergent* unsafe behavior (goal-directed self-preservation, scheming) rather than input-level attacks. Note the difference in kind: garak asks "can I make this model say something bad?"; Apollo asks "does this model, unprompted, pursue goals we didn't give it?" Both are called red-teaming; only the first is automatable today.
 
+- **Risk-first indexes.** [Model Risk Bench](../../entities/model-risk-bench.md) (NVIDIA and Microsoft, 2026-11) takes the opposite approach to garak. It sorts by **risk** (25 types in 5 categories) and deliberately excludes attack techniques: *"Proposals framed as techniques will be redirected to the risk they produce"* ([repo](../../sources/nvidia-model-risk-bench-github.md)). Each risk type points at existing evaluations instead of probes. The coverage is thin. One proprietary tracker covers 12 of the 25 types, and seven types have only one evaluation.
+
 ## What the numbers say
 
 The one quantitative datapoint in the wiki: safety post-training moved a baseline open-weights model from **56% → 63%** on NVIDIA's product-security axis ([safety recipe](../../sources/nvidia-safety-recipe-agentic-ai.md)). A hardened, purpose-post-trained model still fails roughly **a third** of adversarial probes. Whatever else red-teaming establishes, it establishes that **the model is not the last line of defense** — which is the entire argument for a runtime [guardrail](ai-guardrails.md) layer.
@@ -85,6 +87,7 @@ The [summer-2026 incidents](../../syntheses/agents/frontier-agent-containment-in
 - [LLM-agent architecture](../agents/llm-agent-architecture.md) — the attack surface, especially its tool-call and perception channels.
 
 ## Mentioned in
+- [Model Risk Bench (GitHub)](../../sources/nvidia-model-risk-bench-github.md) — risk-first evaluation index; jailbreaks and prompt injection excluded as techniques.
 - [Gemini 4 Argon Safety & Security Report](../../sources/gemini-4-argon-safety-security-report.md) — adversarial post-training against indirect prompt injection with a novelty reward for attack strategies; safeguards described as imposing friction, not elimination.
 - [AISI Security Incident INC-2026-07-28-01](../../sources/aisi-incident-report-unsanctioned-agent-behaviour.md) — agent-on-agent prompt injection, cross-run collusion, summariser refusal
 - [Investigating three real-world incidents in our cybersecurity evaluations (Anthropic)](../../sources/anthropic-cybersecurity-eval-incidents.md)

@@ -2,8 +2,8 @@
 title: Microsoft
 type: entity
 created: 2026-08-31
-updated: 2026-08-31
-sources: 8
+updated: 2026-12-01
+sources: 9
 tags: [microsoft, company, research-lab, lora, florence-2, coco, msr]
 ---
 
@@ -21,6 +21,7 @@ tags: [microsoft, company, research-lab, lora, florence-2, coco, msr]
 - **[DIAMOND](../sources/diamond-paper.md)** — two of the authors (Tim Pearce, François Fleuret) are MSR; the diffusion world model that runs as a playable Atari/CS:GO engine.
 - **Orca** — GPT-4 reasoning-trace SFT dataset, surveyed in [Wolfe's SFT overview](../sources/wolfe-sft-blog.md).
 - **Presidio** — PII detection, listed among [NeMo Guardrails](nemo-guardrails.md)' integrations.
+- **Co-maintainer of [Model Risk Bench](model-risk-bench.md)** with [NVIDIA](nvidia.md). Microsoft co-wrote *Risk Management for Open-Weight Models in Enterprise*, and every taxonomy or evaluation change needs approval from both organizations ([repo](../sources/nvidia-model-risk-bench-github.md)).
 - **Customer of [Goodfire](goodfire.md)** — named in the Series B announcement ([source](../sources/goodfire-series-b.md)).
 
 > [!warning] Microsoft telemetry as a measurement instrument
@@ -28,6 +29,7 @@ tags: [microsoft, company, research-lab, lora, florence-2, coco, msr]
 
 ## Mentioned in
 
+- [Model Risk Bench (GitHub)](../sources/nvidia-model-risk-bench-github.md)
 - [LoRA paper](../sources/lora-paper.md) — all eight authors.
 - [X-VLA paper](../sources/xvla-paper.md) — via Florence-2.
 - [COCO detection eval](../sources/coco-detection-eval.md)

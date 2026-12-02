@@ -3,8 +3,8 @@ title: SO-ARM101 (SO-ARM100 lineage)
 type: entity
 subtype: robot
 created: 2026-05-10
-updated: 2026-11-29
-sources: 46
+updated: 2026-12-01
+sources: 47
 tags: [so-arm, so-arm100, so-arm101, the-robot-studio, low-cost-arm, open-source, lerobot, leader-follower, teleoperation]
 ---
 
@@ -51,6 +51,7 @@ The leader-follower convention is the dominant data-collection pattern for imita
 - [Imitation learning](../concepts/learning/imitation-learning.md)
 
 ## Mentioned in
+- [Cosmos3-Edge SO-101 on Thor (HIL repo)](../sources/so101-cosmos-edge-thor-hil.md) — first Cosmos 3 policy scored on the SO-101 (5.1% in simulation); `so101_bench` ported to Isaac Lab 3.0.
 
 > [!note] Curated list — **46** source pages link here; the ones below are those that shaped this page.
 
@@ -80,6 +81,9 @@ The leader-follower convention is the dominant data-collection pattern for imita
 - [RoboJEPA paper](../sources/robojepa-scaling-robotic-latent-world-models-paper.md) — SO-101 is one of RoboJEPA's 12 training embodiments (21.5k LeRobot episodes). Released checkpoints include SO-101 action-space encoders; no SO-101 planning evaluation is reported.
 
 - **Gravity compensation / hand-guiding**: partly feasible. See [Can the SO-101 do gravity compensation?](../syntheses/projects/so101-gravity-compensation.md) (admittance in position mode, and URDF validation by static-load fit).
+
+> [!note] First Cosmos 3 policy scored on this arm (2026-09)
+> A community LoRA fine-tune of Cosmos3-Edge-Policy-DROID reaches **5/98 (5.1%)** on the `so101_bench` Isaac Lab bin-placement task, and the Nano variant reaches 3.1%. Failures are almost all time-outs with the object never lifted. The policy runs on a Jetson Thor at ~1.5 s per 32-step chunk. It has not been run on a physical SO-101 ([repo](../sources/so101-cosmos-edge-thor-hil.md)).
 
 ## Open questions / TBD
 
