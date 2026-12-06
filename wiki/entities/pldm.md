@@ -3,8 +3,8 @@ title: PLDM (Planning with Latent Dynamics Models)
 type: entity
 subtype: method
 created: 2026-05-10
-updated: 2026-10-22
-sources: 16
+updated: 2026-12-05
+sources: 18
 tags: [pldm, planning-with-latent-dynamics-models, jepa, end-to-end-jepa, sobal, lecun, vicreg, mpc, mppi]
 ---
 
@@ -56,6 +56,8 @@ The four-row "JEPA-line" comparison (PLDM, LeWM, DINO-WM, V-JEPA 2-AC) is the su
 - [World model](../concepts/world-models/world-model.md) — umbrella concept; PLDM is a Family-2 (latent-prediction) entity.
 
 ## Mentioned in
+- [Content–Geometry Tradeoff](../sources/content-geometry-tradeoff-paper.md) — PLDM's whole-latent slowness contrasted with slowness on a fixed channel subset.
+- [OpTTA](../sources/optta-paper.md) — cited among JEPA world models.
 
 - [PLDM Paper](../sources/pldm-paper.md) (2025)
 - [HWM — Hierarchical Planning with Latent World Models](../sources/hwm-paper.md) — PLDM is the **Diverse Maze base** HWM wraps (+39% zero-shot on unseen layouts)

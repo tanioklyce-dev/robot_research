@@ -2,8 +2,8 @@
 title: Slow-feature collapse
 type: concept
 created: 2026-10-13
-updated: 2026-10-24
-sources: 14
+updated: 2026-12-05
+sources: 15
 tags: [slow-feature-collapse, jepa, anti-collapse, sigreg, inverse-dynamics, pldm, droid, world-model, representation-learning, disreg, predictive-closure, motionjepa, hamiltonian-jepa]
 ---
 
@@ -58,6 +58,9 @@ From H-JEPA App. L, extended by the autumn-2026 batch. A barrier has to act on *
 > [!warning] Contradiction, narrowed rather than resolved
 > Until 2026-10-22 this page said inverse dynamics is "the only barrier that works". [MotionJEPA](../../sources/motionjepa-temporal-feature-collapse-paper.md) (same senior author as H-JEPA, two weeks earlier, not cited by it) shows a label-free barrier working against the same failure in fixed-camera simulation. The theorems are not contradicted: DISReg acts on the joint law, as H-JEPA says a barrier must. The supported statement is now: **only inverse dynamics has been shown on scene-diverse real data; a label-free barrier works with a fixed camera in simulation.**
 
+> [!note] The opposite-direction failure, and what "slow" means (2026-12-05)
+> [Ren et al.'s content–geometry report](../../sources/content-geometry-tradeoff-paper.md) finds a no-stop-gradient objective (SVReg) **dropping** slow factors (a resting cube, the Push-T block) while keeping the agent. Their fix *adds* a slowness term. That looks like the inverse of this page, but both follow from [predictive closure](../../sources/predictive-closure-jepa-feature-selection-paper.md). A within-episode-constant background is perfectly self-predicting and costs nothing, so it can fill the latent. A resting object is self-predicting *except at contact*, where its change is not explained by the agent's motion, and that unexplained variance is penalised. The two "slow" features differ in **predictability**, not speed. Their linear analysis adds that whichever mode fills a too-small latent first tends to keep it, and which mode that is depends on the random initial encoder. All of their tasks are single-scene, the regime where this page says the total collapse is absent. See [content–geometry tradeoff](content-geometry-tradeoff.md).
+
 ## When it bites
 **When the scene changes between episodes.** On DROID, 75% of latent variance is between episodes; on OGBench Cube (fixed camera, one scene) it is 28%. Single-scene simulators (Push-T, PointMaze, AntMaze) make the background a point mass, so SIGReg alone suffices there. **That is why the wiki's simulation results never showed the total version of this failure.**
 
@@ -83,6 +86,7 @@ Two 2026 demonstrations of the condition:
 A theory now matches the 2022 observation, Predictive Closure generalises it, and the practical answer for real robots is unchanged: **use action labels**. For a home robot, whose scenes vary by construction, this means LeWM-style training on teleop or play data with logged actions, **not** passive video. The new option is **IDM + DISReg** together, the best row in MotionJEPA, for static-camera views. Whether any label-free barrier survives a **moving camera** (a mobile manipulator's head or wrist camera) is the open question. A single-protocol comparison of all six barriers is proposed in the [synthesis](../../syntheses/world-models/jepa-dynamics-collapse-fixes.md#6-the-experiment-this-batch-makes-cheap).
 
 ## Mentioned in
+- [Content–Geometry Tradeoff](../../sources/content-geometry-tradeoff-paper.md) — the opposite-direction case: a predictability-driven objective dropping slow, contact-driven objects; slow channels + gated residual as the fix.
 - [H-JEPA paper](../../sources/h-jepa-hierarchical-world-models-paper.md)
 - [Sobal et al. 2022](../../sources/sobal2022-jepa-slow-features-paper.md)
 - [PLDM paper](../../sources/pldm-paper.md)

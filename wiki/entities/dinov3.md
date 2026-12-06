@@ -3,8 +3,8 @@ title: DINOv3
 type: entity
 subtype: model
 created: 2026-05-11
-updated: 2026-09-12
-sources: 15
+updated: 2026-12-05
+sources: 17
 tags: [dinov3, vision-foundation-model, self-supervised, vit, meta-fair, dino, frozen-encoder, gram-anchoring, vla, turbovla]
 ---
 
@@ -76,6 +76,8 @@ These are the **two competing 2025 attempts to make large-scale SSL stable**. Th
 - [DINO-WM](dino-wm.md) / [DINO-world](dino-world.md) / [JEPA-WMs](jepa-wms.md) — DINOv2 users; candidates for DINOv3 upgrade.
 
 ## Mentioned in
+- [Counterfactual World Models](../sources/counterfactual-world-models-paper.md) — best of seven frozen encoders on HandReach and Ball-in-Cup counterfactual R² (88.8%, 95.0%).
+- [counterfactual-WM repo](../sources/counterfactual-wm-github.md)
 - [DINO paper (Caron et al., 2021)](../sources/dino-paper.md) — the original self-distillation objective this line scales; centering + sharpening, and the emergent k-NN / segmentation properties.
 - [DINOv3 Paper](../sources/dinov3-paper.md)
 - [TurboVLA paper](../sources/turbovla-paper.md) — DINOv3 ViT-B/ViT-L as the vision encoder of an LLM-free VLA

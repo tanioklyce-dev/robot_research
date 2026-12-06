@@ -3,8 +3,8 @@ title: DINO-WM
 type: entity
 subtype: model
 created: 2026-05-07
-updated: 2026-10-25
-sources: 46
+updated: 2026-12-05
+sources: 48
 tags: [dino-wm, dinov2, world-model, jepa-adjacent, lecun, pinto, nyu, meta-fair]
 ---
 
@@ -90,6 +90,8 @@ DINO-WM builds its world model on a **frozen image-SSL encoder**. Under a shared
 > It does **not** say DINO-WM plans badly — DINO-WM's own results beat DreamerV3 and TD-MPC2 on goal-conditioned planning, and the probe measures representation quality, not closed-loop success. What it says is that the *encoder choice* is a measurable constraint, and that "frozen DINOv2 features" and "V-JEPA latent prediction" are not interchangeable substrates even though the wiki files both under [JEPA](../concepts/world-models/jepa.md)-adjacent. The paper is explicit: "the data does not support grouping V-JEPA with image-only semantic SSL methods."
 
 ## Mentioned in (additional)
+- [OpTTA](../sources/optta-paper.md) — one of three base models; frozen DINOv2 encoder, so predictor-only adaptation; the planning term is costly at its latent size (2.3 s/replan).
+- [Content–Geometry Tradeoff](../sources/content-geometry-tradeoff-paper.md) — planner protocol and PushT data reused.
 
 - [What Makes Video World Model Latents Action-Relevant](../sources/action-relevant-latents-paper.md)
 - [Reconstruction or Semantics?](../sources/latent-space-robotic-world-models-paper.md) — the counter-evidence: Web-DINO latents nearly match V-JEPA as a world-model substrate.

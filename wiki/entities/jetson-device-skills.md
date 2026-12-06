@@ -3,8 +3,8 @@ title: Jetson Device Skills
 type: entity
 subtype: software
 created: 2026-07-16
-updated: 2026-07-16
-sources: 3
+updated: 2026-12-01
+sources: 4
 tags: [nvidia, jetson, agent-skills, claude-code, edge-ai, jetpack, tooling, cursor, codex]
 ---
 
@@ -39,8 +39,13 @@ Dual **CC-BY-4.0** (docs) + **Apache-2.0** (code).
 
 The wiki's first concrete instance of **on-device [agent skills](../concepts/agents/agent-skills.md) for robotics hardware** — the same portable-`SKILL.md` pattern that [NVIDIA Halos](nvidia-halos.md) ships for deployment (`warehouse-deploy` / `halos-deploy`) and that FRC teams ([HighTide](team-4414-hightide.md)) ship for their codebases. It closes the loop between the wiki's Claude-Code-agentic thread and its Jetson-onboard-compute thread: the box you deploy a [LeRobot](lerobot.md)/[VLA](../concepts/learning/vla-models.md) policy onto is now agent-manageable.
 
+## Where NVIDIA places it in the workflow (2026)
+
+In NVIDIA's [AI-assisted development tutorial](../sources/jetson-ai-lab-ai-assisted-development.md), installing the skills is **step 6 of 7**. It comes after a read-only device baseline and before GPU Docker setup, and the skills are installed **on the Jetson for the agent running there, not on the host**. Only the Codex walkthrough exists so far. Claude Code, Cursor, Devin and local-LLM walkthroughs are "planned."
+
 ## Mentioned in
 
+- [AI-assisted development on Jetson (Jetson AI Lab)](../sources/jetson-ai-lab-ai-assisted-development.md) — the skills as step 6 of a Codex-on-device setup.
 - [Jetson Device Skills GitHub](../sources/jetson-device-skills-github.md) — the repo + Jetson AI Lab tutorial
 - [AI Coding on Jetson with Claude Code (JetsonHacks)](../sources/jetsonhacks-ai-coding-jetson-claude-code.md) — practitioner demo
 

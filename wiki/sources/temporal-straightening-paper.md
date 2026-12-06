@@ -108,4 +108,6 @@ Subplanner horizon 25; open-loop executes 25 actions, MPC executes the first 5 (
 - **Relationship to [LpWM](lpwm-paper.md)'s sparse geometry is unexplored** — that is a third proposal for what a planning-friendly latent space looks like, and sparse mode-factored codes are not obviously straight.
 
 ## Cited by
+- [Content–Geometry Tradeoff](content-geometry-tradeoff-paper.md) — same lab, Nov 2026: SG + straightening as a baseline, beaten by plain SVReg on hard navigation goals.
+- [OpTTA](optta-paper.md) — one of three base world models; largest OpTTA gains (TS PushT visual +26.1).
 - [AdaJEPA](../entities/adajepa.md)

@@ -2,8 +2,8 @@
 title: Identifiability (linear identifiability of latent variables)
 type: concept
 created: 2026-07-26
-updated: 2026-10-22
-sources: 16
+updated: 2026-12-05
+sources: 18
 tags: [identifiability, linear-identifiability, latent-space, jepa, lejepa, theory, causal-representation-learning, nonlinear-ica, planning, generalization-theory]
 ---
 
@@ -45,6 +45,12 @@ The guarantee is **conditional**, and the conditions do most of the work:
 ## The too-small-latent case: predictive closure (2026-10-22)
 The identifiability results assume a latent big enough to hold all the true factors. [Predictive Closure](../../sources/predictive-closure-jepa-feature-selection-paper.md) (Levy, Lidayan, Goldberg) covers the opposite regime. When latent entropy is fixed and too small, the ideal encoder keeps the *set* of features that best predicts its own next values. That answers *what content* survives, not *how it is laid out*, so it complements identifiability rather than competing with it. The two remain unbridged.
 
+## A second identifiability question: outcome couplings (2026-12-05)
+Everything above concerns recovering the **latents**. [Balestriero, LeCun & Varaku](../../sources/counterfactual-world-models-paper.md) prove a flat negative for a different object. The **individual counterfactual**, the outcome under another action *in the same realised disturbance*, is **never identified from factual transitions**, at any data size or model capacity. Distinct counterfactual worlds give the same factual law, with an explicit per-action gauge freedom in a generative model's noise. Identification comes back only with physical structure: separate action and disturbance channels, which make the interaction O(h²). This is the same authors' program, now meeting [interventional](#the-conditions-and-how-restrictive-they-are) territory that this page had marked "not proved." See [counterfactual world model](counterfactual-world-model.md).
+
+> [!note] Decodable is not the same as plannable
+> [Ren et al.](../../sources/content-geometry-tradeoff-paper.md) find a latent that **localises best by linear readout** across ten city scenes (SIGReg-BN) but whose leading components **form no map**. Separately, the global rank correlation of latent with true distance fails to predict planning, while *local* path smoothness does. Linear decodability, the quantity identifiability results certify, is not what a distance-following planner uses.
+
 ## Related concepts
 - [Learned latent space](latent-space.md) — identifiability is a property of one.
 - [JEPA](jepa.md) — the architecture family the result applies to.
@@ -61,6 +67,8 @@ The identifiability results assume a latent big enough to hold all the true fact
 - [A Generalization Theory for JEPA-Based World Models (Cui et al., 2026)](../../sources/jepa-generalization-theory-paper.md) — the sibling formal result: where identifiability asks *can the model recover the true latents*, this asks *does low pretraining error provably transfer to downstream planning* (finite-sample bound). Both use spectral-graph language.
 
 ## Mentioned in
+- [Counterfactual World Models](../../sources/counterfactual-world-models-paper.md) — nonidentification of individual counterfactuals from factual data.
+- [Content–Geometry Tradeoff](../../sources/content-geometry-tradeoff-paper.md) — decodability without map structure.
 - [When Does LeJEPA Learn a World Model?](../../sources/when-does-lejepa-learn-a-world-model-paper.md)
 - [stable-worldmodel paper](../../sources/stable-worldmodel-paper.md)
 - [A Generalization Theory for JEPA-Based World Models](../../sources/jepa-generalization-theory-paper.md) — complementary generalization guarantee.

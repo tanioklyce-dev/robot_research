@@ -2,8 +2,8 @@
 title: SIGReg (Sketched Isotropic Gaussian Regularization)
 type: concept
 created: 2026-08-26
-updated: 2026-10-24
-sources: 37
+updated: 2026-12-05
+sources: 38
 tags: [sigreg, jepa, lejepa, anti-collapse, isotropic-gaussian, cramer-wold, epps-pulley, balestriero, lecun, latent-space, regularization]
 ---
 
@@ -84,6 +84,9 @@ The conceptual difference matters more than the numbers: SIGReg **prescribes a l
 - **Dropped entirely** in [GAWM](../../sources/physically-grounded-jepa-world-models-paper.md), which replaces it with IDM + simulator-state alignment. Its argument is that SIGReg leaves the transition subspace low-rank (Cube r95 17.0 vs 32.8).
 - **Per-patch placement** on a compressor over a frozen DINOv3 ([AD-E2E-JEPA](../../entities/ad-e2e-jepa.md)), with a stop-gradient. No ablation separates the two.
 - [Predictive Closure](../../sources/predictive-closure-jepa-feature-selection-paper.md)'s framing: SIGReg fixes the latent's **entropy budget**; it does not choose what fills it.
+
+### SVReg: a weaker constraint, better planning geometry (2026-12-05)
+[Ren et al.](../../sources/content-geometry-tradeoff-paper.md) argue that SIGReg's target is *too strong* for world-model data. Matching an isotropic Gaussian along random slices assumes i.i.d. samples, and temporally correlated trajectories need not be Gaussian. **SVReg** keeps SIGReg's random slicing but asks only for a one-sided floor, `max(0, 1 − std(z·u))²`: "one-sided like VICReg's and sliced like SIGReg's." In their comparison, SIGReg-BN (SIGReg after a BatchNorm projector, as in LeWM; per-frame or pooled statistics chosen per task) has jaggier latent paths. It loses the Push-T block (held-out readout below the mean), and on city walks it **localises best by linear readout (2.1 m) while its leading components form no map**. SVReg variants have the best map score in all ten scenes. SIGReg-BN still plans second-best on Cube. The comparison is one lab's, at CEM only. See [content–geometry tradeoff](content-geometry-tradeoff.md).
 
 ## VISReg — decomposing the regularizer (2026-09-01)
 
@@ -200,6 +203,7 @@ Given that open-loop degradation from 25 → 75 steps is the standing failure ([
 - [Spectral theory of SSL](../learning/spectral-theory-of-ssl.md) — the shared mathematical frame.
 
 ## Mentioned in
+- [Content–Geometry Tradeoff](../../sources/content-geometry-tradeoff-paper.md) — SVReg as a less restrictive sliced sibling; SIGReg-BN's geometry and content deficits for planning.
 
 
 > [!note] Curated list — 37 source pages link here; the ones below are those that shaped this page.

@@ -3,8 +3,8 @@ title: DINOv2
 type: entity
 subtype: model
 created: 2026-05-07
-updated: 2026-09-03
-sources: 28
+updated: 2026-12-05
+sources: 30
 tags: [dinov2, vision-foundation-model, self-supervised, vit, meta-fair, dino, frozen-encoder]
 ---
 
@@ -55,6 +55,8 @@ This makes DINOv2 the most consequential **non-JEPA** building block in the JEPA
 **[DINOv3](dinov3.md)** ([paper, August 2025](../sources/dinov3-paper.md)) is the architectural and training-recipe successor: 7B params, patch size 16, axial RoPE + box jittering, constant-schedule 1M-iteration training, and **Gram anchoring** (a new regularizer that finally fixes the long-training dense-feature degradation observed in DINOv2 at scales above ~300M params). DINOv3 is the natural drop-in upgrade for the JEPA-adjacent world-model line below.
 
 ## Mentioned in
+- [Counterfactual World Models](../sources/counterfactual-world-models-paper.md) — frozen encoder (S and B) for counterfactual JEPA world models; DINOv2 is "the encoder of recent JEPA world models."
+- [counterfactual-WM repo](../sources/counterfactual-wm-github.md)
 - [DINOv2 Paper](../sources/dinov2-paper.md)
 - [DINO paper (Caron et al., 2021)](../sources/dino-paper.md) — the original objective and the emergent properties DINOv2 scales
 - [DINO-WM Paper](../sources/dino-wm-paper.md)

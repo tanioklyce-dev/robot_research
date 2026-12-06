@@ -2,8 +2,8 @@
 title: Agent skills (portable SKILL.md)
 type: concept
 created: 2026-07-16
-updated: 2026-11-07
-sources: 28
+updated: 2026-12-01
+sources: 29
 tags: [agent-skills, claude-code, skill-md, llm-agents, tooling, jetson, halos, frc, deployment]
 ---
 
@@ -70,6 +70,7 @@ The code makes the setup explicit. In an **experimentation phase**, an agent has
 
 ## Mentioned in
 
+- [AI-assisted development on Jetson (Jetson AI Lab)](../../sources/jetson-ai-lab-ai-assisted-development.md) — skills installed on the target device rather than the host; NVIDIA's own line that *"prompt wording is not a security boundary."*
 - [Jetson Device Skills GitHub](../../sources/jetson-device-skills-github.md), [JetsonHacks AI-coding-on-Jetson](../../sources/jetsonhacks-ai-coding-jetson-claude-code.md)
 - [NVIDIA Halos blog](../../sources/nvidia-halos-robotics-blog.md), [Halos Outside-In GitHub](../../sources/halos-outside-in-safety-github.md)
 - [DimOS GitHub repository](../../sources/dimos-github.md)

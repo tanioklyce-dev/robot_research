@@ -2,8 +2,8 @@
 title: Continual learning and catastrophic forgetting
 type: concept
 created: 2026-09-11
-updated: 2026-11-09
-sources: 22
+updated: 2026-12-05
+sources: 23
 tags: [continual-learning, lifelong-learning, catastrophic-forgetting, skill-library, test-time-adaptation, in-context-learning, real-world-rl, rehearsal, knowledge-insulation, lora, deployment, household]
 ---
 
@@ -80,6 +80,7 @@ None of these is a method for a robot that must keep learning **in the weights, 
 - [Ten open questions](../../syntheses/world-models/open-questions-and-research-direction.md) — question #3.
 
 ## Mentioned in
+- [JEPA-TTT](../../sources/jepa-ttt-paper.md) — persistent test-time training of a world-model predictor across 500 episodes; persistence is the main gain, and forgetting is explicitly unmeasured.
 
 > [!note] Curated list — this page was assembled from ~80 pages that use the terms; the ones below supplied its claims.
 

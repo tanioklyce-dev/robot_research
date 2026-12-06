@@ -3,8 +3,8 @@ title: MAE (Masked Autoencoder)
 type: entity
 subtype: model
 created: 2026-09-03
-updated: 2026-09-07
-sources: 7
+updated: 2026-12-05
+sources: 9
 tags: [mae, masked-autoencoder, reconstruction, self-supervised, vit, scaling, linear-probing, evaluation, meta-fair, kaiming-he]
 ---
 
@@ -51,6 +51,8 @@ In this wiki MAE is the **named opponent** of the [JEPA](../concepts/world-model
 - [SSL anti-collapse lineage](../syntheses/world-models/ssl-anti-collapse-lineage.md) — MAE as the member that needs no anti-collapse term at all.
 
 ## Mentioned in
+- [Counterfactual World Models](../sources/counterfactual-world-models-paper.md) — frozen MAE-B features as a reconstruction-family encoder for a JEPA predictor; residual reuse works on them too (85.6–95.7% after readout). Weights CC-BY-NC.
+- [counterfactual-WM repo](../sources/counterfactual-wm-github.md)
 
 - [MAE paper (He et al., 2021)](../sources/mae-paper.md) — the primary.
 - [A Cookbook of Self-Supervised Learning](../sources/ssl-cookbook.md) — records the field adopting MAE's evaluation position, and names MAE as one of two escapes from hand-designed augmentation.

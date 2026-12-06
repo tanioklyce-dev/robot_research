@@ -3,8 +3,8 @@ title: Randall Balestriero
 type: entity
 subtype: person
 created: 2026-07-26
-updated: 2026-10-25
-sources: 27
+updated: 2026-12-05
+sources: 29
 tags: [person, balestriero, brown, citadel, wavelets, spline-theory, signal-processing, nasa-mars-seis, lejepa, sigreg, jepa, ssl, theory, world-model, inverse-dynamics, causality, spectral-graph-theory, time-series, levjepa, tutorial]
 ---
 
@@ -78,6 +78,8 @@ He is also unusually direct about the state of the art he is selling: *"we are n
 - [Identifiability](../concepts/world-models/identifiability.md) / [JEPA](../concepts/world-models/jepa.md).
 
 ## Mentioned in
+- [Counterfactual World Models](../sources/counterfactual-world-models-paper.md) — first author; nonidentification theorem, residual reuse, O(h²) bound with matching minimax lower bound. Frozen-encoder JEPAs on seven simulators.
+- [counterfactual-WM repo](../sources/counterfactual-wm-github.md) — galilai-group code release; built on stable-pretraining.
 - [Joint-Embedding vs Reconstruction](../sources/joint-embedding-vs-reconstruction-paper.md) — senior author; the closed-form condition under the whole JEPA-vs-reconstruction argument, and the regime where reconstruction wins.
 - [The Information Bottleneck EP11 — JEPA](../sources/information-bottleneck-ep11-jepa-balestriero.md) — the position one month before LeJEPA, including the pre-announcement, the class-count-controls-collapse framing, and the codebase-as-moat argument.
 - [Personal site (randallbalestriero.github.io)](../sources/randall-balestriero-personal-site.md) — his own six-area map of the work; the Citadel role; NASA Mars SEIS and the wavelet line; and the uningested papers above. **Note it mentions no academic position at all** — a self-presentation artifact, not a factual record, and never the source for what he does.

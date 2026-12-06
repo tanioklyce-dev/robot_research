@@ -3,8 +3,8 @@ title: LeWorldModel
 type: entity
 subtype: model
 created: 2026-05-07
-updated: 2026-11-07
-sources: 60
+updated: 2026-12-05
+sources: 63
 tags: [leworldmodel, lewm, jepa, world-model, mila, end-to-end, sigreg, instruction-leakage]
 ---
 
@@ -88,6 +88,9 @@ Ai2's [ToyBlocks](toyblocks.md) fine-tunes LeWM, Wan 2.2 (5B video) and an agent
 
 It is the first external benchmark in the wiki to put LeWM and a video model on a common probe of state rather than on pixel metrics. The short-good, long-drift pattern is what the open-loop full-trajectory regime (one initial image, then actions only) should be expected to expose for a model trained on short planning horizons. No numbers or protocol details for the LeWM probe are given in the post.
 
+## As a base for test-time adaptation (2026-12-05)
+LeWM is now the default checkpoint that test-time adaptation papers adapt. [JEPA-TTT](../sources/jepa-ttt-paper.md) adapts its predictor persistently under dynamics shift, raising mean best score from 0.267 to 0.678 across 8 shifts. [OpTTA](../sources/optta-paper.md) adds a planning-aware objective (LeWM PushT visual corruptions: +10.0 vs +3.9 for prediction-only). Both find that a frozen LeWM degrades under shift, consistent with [stable-worldmodel](../sources/stable-worldmodel-paper.md). OpTTA also records the clearest case where adapting LeWM **hurts**: TwoRoom under visual corruption. Separately, [Ren et al.](../sources/content-geometry-tradeoff-paper.md) argue that LeWM's SIGReg-BN objective gives a jagged, map-less latent compared with a sliced variance floor ([content–geometry tradeoff](../concepts/world-models/content-geometry-tradeoff.md)).
+
 ## Related
 - [Mila](mila.md) — primary affiliation.
 - [Joint-Embedding Predictive Architecture](../concepts/world-models/jepa.md) — architecture family.
@@ -103,8 +106,10 @@ It is the first external benchmark in the wiki to put LeWM and a video model on 
 
 ## Mentioned in
 
-> [!note] Curated list — **60** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **63** source pages link here; the ones below are those that shaped this page.
 
+- [OpTTA](../sources/optta-paper.md) — LeWM as a base for test-time adaptation; TwoRoom is where adaptation hurts.
+- [Content–Geometry Tradeoff](../sources/content-geometry-tradeoff-paper.md) — SIGReg-BN "as in LeWM" as a baseline; poorer latent geometry, loses the Push-T block.
 - [LeWorldModel Paper](../sources/leworldmodel-paper.md)
 - [LeWorldModel — train and run howto](../syntheses/world-models/leworldmodel-howto.md)
 - [Welch Labs — Yann LeCun's $1B Bet Against LLMs Part 2 (video)](../sources/welchlabs-lecun-1b-bet-against-llms-part2.md) — CEM planning + hierarchical push-t walkthrough.

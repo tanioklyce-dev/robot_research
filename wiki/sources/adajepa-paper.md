@@ -74,5 +74,8 @@ It also sits interestingly against [runtime failure detection](../concepts/robot
 - **Not tested against the stable-worldmodel benchmark directly**, despite testing the same shift families on the same environment — so the wiki cannot say what fraction of the 50.8% → 6–26% collapse this recovers.
 
 ## Cited by
+- [JEPA-TTT](jepa-ttt-paper.md) — concurrent; persistent alternative; re-implements AdaJEPA goal-free as a baseline.
+- [OpTTA](optta-paper.md) — extends AdaJEPA's protocol with an optimistic objective; reports AdaJEPA failure cases.
+- [Content–Geometry Tradeoff](content-geometry-tradeoff-paper.md) — same lab; characterises AdaJEPA as SG-based.
 - [Continual learning and catastrophic forgetting](../concepts/learning/continual-learning.md)
 - [Gradient-based planning (vs CEM) in latent world models](../concepts/world-models/gradient-based-planning.md)

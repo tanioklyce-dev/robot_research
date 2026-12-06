@@ -2,8 +2,8 @@
 title: World-model functional taxonomy (renderer / simulator / planner)
 type: concept
 created: 2026-08-07
-updated: 2026-10-07
-sources: 14
+updated: 2026-12-05
+sources: 15
 tags: [world-model, taxonomy, spatial-intelligence, policy, renderer, simulator, planner, pomdp]
 ---
 
@@ -127,6 +127,9 @@ And the corollary aimed at the whole predictive-modelling program:
 
 > *"Prediction implies structure? Somewhat... the symmetry is always broken, there's so many idiosyncrasies in the data that you cannot really assume that you learn the structure because you're good at predicting certain observables."*
 
+> [!note] Now a theorem (2026-12-05)
+> [Balestriero, LeCun & Varaku](../../sources/counterfactual-world-models-paper.md) prove the counterfactual half of this: a world model trained on factual transitions **cannot** identify individual counterfactuals, however well it matches the observables. They also show physical structure (separate action and disturbance channels) restores them at O(h²). See [counterfactual world model](counterfactual-world-model.md).
+
 Which is [Vafa et al.](../../sources/vafa-world-model-implicit.md)'s measured result — task accuracy 1.00, world-model compression 0.10 — arrived at as a prior rather than an experiment.
 
 > [!note] Counterfactual capacity is a fifth axis the taxonomy does not have
@@ -143,6 +146,7 @@ Which is [Vafa et al.](../../sources/vafa-world-model-implicit.md)'s measured re
 - [World models for financial markets](../../syntheses/society/world-models-for-financial-markets.md) — the counterfactual axis, developed.
 
 ## Mentioned in
+- [Counterfactual World Models](../../sources/counterfactual-world-models-paper.md) — the counterfactual criterion, made a theorem.
 
 - [A Functional Taxonomy of World Models](../../sources/world-labs-functional-taxonomy.md) — **the primary.**
 - [Building Worlds That Train Robots (R2S2R)](../../sources/world-labs-r2s2r.md) — the same authors testing their own linchpin claim.

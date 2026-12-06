@@ -2,7 +2,7 @@
 title: "What the latent throws away — five fixes for dynamics collapse in JEPA world models (Sept–Oct 2026)"
 type: synthesis
 created: 2026-10-22
-updated: 2026-10-24
+updated: 2026-12-05
 tags: [jepa, world-model, slow-feature-collapse, anti-collapse, inverse-dynamics, sigreg, motionjepa, avl-jepa, gawm, hamiltonian-jepa, predictive-closure, ad-e2e-jepa, leworldmodel, smwm, evaluation, benchmarks, synthesis]
 ---
 
@@ -121,6 +121,9 @@ Against the pattern: in MotionJEPA's wood-background setting, IDM is the **best*
 > [!note] Hedged reading
 > On fixed-scene benchmarks, IDM-style terms tend to help the **actuation-dominated** task (Cube) and hurt or tie the **contact-dominated** one (Push-T). Hamiltonian JEPA's predictor audit supports that split: Push-T is dissipation-dominated, Cube actuation-dominated. For a household robot, the object is the point. The obvious counterweights are DISReg (pixel change includes the pushed object) and GAWM's state alignment (object pose, if you have it). That may be why the combined rows (MotionJEPA + IDM, GAWM SA + IDM) are best in their papers. **This is four papers' numbers under four protocols, not a controlled result.**
 
+> [!note] A fifth paper, and no inverse dynamics in it (2026-12-05)
+> [Ren et al.](../../sources/content-geometry-tradeoff-paper.md) get the same split from a **pure prediction + sliced-variance** objective (SVReg, no IDM). It keeps the agent with the best geometry, and loses Cube height and the Push-T block, which reads out below the mean. In a linear arm-plus-object model it drops the object in about half the seeds. Their mechanism is a capacity competition: action-explained, persistent modes win the latent, and a contact-driven object explains little variance from the action. That points to the pattern being a property of **predictability-driven objectives** in general, with IDM one instance. Their fix (slow channels + a gated residual predictor that copies `z_t` by default) needs **no labels**, which puts it on the label-free rung of the §2 ladder alongside DISReg. Fixed-scene simulation only; one lab.
+
 ## 5. Evaluation: collapse stays invisible to the obvious checks, and the diagnostics disagree
 
 - **Loss doesn't show it.** In MotionJEPA's Dino game, LeWM's dino-position probe falls to ~0.1 NMSE and then climbs back to ~1.0 by 20k steps, with no sign in the training loss (Fig. 3). That matches H-JEPA's account: collapsed models have *low* loss.
@@ -180,6 +183,7 @@ Everything above concerns what the **encoder** keeps. [LeHami](../../sources/leh
 - [Identifiability](../../concepts/world-models/identifiability.md) — a different regime: it concerns latent geometry when the latent is large enough. Predictive Closure concerns content when it is not.
 
 ## Sources used in this synthesis
+- Addendum (§4, 2026-12-05): [Content–Geometry Tradeoff](../../sources/content-geometry-tradeoff-paper.md)
 
 - [MotionJEPA](../../sources/motionjepa-temporal-feature-collapse-paper.md) · [AVL-JEPA](../../sources/avl-jepa-causal-dynamics-collapse-paper.md) · [Physically grounded JEPA WMs (GAWM)](../../sources/physically-grounded-jepa-world-models-paper.md) · [Hamiltonian JEPA](../../sources/hamiltonian-jepa-control-state-paper.md) · [Predictive Closure](../../sources/predictive-closure-jepa-feature-selection-paper.md) · [AD-E2E-JEPA](../../sources/ad-e2e-jepa-autonomous-driving-paper.md)
 - Theory (§1a): [Toso et al. — Preserving unstable modes](../../sources/preserving-unstable-modes-inverse-dynamics-paper.md)

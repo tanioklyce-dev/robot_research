@@ -2,7 +2,7 @@
 title: "The anti-collapse lineage — five answers to one question, 2018–2026"
 type: synthesis
 created: 2026-09-03
-updated: 2026-09-07
+updated: 2026-12-05
 tags: [anti-collapse, self-supervised, contrastive-learning, byol, dino, mae, sigreg, jepa, lineage, evaluation]
 ---
 
@@ -166,6 +166,9 @@ Two things it adds to this page directly:
 - **The four anti-collapse devices are all inside the joint-embedding branch.** Negatives, EMA+predictor, centering+sharpening, stop-gradient+fast-predictor are ways to make latent prediction not collapse — a problem reconstruction does not have, because the decoder anchors the representation. This page's whole subject is the price of the branch the theory says you should take **when the noise is large**.
 - **Augmentation alignment is a formal requirement, and scale does not fix it.** Which is the theoretical form of the augmentation-sensitivity cost this page records empirically.
 
+## A sixth axis: what the anti-collapse choice does to latent *geometry* (2026-12-05)
+The family tree above sorts methods by *how* they avoid collapse. [Ren et al.](../../sources/content-geometry-tradeoff-paper.md) argue that for world models the choice also decides the **shape** of the latent. With a stop-gradient target, the target's variance is fixed per update, so noise directions are unpenalised and paths come out jagged. Without SG, unexplained variance is penalised and paths come out smooth (their linear Thm 2.1). Distribution-matching regularisers (VICReg, SIGReg) sit between, because they were designed for i.i.d. views. Their SVReg, a sliced one-sided variance floor trained without SG, is a new leaf: VICReg's one-sidedness with SIGReg's slicing. It is also a data point for §0. Asymmetry (stop-gradient) is the irreducible part for *collapse*, but for *planning* it carries a geometric cost, and a gated-residual copy path becomes a trivial solution under SG (Cube 80.4 → 51.4).
+
 ## Related
 - [The abstraction tax](abstraction-tax.md) — what the devices on this page are *for*, and the price they charge in-distribution.
 
@@ -178,6 +181,7 @@ Two things it adds to this page directly:
 - [Generative-video vs JEPA world models](generative-video-vs-jepa-world-models.md) — the same reconstruct-or-not question, one level up.
 
 ## Sources
+- [Content–Geometry Tradeoff](../../sources/content-geometry-tradeoff-paper.md) — SVReg; SG vs regulariser as a geometry choice.
 
 - [CPC](../../sources/cpc-paper.md) · [BYOL](../../sources/byol-paper.md) · [DINO](../../sources/dino-paper.md) · [MAE](../../sources/mae-paper.md) — the first four primaries.
 - [SimCLR](../../sources/simclr-paper.md) · [SimSiam](../../sources/simsiam-paper.md) · [MoCo v3](../../sources/moco-v3-paper.md) — the second tier, ingested 2026-09-03; SimSiam isolates stop-gradient, SimCLR supplies the colour-histogram shortcut and the projector measurement, MoCo v3 supplies hidden instability.

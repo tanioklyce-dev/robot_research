@@ -2,8 +2,8 @@
 title: Jetson Orin Nano
 type: entity
 created: 2026-05-16
-updated: 2026-11-29
-sources: 44
+updated: 2026-12-01
+sources: 46
 tags: [jetson, nvidia, edge-ai, hardware, robotics-compute]
 ---
 
@@ -73,6 +73,9 @@ Mode persists across reboots and SC7. **Mode IDs are not portable across module 
 - **SDK Manager** flashing from a Linux x86_64 host with the kit in force-recovery mode (short FC REC + GND on the 12-pin header, plug in DC power, connect USB-C) — NVIDIA's official host OS is **Ubuntu 20.04** for this workflow ([NVIDIA Software Setup](../sources/nvidia-jetson-orin-nano-devkit-software-setup.md)).
 - **Command-line flash** with `l4t_initrd_flash.sh` from the BSP — supports NVMe target directly. See [Jetson Orin Nano flash howto](../syntheses/projects/jetson-orin-nano-flash-howto.md) for the full command.
 
+> [!warning] L4T R39.2.1: USB networking from a Mac fails (known defect, 2026-08)
+> On **L4T R39.2.1** (`nvidia-l4t-usb-service` 39.2.1-20260806224157), the USB device-mode setup script hardcodes `usb0` for both RNDIS and NCM. The NCM interface that macOS uses is left DOWN and outside the `l4tbr0` bridge. **A Mac sees "Linux for Tegra" but gets no IPv4 address, so there's no SSH.** NVIDIA's workaround, [jetson-usb-network-recovery](../sources/jetson-usb-network-recovery-github.md), runs from the Mac over the serial console and can install a self-disabling systemd drop-in. Ethernet or Wi-Fi avoids the problem. Windows (RNDIS) is plausibly unaffected but not tested. The workaround is validated on **one Orin Nano dev kit only**. NVIDIA's own [Codex walkthrough](../sources/jetson-ai-lab-ai-assisted-development.md) hit this defect.
+
 ## Updates
 
 In-place updates use apt against NVIDIA's L4T Debian repository: `apt update && apt upgrade` for point releases; edit `/etc/apt/sources.list.d/nvidia-l4t-apt-source.list` then `apt dist-upgrade` for minor releases. The `nvidia-l4t-bootloader` package carries QSPI bootloader payloads. **Crossing major versions (e.g. 35.x → 36.x) is NOT supported via apt — full reflash required** ([R36.5 update mechanism](../sources/nvidia-jetson-linux-r36-5-update-mechanism.md)).
@@ -91,8 +94,10 @@ In-place updates use apt against NVIDIA's L4T Debian repository: `apt update && 
 
 ## Mentioned in
 
-> [!note] Curated list — **41** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **43** source pages link here; the ones below are those that shaped this page.
 
+- [jetson-usb-network-recovery (GitHub)](../sources/jetson-usb-network-recovery-github.md) — the R39.2.1 USB-networking defect: hardcoded `usb0`, NCM left out of `l4tbr0`; workaround validated on one dev kit.
+- [AI-assisted development on Jetson (Jetson AI Lab)](../sources/jetson-ai-lab-ai-assisted-development.md) — NVIDIA's Codex-on-Orin-Nano walkthrough: seven setup prompts and a Gemma 4 E2B boot-to-kiosk VLM demo.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — compiled ACT / SmolVLA / π0.5 / GR00T 1.7 on this board; π0.5 and GR00T fit in 8 GB; needs JetPack 7.2 and a side-installed TensorRT 11.4.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — the method and accuracy table behind those numbers; the out-of-memory cells are from a pre-release run.
 - [Cutting the Cord (Shaw et al., 2026)](../sources/cutting-the-cord-untethered-xlerobot.md) — measured onboard-XLeRobot build + 67-TOPS / on-edge-VLA-latency numbers.

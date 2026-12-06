@@ -2,8 +2,8 @@
 title: Gradient-based planning (vs CEM) in latent world models
 type: concept
 created: 2026-08-26
-updated: 2026-10-13
-sources: 16
+updated: 2026-12-05
+sources: 18
 tags: [gradient-based-planning, cem, mpc, world-model, jepa, planning, latent-space, curvature, adversarial, conditioning]
 ---
 
@@ -55,6 +55,8 @@ The wiki now holds three, from overlapping author groups, none of which cite eac
 
 - **Abstract**: a coarser, longer-horizon latent in which goal distance grades smoothly with progress. [H-JEPA](../../entities/h-jepa.md) shows that scoring a *flat* gradient planner's rollouts in a higher level's latent raises AntMaze success with dynamics unchanged, because level-1 distance is nearly flat far from the goal ([paper](../../sources/h-jepa-hierarchical-world-models-paper.md)). This is a fourth answer, from the same lab again.
 
+- **Smooth and content-preserving** (2026-11): local path smoothness (low jaggedness) predicts CEM planning success, while global distance ranking does not, and a pushed object must stay decodable. A no-stop-gradient sliced variance floor plus slow channels gets both; in the same lab's head-to-head it beats SG + temporal straightening on hard navigation goals ([content–geometry report](../../sources/content-geometry-tradeoff-paper.md); [concept](content-geometry-tradeoff.md)). A fifth answer, and the second from Ren's NYU group.
+
 These are not obviously compatible. A sparse, mode-factored code is not obviously straight; an isotropic Gaussian is not obviously either. **That three groups working from the same lab produced three different criteria in one year is the honest state of the field**, and the wiki should not treat any one as settled.
 
 ## Related concepts
@@ -72,6 +74,8 @@ These are not obviously compatible. A sparse, mode-factored code is not obviousl
 [stable-worldmodel](../../sources/stable-worldmodel-github.md) now ships the whole comparison surface rather than the two planners this page argues about: **CEM, iCEM, MPPI, Predictive Sampling** (sampling), **SGD/Adam, PGD** (gradient), and an **Augmented Lagrangian** solver (constrained). Same environments, same datasets, same world models — so gradient-vs-sampling becomes a config change rather than a paper-to-paper comparison. Nothing in this wiki has run it.
 
 ## Mentioned in
+- [Content–Geometry Tradeoff](../../sources/content-geometry-tradeoff-paper.md) — fifth answer to the plannable-latent question; CEM only, so the gradient-planning implication is untested.
+- [OpTTA](../../sources/optta-paper.md) — differentiates the planning cost with respect to *model parameters* during test-time adaptation; similar gains with a gradient planner on temporal-straightening PushT.
 
 - [Closing the Train-Test Gap in World Models for Gradient-Based Planning](../../sources/train-test-gap-world-models-paper.md)
 - [Temporal Straightening for Latent Planning](../../sources/temporal-straightening-paper.md)

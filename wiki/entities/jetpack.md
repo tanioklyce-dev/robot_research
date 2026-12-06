@@ -2,8 +2,8 @@
 title: JetPack SDK
 type: entity
 created: 2026-05-16
-updated: 2026-11-29
-sources: 20
+updated: 2026-12-01
+sources: 22
 tags: [nvidia, jetson, jetpack, sdk, cuda, tensorrt, jetpack-7, jetson-thor, mig, sbsa]
 ---
 
@@ -125,12 +125,18 @@ Supported AI serving frameworks shipped or documented: **vLLM**, **SGLang**, **M
 
 See [Jetson Thor](jetson-thor.md) for module-side software details.
 
+## Known issue: USB networking on L4T R39.2.1 (2026-08)
+
+The Jetson Linux build in the JetPack 7.2.x line ships `nvidia-l4t-usb-service` **39.2.1-20260806224157**. Its setup script names the USB network interface `usb0` in both the RNDIS and NCM branches. NCM actually comes up under another name and is left out of the `l4tbr0` bridge, so **macOS hosts get no USB IPv4 address** ([jetson-usb-network-recovery](../sources/jetson-usb-network-recovery-github.md)). NVIDIA's response is a Mac-side workaround tool, not a release-note entry the wiki has seen. The tool switches itself off once a package update changes the script. The package's build stamp (2026-08-06) is consistent with the secondary-reported 2026-08-12 date for JetPack 7.2.1, but doesn't confirm it.
+
 ## TensorRT 11 arrives outside JetPack (2026-11)
 
 Torch-TensorRT 2.15 needs **TensorRT 11.4**, and JetPack 7.2 ships TensorRT 10. The [ExecuTorch](executorch.md)-TensorRT wheels therefore require JetPack 7.2 or newer for CUDA 13.2 but download their own TensorRT, about 2.6 GB on Arm64, rather than using the bundled one ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). The published benchmarks ran on JetPack 7.2.1 ([benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). So for this route the JetPack version fixes CUDA, not TensorRT.
 
 ## Mentioned in
 
+- [jetson-usb-network-recovery (GitHub)](../sources/jetson-usb-network-recovery-github.md) — R39.2.1 USB-service defect and NVIDIA's guarded workaround.
+- [AI-assisted development on Jetson (Jetson AI Lab)](../sources/jetson-ai-lab-ai-assisted-development.md) — the setup walkthrough that ran into the R39.2.1 defect.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — JetPack 7.2 is the floor for the ExecuTorch-TensorRT wheels (CUDA 13.2); its bundled TensorRT 10 is bypassed for a pip-installed 11.4.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — measured on JetPack 7.2.1 on both an Orin Nano Super and an AGX Thor.
 - [Holoscan SDK 5.0 release notes and platform requirements](../sources/holoscan-sdk-5-0-release-notes.md) — first NVIDIA primary to name JetPack 7.2.1 (as Holoscan's tested Jetson release).

@@ -2,14 +2,14 @@
 title: Test-time adaptation
 type: concept
 created: 2026-08-26
-updated: 2026-09-12
-sources: 14
+updated: 2026-12-05
+sources: 17
 tags: [test-time-adaptation, test-time-training, distribution-shift, world-model, mpc, planning, robustness, self-supervised]
 ---
 
 **Test-time adaptation (TTA)** — updating a pretrained model *during deployment*, using a self-supervised signal available from the deployment stream itself, with no labels and no expert demonstrations. Distinct from fine-tuning (offline, labeled, before deployment) and from in-context adaptation (no weight change).
 
-The wiki's entry point is [AdaJEPA](../../entities/adajepa.md), which applies it to a **latent world model inside the MPC loop** — and that closed-loop framing is what makes TTA interesting for robotics rather than a generic robustness trick.
+The wiki's entry point is [AdaJEPA](../../entities/adajepa.md), which applies it to a **latent world model inside the MPC loop** — and that closed-loop framing is what makes TTA interesting for robotics rather than a generic robustness trick. Two autumn-2026 successors split the design space: [JEPA-TTT](../../sources/jepa-ttt-paper.md) makes adaptation **persistent** across episodes, and [OpTTA](../../sources/optta-paper.md) makes the objective **task-aware** ([below](#three-design-axes-the-2026-papers-separate-2026-12-05)).
 
 
 ## The extreme-low-data end: 1–10 gradient steps
@@ -46,6 +46,25 @@ From [AdaJEPA](../../sources/adajepa-paper.md)'s shift taxonomy — the most use
 > [!note] The generalizable rule
 > **Test-time adaptation repairs a model whose predictions are miscalibrated; it cannot repair observations that no longer carry the needed information.** Recoloring the anchor is not a harder version of blur — it is a different failure, and the fix is offline (augmentation, invariance regularization), not online. Any claim that TTA "handles distribution shift" should be read against which of these two it is facing.
 
+> [!warning] Contradiction (2026-12-05): the rule is partly an artifact of the objective
+> [OpTTA](../../sources/optta-paper.md) reruns AdaJEPA's update on the same recoloring shifts (temporal-straightening PushT, predictor-only) with a planning-aware term added. **Red anchor: AdaJEPA +1.2 → OpTTA +16.8.** **Red block: −6.0 → −0.4**, so it still fails. Part of what AdaJEPA read as destroyed information was recoverable once the adaptation objective asked about the goal-relevant distinction. The narrower rule that survives: *prediction-only* TTA cannot repair it, and red-block resists both objectives. Whether the residual failure is information loss or something else is not settled.
+
+## Three design axes the 2026 papers separate (2026-12-05)
+
+AdaJEPA, [JEPA-TTT](../../sources/jepa-ttt-paper.md) and [OpTTA](../../sources/optta-paper.md) all use the same plan → act → observe → adapt loop on LeWM-class models. They vary different things, so they compose rather than compete:
+
+| Axis | AdaJEPA (June) | JEPA-TTT (Sept, Honda/JHU) | OpTTA (Oct, Texas A&M) |
+|---|---|---|---|
+| **Memory** | episodic: reset model + buffer each task | **persistent**: weights, optimizer and buffer carry across 500 episodes | episodic (AdaJEPA protocol) |
+| **Objective** | prediction loss | prediction loss | prediction **+ α·planning cost** (RBMLE optimism) |
+| **Task signal** | goal image | **frozen reward head**, no goal image | goal image |
+| **What's adapted** | last predictor + encoder layers | predictor only | predictor, or predictor + encoder |
+| **Shift type** | shape / visual / dynamics / layout | one fixed **dynamics** shift | visual, recolor, shape, mass/damping |
+
+- **Persistence is worth more than anything else measured.** In JEPA-TTT's matched control, retaining state across episodes lifts best score **0.289 → 0.729** with the same number of updates. Re-implemented in JEPA-TTT's goal-free setting, episode-local adaptation barely moves the frozen model (mean 0.267 → 0.297).
+- **Optimism roughly doubles the episodic gain.** Final success over frozen is +13.5 vs +6.9 points. Reversing the sign (pessimism) drops below plain prediction. The model does not fit its own transitions better. It becomes more accurate on goal-reaching trajectories it never generated.
+- **Untested combination:** optimistic *and* persistent. RBMLE's classical analysis is for exactly that persistent setting, which is also where an optimistic bias could accumulate across episodes.
+
 ## Relation to the wiki's other uses of prediction error
 
 [Runtime failure detection](../robotics/runtime-failure-detection.md) consumes the same quantity — the mismatch between predicted and observed — but **as an alarm**: [Sentinel](../../sources/sentinel-paper.md) and [FAIL-Detect](../../sources/fail-detect-paper.md) train on successful data only and flag deviation so a rollout can be stopped. TTA consumes it **as a gradient**. The same signal is either evidence that the policy is failing or evidence that the model needs correcting, and nothing in the signal distinguishes those two readings.
@@ -60,8 +79,11 @@ That matters, because the wiki already records the failure mode this creates in 
 ## Open questions
 
 - ~~**Cost.** No source here reports the latency or compute of a gradient step inside a replanning step.~~ **Answered 2026-09-02** — presenting AdaJEPA at the [Chicago Booth workshop](../../sources/chicago-booth-world-modeling-workshop-2026-day2.md), Ying Wang gives **~0.3 s added per replanning step**, *"very small compared to the planning time."* Latent world models' appeal is partly [48× faster planning](../../entities/leworldmodel.md), and 0.3 s does not obviously spend that — but the figure comes from a talk, covers only the 2D simulation settings, and has no real-robot counterpart.
-- **Stability.** [AdaJEPA](../../entities/adajepa.md) uses stop-gradient as an anti-collapse stabilizer during online updates and reports no case where adaptation hurts — but a single-sample online objective on a JEPA is exactly the regime where collapse is plausible, and no adversarial case is shown.
-- **No real-robot instance in this wiki.** Both environments are 2D simulation.
+  > [!warning] Contradiction (2026-12-05): an order of magnitude apart
+  > [OpTTA](../../sources/optta-paper.md) Table 2 times the AdaJEPA update at **+10 ms (TS PushT) to +23 ms (LeWM PushT)** per replan on one RTX PRO 6000, and the optimistic update at +31–47 ms. On DINO-WM the planning term costs ~2.3 s/replan, nearly as much as planning itself. The talk's 0.3 s and the paper's ~20 ms may differ in GPU, model, number of update steps U, or in whether encoding is counted. Neither source says, so the wiki cannot reconcile them. Both say adaptation is cheap relative to planning for LeWM-scale models.
+- ~~**Stability.** [AdaJEPA](../../entities/adajepa.md) uses stop-gradient as an anti-collapse stabilizer during online updates and reports no case where adaptation hurts.~~ **Partly answered 2026-12-05: there are cases where it hurts.** [OpTTA](../../sources/optta-paper.md) finds both prediction-only and optimistic TTA **reduce** success on LeWM TwoRoom under every visual corruption but translation and gamma (blur −9.3 / −8.5; contrast −7.2 / −5.4). In-distribution TwoRoom dips are within noise. AdaJEPA also loses 6 points on red-block. The authors leave the task dependence open. *Wiki inference:* in [JEPA-TTT](../../sources/jepa-ttt-paper.md)'s *persistent* setting Two-Room adapts well (best 0.799 on both shifts vs frozen 0.557/0.211), so episodic budgets may be the problem on a task where one episode carries little dynamics information. That reading is untested. No collapse case has been reported.
+- **Forgetting is unmeasured.** JEPA-TTT's persistence result and the [catastrophic-forgetting](continual-learning.md) risk are the same property, and its limitations section says it does not test a return to training dynamics.
+- **No real-robot instance in this wiki.** All TTA world-model results are 2D/3D simulation.
 
 ## Related concepts
 
@@ -77,6 +99,9 @@ That matters, because the wiki already records the failure mode this creates in 
 - [GEN-1.5](../../sources/generalist-gen-1-5-blog.md) — test-time training at 1–10 steps; the <0.15% weight-change number; adaptation-vs-improvisation trade-off.
 
 - [AdaJEPA paper](../../sources/adajepa-paper.md)
+- [JEPA-TTT](../../sources/jepa-ttt-paper.md) — persistent, goal-free adaptation under dynamics shift; dense replay; persistence as the main lever.
+- [OpTTA](../../sources/optta-paper.md) — RBMLE optimism added to the adaptation objective; finds AdaJEPA failure cases (TwoRoom, red-block) and recovers red-anchor.
+- [Counterfactual World Models](../../sources/counterfactual-world-models-paper.md) — the fresh-disturbance counterpart: spends the residual on the current event instead of folding it into weights. See [counterfactual world model](../world-models/counterfactual-world-model.md#three-uses-of-one-residual).
 - [stable-worldmodel paper](../../sources/stable-worldmodel-paper.md) — the collapse TTA is responding to.
 - [Third World Modeling Workshop — Day 2](../../sources/chicago-booth-world-modeling-workshop-2026-day2.md) — AdaJEPA presented; the ~0.3 s/step latency figure.
 - [Embodied AI — AI House Davos 2026 (LeCun)](../../sources/ai-house-davos-2026-lecun-embodied-ai.md) — the cerebellum argument: adaptation in milliseconds from prediction error alone, *"not reinforcement learning, absolutely not."*

@@ -2,8 +2,8 @@
 title: Spatial intelligence
 type: concept
 created: 2026-08-07
-updated: 2026-09-12
-sources: 11
+updated: 2026-12-05
+sources: 12
 tags: [spatial-intelligence, world-model, embodied-ai, policy, stanford-hai]
 ---
 
@@ -45,6 +45,9 @@ And its ordering claim — **"If language is an abstraction of the world and pix
 
 The essay also names the term's own problem: "world" has always been "a stand-in for whatever totality a given thinker needed to reason about," which is why computer vision, robotics, RL and generative AI can each claim to build world models and each mean something different. Spatial intelligence is the attempt to name the capability instead — the same move this page opens with.
 
+## Maps without poses, from a JEPA (2026-12-05)
+A latent world model trained only on first-person frames and actions, with no poses, depth or decoder, lays out the walked streets of reconstructed real city blocks in its **top two principal components**: map score R² 0.88 on one Wanderland scene and 0.63 averaged over ten more ([Ren et al.](../../sources/content-geometry-tradeoff-paper.md)). Position error falls about 10× as the walks grow from 2 to 100 and revisit streets. The objective matters: stop-gradient and SIGReg variants localise by readout but form no map. *Wiki inference:* this is a cognitive-map result from prediction alone, a counterpoint to the explicit-3D route that World Labs-style systems take. Its limit is that the walks are 3DGS re-renders with discrete turns.
+
 ## Related concepts
 
 - [World model](world-model.md) — the pathway; the umbrella architecture concept.
@@ -58,6 +61,7 @@ The essay also names the term's own problem: "world" has always been "a stand-in
 A marketing term and a research program at the same time, which is a reason to handle it carefully. As of mid-2026 the wiki holds strong technical evidence for the **rendering** end (generative-video world models producing minute-scale coherent rollouts) and much weaker evidence for the **acting** end — see [robot policy evaluation](../robotics/robot-policy-evaluation.md), which argues the published manipulation numbers do not support their own rankings. The [HAI brief](../../sources/hai-world-model-spatial-intelligence-brief.md)'s maturity ordering (renderers ≫ simulators ≫ planners) is consistent with that.
 
 ## Mentioned in
+- [Content–Geometry Tradeoff](../../sources/content-geometry-tradeoff-paper.md) — map-structured latents from egocentric video plus actions, no poses.
 
 - [HAI Issue Brief — The World Model and Spatial Intelligence Era](../../sources/hai-world-model-spatial-intelligence-brief.md)
 - [A Functional Taxonomy of World Models](../../sources/world-labs-functional-taxonomy.md) — the primary for the renderer/simulator/planner stack and the substrate argument above.
