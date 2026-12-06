@@ -3,17 +3,26 @@ title: GPT-6 Astra
 type: entity
 subtype: model
 created: 2026-11-07
-updated: 2026-11-17
-sources: 11
+updated: 2026-12-06
+sources: 12
 tags: [gpt-6-astra, openai, frontier-model, llm-as-policy, robodojo, code-as-policy, embodied-reasoning, robot-safety, closed-weights]
 ---
 
 # GPT-6 Astra
 
-**GPT-6 Astra** is [OpenAI](openai.md)'s frontier model, released in September 2026 (the paper cites OpenAI's *"GPT-6 Astra: A New Generation of Intelligence"*, which this wiki can't fetch because openai.com returns 403). In this wiki it matters as the **first language model to top a broad public manipulation leaderboard with no robot policy in the loop**: 22.48% average success on [RoboDojo](robodojo.md) sim, above all 40 public fine-tuned policies ([GPT-6 Astra on RoboDojo](../sources/gpt-6-astra-robodojo-paper.md)).
+**GPT-6 Astra** is [OpenAI](openai.md)'s frontier model, launched on 2026-09-03 ([launch post](../sources/openai-gpt-6-astra-launch.md), read from a Wayback snapshot because openai.com returns 403). In this wiki it matters as the **first language model to top a broad public manipulation leaderboard with no robot policy in the loop**: 22.48% average success on [RoboDojo](robodojo.md) sim, above all 40 public fine-tuned policies ([GPT-6 Astra on RoboDojo](../sources/gpt-6-astra-robodojo-paper.md)).
 
 > [!note] Naming across sources
-> The sources say "GPT-6 Astra", "GPT-6 Astra Pro" ([RPG](../sources/rpg-guided-self-improvement-paper.md)), "GPT-6-Astra" (Unitree's API tests), "GPT-Astra" ([Jalapeño](../sources/openai-jalapeno-first-results.md)) and "ChatGPT Astra" (NVIDIA GTC Berlin; [MicroDuck](../sources/nvidia-microduck-ai-agents-sim-blog.md)). This page treats them as one model family. The wiki has no OpenAI primary to say how the variants differ.
+> The sources say "GPT-6 Astra", "GPT-6 Astra Pro" ([RPG](../sources/rpg-guided-self-improvement-paper.md)), "GPT-6-Astra" (Unitree's API tests), "GPT-Astra" ([Jalapeño](../sources/openai-jalapeno-first-results.md)) and "ChatGPT Astra" (NVIDIA GTC Berlin; [MicroDuck](../sources/nvidia-microduck-ai-agents-sim-blog.md)). This page treats them as one model family. OpenAI's [launch post](../sources/openai-gpt-6-astra-launch.md) settles part of it: **Sol and Luna are separate family members** added on 2026-09-22, **Astra Pro** is a tier for Pro, Business and Enterprise plans, and the API id is `gpt-6-astra`. It does not use the name "ChatGPT Astra", though the model is offered in ChatGPT. **GPT-6.2 Astra replaced the launch model on 2026-11-17**; the robot results below predate it.
+
+## What OpenAI says about it
+From the [launch post](../sources/openai-gpt-6-astra-launch.md), a vendor source:
+- **No robotics claim.** The post covers computer use, coding, cybersecurity, science and professional work. It has no embodied or spatial benchmark. Every robot result on this page is third-party.
+- **Price and access.** $10 per million input tokens and $50 per million output tokens; Azure and Bedrock as well as OpenAI's API. Zero Data Retention only for "eligible" API customers.
+- **Tasks can be stopped.** Production classifiers check reasoning and actions and halt suspected unauthorised activity. *"In the API, the task will stop."*
+- **Cyber.** Rated at the Critical threshold of OpenAI's Preparedness Framework; ExploitBench 100% without safeguards. As launched it refuses advanced offensive tasks.
+- **Alignment.** 0% out-of-scope actions on an evaluation built after the [Hugging Face incident](../sources/openai-hugging-face-eval-security-incident.md), against 48% for GPT-5.6 Sol. Its written reasoning is **harder to monitor** than its predecessor's.
+- **Not the top general model on its own tables.** Claude Fable 5.1 leads the Artificial Analysis Intelligence Index (65.7 vs 61.2) and Humanity's Last Exam.
 
 ## As a direct robot policy (RoboDojo, 2026-09)
 - **Setup.** Each turn the model calls `move_eef` with world-frame grasp-point targets for either or both arms. Non-learned IK and path planning turn those targets into joint commands. It gets RGB only, with no primitives, and is frozen and zero-shot.
@@ -63,6 +72,7 @@ This is a third role, after direct policy and controller writer. The expensive r
 - [Control abstraction levels](../concepts/robotics/control-abstraction-levels.md) · [Code as policy](../concepts/agents/code-as-policy.md) · [Embodied-reasoning VLMs](../concepts/learning/embodied-reasoning-vlms.md)
 
 ## Mentioned in
+- [GPT-6 Astra launch post (OpenAI)](../sources/openai-gpt-6-astra-launch.md) — the primary: family, price, safeguards, cyber rating; no robotics content.
 - [Gemini 4 Argon Safety & Security Report](../sources/gemini-4-argon-safety-security-report.md) — comparator in Google's task-gaming and cheating audits: lowest task-gaming score (0.28) and no cheating on the tool-replication benchmark.
 - [GPT-6 Astra on RoboDojo (Zhang et al., 2026)](../sources/gpt-6-astra-robodojo-paper.md) — the primary for its robot-policy results.
 - [XPolicyLab GitHub](../sources/xpolicylab-github.md) — the eval-only adapter.

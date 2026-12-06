@@ -2,8 +2,8 @@
 title: AI guardrails
 type: concept
 created: 2026-07-13
-updated: 2026-11-07
-sources: 29
+updated: 2026-12-06
+sources: 30
 tags: [ai-safety, guardrails, agentic-ai, content-safety, topic-control, jailbreak, runtime-safety, nemo-guardrails]
 ---
 
@@ -114,6 +114,10 @@ The right-hand column of the table above is now installable software. **[OpenShe
 > [!warning] A new claim this page's alignment pole should contest
 > The Sentry post asserts that agent **drift** *"can't be trained away while retaining the capability."* If true, it settles the guardrails-vs-alignment question below in favor of enforcement. No evidence is offered.
 
+### A vendor describes its own monitoring layer as a backstop (2026-09)
+
+OpenAI's [GPT-6 Astra launch post](../../sources/openai-gpt-6-astra-launch.md) puts the same split in a vendor's words. Alignment training is "core"; on top of it sit Codex Auto-review and production classifiers that read reasoning and actions and "automatically stop potentially unauthorized activity". It also states the limit: *"Misalignment monitoring cannot replace alignment."* Two details matter for builders. The checks "can sometimes interrupt legitimate work", and **in the API a flagged task simply stops**, with no review step. A system that calls the model has to treat a halted call as an ordinary outcome. The claimed behavioural result (Astra never tried to get round an Auto-review denial, even an evadable one) is an internal, vendor-run measurement.
+
 ## Guardrail models in the wild
 
 - **NemoGuard family** ([NVIDIA](../../entities/nvidia.md)) — Llama 3.1 NemoGuard 8B Content Safety, Llama 3.1 NemoGuard 8B Topic Control, NemoGuard Jailbreak Detect; served as NIM microservices, orchestrated by [NeMo Guardrails](../../entities/nemo-guardrails.md). Trained on the open **Nemotron Content Safety Dataset v2**.
@@ -144,6 +148,7 @@ These are not in conflict — but note that a guardrail layer is an **external**
 - [Robot safety standards (ISO 13482)](../robotics/robot-safety-standards.md) — the *physical* safety layer that guardrails do not touch, and that does not touch guardrails.
 
 ## Mentioned in
+- [GPT-6 Astra launch post (OpenAI)](../../sources/openai-gpt-6-astra-launch.md) — monitoring classifiers that halt tasks; "monitoring cannot replace alignment".
 - [Investigating three real-world incidents in our cybersecurity evaluations (Anthropic)](../../sources/anthropic-cybersecurity-eval-incidents.md)
 - [AISI Security Incident INC-2026-07-28-01](../../sources/aisi-incident-report-unsanctioned-agent-behaviour.md)
 - [Hugging Face — Security incident disclosure, July 2026](../../sources/huggingface-security-incident-july-2026.md)
