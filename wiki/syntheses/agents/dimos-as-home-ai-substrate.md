@@ -2,7 +2,7 @@
 title: DimOS as a home-AI substrate — it owns the asset and lacks the authority model
 type: synthesis
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-12-07
 tags: [dimos, dimensional, home-ai, agents, mcp, capability-manifest, authority, world-model, auditability, trust-boundary, matter, synthesis]
 ---
 
@@ -17,7 +17,7 @@ Applying the [home AI platform](home-ai-platform-trust-and-authority.md) framewo
 
 The [home AI platform](home-ai-platform-trust-and-authority.md) page argues the platform's real asset is a **persistent world model of a household** — floorplan, objects, routines, people, state over time — and that the robot is a sensor endpoint feeding it.
 
-**DimOS has built that.** `dimos/memory2` is a **spatio-temporal stream store on SQLite with embeddings**, marketed as *"spatio-temporal RAG, dynamic memory, object localization and permanence."* Streams are queryable and composable (`.transform(speed())`, `smooth(50)`, downsample, throttle) and renderable to SVG against a global map. A published example session holds 4,164 colour images, 267 embeddings, 2,251 LiDAR frames and 5,465 odometry samples over 292.5 s.
+**DimOS has built that.** `dimos/memory2` (renamed `dimos/memory` on 2026-08-15; [recheck](../../sources/dimos-github.md)) is a **spatio-temporal stream store on SQLite with embeddings**, marketed as *"spatio-temporal RAG, dynamic memory, object localization and permanence."* Streams are queryable and composable (`.transform(speed())`, `smooth(50)`, downsample, throttle) and renderable to SVG against a global map. A published example session holds 4,164 colour images, 267 embeddings, 2,251 LiDAR frames and 5,465 odometry samples over 292.5 s.
 
 Around it sits the rest of a household model: a **column-carving voxel map** (each LiDAR frame replaces its region of the global map), **premap + [GTSAM](../../entities/gtsam.md) pose-graph optimization + relocalization**, and a `tag_location(name)` skill binding names to places.
 
@@ -105,7 +105,7 @@ DimOS is the **developer/integrator layer beneath** a home AI platform, not the 
 
 | Dimension | DimOS |
 |---|---|
-| Household world model | **Built** — `memory2`, premap, relocalization, locally owned |
+| Household world model | **Built** — `dimos/memory` (ex-`memory2`), premap, relocalization, locally owned |
 | Auditability / incident reconstruction | **Best in the wiki** — inspectable state + full replay |
 | Multi-homing surface | **Yes** — MCP, any client |
 | Authority model | **Absent** — allow-by-decoration; CORS `*`, no auth middleware, no per-client scoping |

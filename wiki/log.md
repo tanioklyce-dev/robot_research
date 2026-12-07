@@ -7147,3 +7147,9 @@ Structure was sound: **0 broken file links, 0 orphans, 0 schema violations, all 
 - Asked to ingest arXiv 2605.15156 "if it is relevant". It is an LLM knowledge-integration paper with no robotics. Judged indirectly relevant (agent memory, continual learning) and given a compact page: [MeMo: Memory as a Model](sources/memo-memory-as-a-model-paper.md). PDF in `raw/`.
 - Backlinks added to [Continual learning](concepts/learning/continual-learning.md), [LLM-agent architecture](concepts/agents/llm-agent-architecture.md), [Liquid AI](entities/liquid-ai.md). No new entity or concept page.
 - Findings: a small fine-tuned memory model queried over several turns beats retrieval on long documents and under distractors; the executive model matters more than the memory model's size; the paper's own continual-update mechanism (merging) loses 11 to 19 points; memory construction is an offline datacentre job. Results are LLM-judged and reported at the best epoch.
+
+## [2026-12-07] recheck | DimOS: `memory2` renamed `dimos/memory`
+- Found while checking whether DimOS's memory module runs standalone: the package the wiki calls `dimos/memory2` was renamed `dimos/memory` by commit `5dc6913` on 2026-08-15 (#3413, 161 files), two days after the 2026-08-13 ingest. Verified against the repository (commit API, `pyproject.toml`, repo API).
+- Current `main`: version 0.0.16 (wiki had 0.0.14b1); 4,804 stars / 854 forks / 567 open issues; standalone quick start in `dimos/memory/intro.md`.
+- Updated [DimOS GitHub repository](sources/dimos-github.md) (recheck note, `rechecked:` date), [DimOS](entities/dimos.md), [DimOS as a home-AI substrate](syntheses/agents/dimos-as-home-ai-substrate.md), index. Only the memory package was rechecked; the source page's other claims, including the 2026-08-17 addendum, still describe August.
+- Open: a full recheck of the repository (skills, capability registry, MCP authentication) against current `main`.

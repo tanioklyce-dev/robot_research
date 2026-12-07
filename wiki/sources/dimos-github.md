@@ -5,9 +5,13 @@ url: https://github.com/dimensionalOS/dimos
 author: Dimensional Inc. — 12+ contributors, led by `spomichter` (284 commits), `paul-nechifor` (211), `leshy` (139)
 published: 2024-10-19 (repo created; last push 2026-08-13, active daily)
 ingested: 2026-08-13
+rechecked: 2026-12-07
 license: Apache-2.0 (Copyright 2025 Dimensional Inc.)
 tags: [dimos, dimensional, agentic-robotics, llm-agent, mcp, middleware, ros2-alternative, lcm, zenoh, unitree, teleoperation, lerobot, spatial-memory, open-source]
 ---
+
+> [!note] Rechecked 2026-12-07: `memory2` is now `dimos/memory`
+> Commit [`5dc6913`](https://github.com/dimensionalOS/dimos/commit/5dc691323d257a4e39f38a66c7164bf02c3aa784) (2026-08-15, *"refactor(memory): rename memory2 package to memory (#3413)"*, 161 files) renamed the spatial-memory package two days after this ingest. Current `main` (2026-12-07): package `dimos/memory/`, with a standalone quick start in [`dimos/memory/intro.md`](https://github.com/dimensionalOS/dimos/blob/main/dimos/memory/intro.md) (`SqliteStore(path=...)`, `store.stream(...)`, `append(..., ts=...)`); version **0.0.16** (`pyproject.toml`; this page records 0.0.14b1); **4,804 stars / 854 forks / 567 open issues** (GitHub API). Only the memory package was rechecked; the rest of this page, including the 2026-08-17 addendum, describes the repository as of August.
 
 ## Summary
 
@@ -70,7 +74,7 @@ Skill parameters must be JSON-serializable primitives; returns are `str` or obje
 ## Key claims — capabilities
 
 - **Navigation** — "column-carving voxel map": each new LiDAR frame *replaces* the corresponding region of the global map, so the map always reflects latest observations. Live mapping (fast, reactive, drifts) vs **premap + relocalization** (record once, run pose-graph optimization offline with GTSAM, relocalize at runtime against the exported premap). Also frontier exploration, A* replanning, visual servoing, patrolling, CMU-nav, 3D nav.
-- **Spatial memory (`dimos/memory2`)** — a spatio-temporal stream store on SQLite with embeddings and a queryable/transformable stream API. A published example session holds `color_image` 4,164 items, `color_image_embedded` 267, `lidar` 2,251, `odom` 5,465 over 292.5 s. Streams support `.transform(speed())`, `.transform(smooth(50))`, downsampling, throttling, and SVG rendering against a global map. Marketed as *"spatio-temporal RAG, dynamic memory, object localization and permanence."*
+- **Spatial memory (`dimos/memory2`, renamed `dimos/memory` on 2026-08-15; see the recheck note)** — a spatio-temporal stream store on SQLite with embeddings and a queryable/transformable stream API. A published example session holds `color_image` 4,164 items, `color_image_embedded` 267, `lidar` 2,251, `odom` 5,465 over 292.5 s. Streams support `.transform(speed())`, `.transform(smooth(50))`, downsampling, throttling, and SVG rendering against a global map. Marketed as *"spatio-temporal RAG, dynamic memory, object localization and permanence."*
 - **Perception** — detectors, 3D projections, VLMs, audio. VLM backends in `dimos/models/vl/`: **[Florence-2](../entities/florence-2.md)**, Moondream (local + hosted), Qwen, OpenAI. Object detection via Ultralytics.
 - **Manipulation** — arm planning via **Drake**; xArm and [AgileX Piper](../entities/agilex-piper.md) SDKs.
 - **dimTELE** — hosted teleoperation over WebRTC from a browser or Quest headset. **The robot dials out to a hosted broker**, so no inbound ports need opening: works behind a home router, on Wi-Fi, wired LAN, or cellular. Blueprints: `teleop-hosted-go2-transport`, `teleop-hosted-go2-multicam`.

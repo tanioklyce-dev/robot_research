@@ -3,12 +3,12 @@ title: DimOS
 type: entity
 subtype: software-framework
 created: 2026-08-13
-updated: 2026-08-17
+updated: 2026-12-07
 sources: 12
 tags: [dimos, dimensional, agentic-robotics, llm-agent, mcp, langgraph, middleware, ros2-alternative, lcm, zenoh, unitree, teleoperation, lerobot, spatial-memory, apache-2-0, open-source]
 ---
 
-**DimOS** — *"the agentive operating system for physical space"*: an Apache-2.0 Python robotics middleware **plus** agent layer from [Dimensional Inc.](dimensional-inc.md), positioned as a ROS-optional SDK for generalist robotics. Repo: [github.com/dimensionalOS/dimos](https://github.com/dimensionalOS/dimos) — **3,874 stars / 788 forks / 12+ contributors**, created Oct 2024, committed daily as of ingest. Docs: [docs.dimensionalos.com](https://docs.dimensionalos.com). Version `0.0.14b1`, self-labelled **"Pre-Release Beta."**
+**DimOS** — *"the agentive operating system for physical space"*: an Apache-2.0 Python robotics middleware **plus** agent layer from [Dimensional Inc.](dimensional-inc.md), positioned as a ROS-optional SDK for generalist robotics. Repo: [github.com/dimensionalOS/dimos](https://github.com/dimensionalOS/dimos) — **3,874 stars / 788 forks / 12+ contributors**, created Oct 2024, committed daily as of ingest. Docs: [docs.dimensionalos.com](https://docs.dimensionalos.com). Version `0.0.14b1` at ingest (**0.0.16** and 4,804 stars on 2026-12-07, [recheck](../sources/dimos-github.md)), self-labelled **"Pre-Release Beta."**
 
 Primary source: [DimOS GitHub repository](../sources/dimos-github.md).
 
@@ -63,7 +63,7 @@ Default LLM: **`gpt-5.6-luna`** (cloud, `OPENAI_API_KEY`). Local path via [Ollam
 | Area | What ships |
 |---|---|
 | **Navigation** | "Column-carving" voxel map (each LiDAR frame replaces its region of the global map); live mapping vs **premap + **[GTSAM](gtsam.md)** pose-graph optimization + relocalization**; frontier exploration, A* replanning, visual servoing, patrolling |
-| **Spatial memory** | `dimos/memory2` — SQLite spatio-temporal stream store with embeddings; streams are queryable and composable (`.transform(speed())`, `smooth(50)`, downsample, throttle) and renderable to SVG over a global map. Marketed as "spatio-temporal RAG" |
+| **Spatial memory** | `dimos/memory` (named `memory2` until 2026-08-15; [recheck](../sources/dimos-github.md)) — SQLite spatio-temporal stream store with embeddings; streams are queryable and composable (`.transform(speed())`, `smooth(50)`, downsample, throttle) and renderable to SVG over a global map. Marketed as "spatio-temporal RAG" |
 | **Perception** | Detectors (Ultralytics), 3D projections, audio; VLM backends **[Florence-2](florence-2.md)**, **[Moondream](moondream.md)** (local + hosted), Qwen, OpenAI |
 | **Manipulation** | **[Drake](drake.md)** planning; xArm and [AgileX Piper](agilex-piper.md) SDKs; Quest VR teleop; dual-arm coordinator |
 | **Teleoperation** | **dimTELE** — hosted WebRTC teleop from browser or Quest; **robot dials out to a broker**, so no inbound ports (works behind home NAT, Wi-Fi, LAN, cellular) |
