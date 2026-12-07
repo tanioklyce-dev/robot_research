@@ -4,7 +4,7 @@ type: entity
 subtype: model
 created: 2026-11-12
 updated: 2026-12-06
-sources: 5
+sources: 6
 tags: [praxis-1, runway, world-action-model, open-weights, apache-2, mixture-of-experts, diffusion-transformer, video-pretraining, robolab, droid, yam, so-101, nvfp4]
 ---
 
@@ -42,15 +42,18 @@ tags: [praxis-1, runway, world-action-model, open-weights, apache-2, mixture-of-
 
 Weights and code are released under Apache 2.0, for commercial use. Distribution is via Hugging Face (`runwayml/praxis-1-*`) with LeRobot support, GitHub `runwayml/praxis-1-oss`, vLLM-Omni, NeMo Automodel tutorials, and hosted inference. The quick start needs **an 80 GB GPU**. The NVFP4 checkpoints (about 23.5 GB with encoders) target Blackwell and [Jetson Thor](jetson-thor.md). RTX 5090 fit is *"not measured yet"* ([README](../sources/praxis-1-oss-github.md)).
 
-## In LeRobot (checked 2026-12-01)
+## In LeRobot (`main`, docs last changed 2026-11-16)
 
-A Praxis policy exists on LeRobot `main`, per [Seeed's deep-dive](../sources/seeed-paper-reading-praxis-1.md) (a secondary; the LeRobot documentation page is not ingested).
+A `praxis` policy is in LeRobot `main`, vendored from Runway's repository and **bitwise equal** to it on identical inputs ([LeRobot docs](../sources/lerobot-main-praxis-docs.md)).
 
 - **Checkpoints:** `runwayml/praxis-1-droid-lerobot` (single-arm Franka), `-yam-lerobot` (bimanual), `-base-lerobot` (new single-arm rigs, after `compute_norm_stats.py` and `init_heads.py`).
-- **Weights take about 54 GB**, and the official DROID evaluation uses an 80 GB GPU.
-- **The policy keeps 25 observations internally**, so `select_action` must be called at every 15 Hz tick, including ticks that only pop a queued action.
-- **Limits against Runway's own server:** in-process inference and single-arm training only. LeRobot's generic remote policy runner does not support the observation history, and RTC and streaming are not available. There is no SO-101 path: Runway's SO-101 checkpoint has a joint-space head and the LeRobot interface is DROID Cartesian.
-- The DROID policy scores 54/56 on the `droid_guard` simulation suite, which is not RoboLab-120.
+- **Memory:** 54 GB of bfloat16 weights; one 80 GB GPU for inference. An RTX PRO 6000 Blackwell (96 GB) runs it at about 62 GB peak, on the `triton` attention backend only. No latency is published.
+- **The policy keeps 25 observations internally**, so `select_action` must be called at every 15 Hz tick, including ticks that only pop a queued action. Fewer than 24 action steps per chunk makes every call a cold start.
+- **Reproduction:** 54/56 on the `droid_guard` simulation suite in four software setups, the same as Runway's runner. This suite is not RoboLab-120.
+- **Fine-tuning costs.** Full: at least 4 × 80 GB. LoRA on the action expert: 5.5M parameters, one 96 GB GPU at 1.1 s per step. **Fine-tuning on the Hub's 180 × 320 copy of DROID lowers the score** (50/56 full, 52/56 LoRA, against 54/56 untouched), because the model was trained on 1280 × 720.
+- **The base checkpoint is a tutorial start.** Runway's own base fine-tune reaches 62.5% on `droid_guard`.
+- **What it cannot do:** no remote serving (the chunk runner refuses policies that condition on past observations); no real-robot path inside LeRobot, since it has no Franka class and Praxis emits Cartesian targets for an impedance controller; nothing for SO-101, whose joint-space checkpoint exists only in Runway's repository; single-arm training only.
+- **Closed-loop scores here are fragile at the last bit.** A float32 round trip of the pose (about 1e-7) changed 4 of 56 episode outcomes on a B200.
 
 ## Related
 
@@ -58,8 +61,10 @@ A Praxis policy exists on LeRobot `main`, per [Seeed's deep-dive](../sources/see
 - [World-action model](../concepts/world-models/world-action-model.md) · [Mixture of experts](../concepts/learning/mixture-of-experts.md) · [Cross-embodiment](../concepts/learning/cross-embodiment.md)
 
 ## Mentioned in
+- [FLUX 3 Action (Seeed deep-dive)](../sources/seeed-paper-reading-flux-3.md) — BFL reports 28/30 for FLUX 3 Action on the Franka tasks where Runway measured it at 80/100.
 
 - [Praxis-1 Is Now Available (launch)](../sources/runway-praxis-1-launch.md)
 - [Praxis-1 technical report](../sources/runway-praxis-1-technical-report.md) — the primary.
 - [praxis-1-oss GitHub README](../sources/praxis-1-oss-github.md) — the hardware facts.
+- [LeRobot docs (main): Praxis-1](../sources/lerobot-main-praxis-docs.md) — the primary for the LeRobot adapter: parity, hardware, fine-tuning costs, limits.
 - [Praxis-1 (Seeed deep-dive)](../sources/seeed-paper-reading-praxis-1.md) — the LeRobot `main` integration and its limits.

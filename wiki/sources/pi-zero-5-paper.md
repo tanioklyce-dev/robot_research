@@ -66,7 +66,7 @@ Candid and specific: persistent trouble with unfamiliar drawer handles and physi
 ## Open questions
 - **n=10 per policy/task** in the ablations and mock-home comparisons — per the [audit](../syntheses/platforms/vla-success-rate-audit.md), only large gaps separate at that n; per-task orderings do not. The headline figures are figure-read, not tabulated.
 - The **~400 hr / ~100 homes** mobile-manipulation corpus is proprietary; nothing here is reproducible externally.
-- No latency/control-rate numbers for the hierarchical inference loop — relevant to the [control-rate ladder](../syntheses/platforms/control-rate-ladder.md) since subtask inference adds a serial step.
+- No **latency** numbers for the hierarchical inference loop (the paper does give the control rate: 50 Hz PD tracking of action chunks, per [Seeed's reading](seeed-paper-reading-pi05.md), confirmed in the PDF) — relevant to the [control-rate ladder](../syntheses/platforms/control-rate-ladder.md) since subtask inference adds a serial step.
 - Whether π0.6 / π0.6-MEM primaries exist remains open — the [π0.6 stub](../entities/pi-zero-6.md) still anchors those.
 
 ## Related sources

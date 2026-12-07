@@ -117,6 +117,7 @@ Real-world (RDT on a COBOT-Magic dual-arm, 4 tasks): 10 real demos + 1k syntheti
 - [Success-rate audit](../syntheses/platforms/vla-success-rate-audit.md)
 
 ## Mentioned in
+- [LingBot-VA (Seeed deep-dive)](../sources/seeed-paper-reading-lingbot-va.md) — LingBot-VA 92.93 / 91.55 in its own paper; 91.50 / 90.92 in LaWAM's re-run.
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — RoboTwin 2.0 maintains an `IsaacLab-Arena` branch (arXiv 2603.01229) listed among Arena's published benchmarks; *"full RoboTwin and RoboDojo task suites"* are on Arena's coming-soon list.
 - [TurboVLA paper](../sources/turbovla-paper.md)
 

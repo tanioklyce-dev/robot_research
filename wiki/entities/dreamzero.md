@@ -3,7 +3,7 @@ title: DreamZero
 type: entity
 subtype: model
 created: 2026-10-27
-updated: 2026-11-13
+updated: 2026-12-06
 sources: 8
 tags: [dreamzero, world-action-model, nvidia-gear, wan2-1, video-diffusion, autoregressive, agibot-g1, droid, open-weights]
 ---
@@ -35,6 +35,7 @@ DreamZero is one of the three Dream* papers, alongside [DreamGen](dreamgen.md) (
 - Platforms: [AGIBOT](agibot.md) G1, [DROID](droid.md)/[Franka](franka-panda.md), [YAM](yam.md).
 
 ## Mentioned in
+- [WALL-OSS-0.5 (Seeed deep-dive)](../sources/seeed-paper-reading-wall-oss-05.md) — 15-task progress: WALL-OSS-0.5 60.5, π0.5 43.0, DreamZero 33.4.
 - [DreamZero paper](../sources/dreamzero-paper.md): primary source.
 - [AW-0 paper](../sources/agentic-world-action-models-aw0-paper.md): pure-WAM baseline.
 - [Cosmos 3 technical report](../sources/cosmos-3-technical-report.md): RoboLab baseline.

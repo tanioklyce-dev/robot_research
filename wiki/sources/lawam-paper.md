@@ -57,7 +57,7 @@ Its position against [Fast-WAM](fast-wam-paper.md) is explicit: making future pr
 | Fast-WAM | 6B | 486 ms | 97.6 |
 | Motus | 8B | 3,231 ms | 97.7 |
 | Cosmos-Policy | 2.1B | 1,413 ms | 98.5 |
-| LingBot-VA | 5.5B | 4,482 ms | 98.5 |
+| LingBot-VA | 5.5B (about 5.3B per [Seeed's reading of the LingBot-VA paper](seeed-paper-reading-lingbot-va.md)) | 4,482 ms | 98.5 |
 | **LaWAM** | 2.3B | **187 ms** | **98.6** |
 
 - LaWAM by suite: Long 97.0, Goal 98.4, Object 99.6, Spatial 99.4.

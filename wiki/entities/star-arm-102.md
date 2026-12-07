@@ -3,7 +3,7 @@ title: Star Arm 102
 type: entity
 subtype: product
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-12-06
 sources: 2
 tags: [star-arm-102, seeed-studio, leader-arm, teleoperation, lerobot, rebot-arm, inverse-kinematics, pieper-criterion]
 ---
@@ -40,6 +40,7 @@ It also matters for **[real-to-sim](../concepts/robotics/real-to-sim-to-real.md)
 - [SO-ARM101](so-arm101.md) — the leader/follower pattern one tier down (SO-101 leader + follower pairs)
 
 ## Mentioned in
+- [How to Set Up reBot Arm Hardware and Teleoperation (Seeed hands-on deployment, step 1) (Seeed deep-dive)](../sources/seeed-paper-reading-hardware-and-teleoperation.md) — the leader arm in Seeed's course rig.
 
 - [A Sim-to-Real VLA Pipeline with Seeed reBot Arm and NVIDIA Isaac](../sources/seeed-nvidia-dli-rebot-sim-to-real-course.md) — the leader arm in the data-collection rig; the Pieper claim
 - [reBot Arm B601-DM Bundle with Jetson Thor](../sources/seeed-rebot-arm-b601-dm-thor-bundle.md) — sold as a $200 add-on

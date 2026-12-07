@@ -2,7 +2,7 @@
 title: LLM-agent architecture
 type: concept
 created: 2026-05-07
-updated: 2026-11-07
+updated: 2026-12-06
 sources: 84
 tags: [llm-agent, tool-use, agentic-robotics, planning, mcp, a2a, mhs, code-as-policy]
 ---
@@ -108,6 +108,7 @@ Two things follow for robots specifically:
 - [AI uplift studies](../safety/ai-uplift.md) — the **other** way an LLM touches a robot: writing the code offline rather than sitting in the control loop. [Project Fetch](../../sources/anthropic-project-fetch-robot-dog.md) measures that mode, and argues it is the leading indicator for this one — *uplift precedes autonomy*. Notably, the biggest measured gap was in **connecting to unfamiliar hardware and reading its sensors**, i.e. exactly the integration layer this pattern assumes already exists.
 
 ## Mentioned in
+- [MeMo: Memory as a Model](../../sources/memo-memory-as-a-model-paper.md) — a parametric alternative to retrieval for agent memory: a fine-tuned 1.5–14B memory model answering the main model's sub-questions. Beats retrieval on book-length corpora; built offline at about 48 hours on 8 × H100 for 105 documents.
 
 > [!note] Curated list — **83** source pages link here; the ones below are those that shaped this page.
 

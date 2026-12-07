@@ -1,12 +1,17 @@
 ---
-title: AgenticROS
+title: Corebrum Synapse (formerly AgenticROS)
 type: entity
 subtype: software-framework
 created: 2026-07-05
-updated: 2026-09-27
-sources: 4
-tags: [agenticros, ros2, mcp, openclaw, hermes-agent, nemoclaw, fleet, skills-marketplace, zenoh, typescript, agent-robot-bridge]
+updated: 2026-12-06
+sources: 5
+tags: [agenticros, corebrum-synapse, corebrum, ros2, mcp, openclaw, hermes-agent, nemoclaw, fleet, skills-marketplace, zenoh, typescript, agent-robot-bridge]
 ---
+
+> [!warning] Renamed: this project is now **Corebrum Synapse** (checked 2026-12-06)
+> `agenticros/agenticros` redirects to `Corebrum/corebrum-synapse`, whose README says *"This project was previously known as AgenticROS."* `agenticros.com` serves the **Corebrum Marketplace**. npm packages are `@corebrum/*`, the CLI is `synapse`, and topics use `/synapse/`. It is now one product of Corebrum, *"The Operating System for Physical AI,"* alongside a separate Corebrum OS ([Corebrum Synapse README](../sources/corebrum-synapse-github.md)). The page keeps its old filename; names and commands below are as of the July 2026 ingest unless marked.
+>
+> **Since July:** 182 stars and 28 forks (from 112 and 14); Google Antigravity CLI added as a seventh front end; a **local-VLM path** through Ollama (`qwen3-vl:8b-instruct`, or `2b` on small hardware); a build-from-parts hardware guide; Isaac cuVSLAM with an IMU RealSense for odometry on Jetson. **The README no longer mentions the safety validator or `/estop`**, and still shows no manipulation. The rename is unexplained, and the README does not mention RealSense, the sponsor NVIDIA named in September.
 
 **AgenticROS** — Apache-2.0, TypeScript-monorepo integration layer that exposes a [ROS 2](ros2.md) robot (or fleet) to **six agent platforms at once**: [OpenClaw](openclaw.md) (native plugin, flagship), [NemoClaw](nemoclaw.md), Claude Code/Desktop/Dispatch + OpenAI Codex + [Hermes Agent](hermes-agent.md) (one shared [MCP](../concepts/agents/llm-agent-architecture.md#mcp--model-context-protocol) server), and Gemini CLI. The first **community** ROS 2↔agent bridge in the wiki — the thing multiple wiki pages had flagged as the [standing Claw-ecosystem gap](hermes-agent.md#robot-platform-fit). Repo: [github.com/agenticros/agenticros](https://github.com/agenticros/agenticros) ([source page](../sources/agenticros-github.md)).
 
@@ -40,6 +45,7 @@ Early but real: 112 stars / 14 forks / ~125 commits, **no formal releases**, com
 - [LLM-agent architecture](../concepts/agents/llm-agent-architecture.md) — the pattern it implements.
 
 ## Mentioned in
+- [Corebrum Synapse README (2026-12-06)](../sources/corebrum-synapse-github.md) — the rename, the new front ends and the local-model path.
 
 - [AgenticROS GitHub](../sources/agenticros-github.md) — primary source.
 - [NVIDIA Isaac ROS 5.0 blog](../sources/nvidia-isaac-ros-5-0-blog.md) — RealSense sponsorship; Isaac ROS + Nemotron + NemoClaw.

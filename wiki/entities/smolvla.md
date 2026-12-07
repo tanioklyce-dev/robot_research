@@ -3,7 +3,7 @@ title: SmolVLA
 type: entity
 subtype: model
 created: 2026-05-25
-updated: 2026-11-29
+updated: 2026-12-06
 sources: 35
 tags: [smolvla, vla, vision-language-action, flow-matching, hugging-face, lerobot, smolvlm-2, async-inference, community-datasets, so-arm101, affordable-vla]
 ---
@@ -79,6 +79,7 @@ Two caveats from the [benchmark README](../sources/lerobot-compiled-policies-jet
 - [Diffusion Policy](diffusion-policy.md) — uses DDPM; SmolVLA uses flow matching as the alternative.
 
 ## Mentioned in
+- [SmolVLA (Seeed deep-dive)](../sources/seeed-paper-reading-smolvla.md) — sync vs async table (78.3 vs 73.3 average success; 13.75 s vs 9.70 s) and ablations.
 
 
 > [!note] Curated list — 35 source pages link here; the ones below are those that shaped this page.

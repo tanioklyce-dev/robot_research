@@ -92,6 +92,7 @@ First measured latency numbers, from the [official TensorRT deployment docs](../
 - [AGIBOT Genie Sim 3.0](agibot-genie-sim.md) — third-party benchmark that tests GR00T.
 
 ## Mentioned in
+- [GR00T N1 (Seeed deep-dive)](../sources/seeed-paper-reading-gr00t-n1.md) — N1 walkthrough; its LeRobot commands are for N1.7.
 
 > [!note] Curated list — **67** source pages link here; the ones below are those that shaped this page.
 

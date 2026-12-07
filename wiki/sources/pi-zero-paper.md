@@ -29,7 +29,7 @@ Full HTML ingested 2026-05-25 — supersedes the prior abstract-only ingest. The
 
 - **~10,000 hours of dexterous manipulation** collected in-house by Physical Intelligence.
 - Across **7 robot configurations and 68 tasks** (single-arm, dual-arm, mobile manipulator).
-- Augmented with **OXE** ([Open X-Embodiment](../entities/droid.md)), **[DROID](../entities/droid.md)**, **Bridge**, and other open robot datasets.
+- Augmented with **OXE** ([Open X-Embodiment](../entities/open-x-embodiment.md)), **[DROID](../entities/droid.md)**, **Bridge**, and other open robot datasets.
 
 ## Training recipe (paper §V)
 

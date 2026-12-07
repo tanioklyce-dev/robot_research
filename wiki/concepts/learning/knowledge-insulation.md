@@ -3,7 +3,7 @@ title: Knowledge Insulation (KI)
 type: concept
 created: 2026-07-17
 updated: 2026-12-06
-sources: 14
+sources: 15
 tags: [knowledge-insulation, vla, flow-matching, fast-tokens, stop-gradient, co-training, physical-intelligence, molmoact2, allen-institute, training-recipe]
 ---
 
@@ -48,8 +48,16 @@ A further detail: the attention mask keeps **discrete FAST action tokens and con
 - [Per-layer KV conditioning](per-layer-kv-conditioning.md) — MolmoAct2 applies the KI detach to *this* conditioning path.
 - [VLA models](vla-models.md) — KI is a generative-action-head training recipe; [π0.7](../../entities/pi07.md), [π*0.6](../../entities/pistar06.md), and [MolmoAct2](../../entities/molmoact2.md) are its instances.
 
+## A reported counter-result: WALL-OSS-0.5 (2026-12-06, secondary only)
+
+The WALL-OSS-0.5 report, as relayed by [Seeed](../../sources/seeed-paper-reading-wall-oss-05.md), ablates gradient flow from a continuous-action loss into the VLM and finds the reverse of this page's recipe: **full co-training 57.00, a stop-gradient warm-up then co-training 49.58, stop-gradient throughout 31.93** (task-progress score). Its remedy for the interference KI was built to prevent is to co-train discrete action tokens and text alongside the flow loss, so the backbone is shaped by all three.
+
+This is not a clean contradiction. The ablation trains from scratch on five tasks, and the Seeed page does not say whether the stop-gradient variant kept the discrete-token loss that KI relies on to train the backbone. [LaWAM](../../sources/lawam-paper.md) reports the opposite sign for its own use of KI (96.4 with, 94.2 without). The primary is not ingested.
+
 ## Mentioned in
 
+- [WALL-OSS-0.5 (Seeed paper deep-dive)](../../sources/seeed-paper-reading-wall-oss-05.md) — stop-gradient scores 31.93 against 57.00 for full gradient flow in that report's ablation.
+- [FineART-VLA (Seeed paper deep-dive)](../../sources/seeed-paper-reading-fineart-vla.md) — a π0.5-style recipe with loss `10·L_flow + L_FAST + λ·L_text`.
 - [LaWAM paper](../../sources/lawam-paper.md) — the primary; KI as `sg[û_T]` on the subgoal passed to the action expert.
 - [LaWAM (Seeed paper deep-dive)](../../sources/seeed-paper-reading-lawam.md) — KI outside the π line: it blocks action-loss gradients from a latent-subgoal branch; removing it costs 2.2 points on LIBERO-10 (96.4 → 94.2%).
 - [Knowledge Insulation paper](../../sources/knowledge-insulation-paper.md)

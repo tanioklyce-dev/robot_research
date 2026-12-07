@@ -82,6 +82,7 @@ This answers part of the backdrivability question below. The arm *is* backdrivab
 - [Sim-to-real transfer](../concepts/learning/sim-to-real-transfer.md), [Generative data augmentation](../concepts/learning/generative-data-augmentation.md)
 
 ## Mentioned in
+- [How to Set Up reBot Arm Hardware and Teleoperation (Seeed hands-on deployment, step 1) (Seeed deep-dive)](../sources/seeed-paper-reading-hardware-and-teleoperation.md) — course rig: B601 follower, Star Arm 102 leader, two 720p USB cameras, 60 Hz teleoperation, no VM or WSL.
 
 - Seeed's Paper Deep-Dives (e.g. [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md), [VLA-JEPA](../sources/seeed-paper-reading-vla-jepa.md)) — the series is published under the reBot Arm course documentation; no arm-specific results.
 - [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — B601 now runs on RobStride as well as Damiao motors (`motor_family`); config keys changed.

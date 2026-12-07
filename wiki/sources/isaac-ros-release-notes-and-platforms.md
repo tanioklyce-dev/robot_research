@@ -4,12 +4,14 @@ type: source
 url: https://nvidia-isaac-ros.github.io/releases/index.html
 fetch_url: https://nvidia-isaac-ros.github.io/releases/index.html
 capture: bundle
-local_path: raw/2026-09-27-isaac-ros-release-notes-and-platforms.txt
-sha256: 3995d0333c559b36e36d25e4ab384da8d2c69dd7c4070e042509ef432f755f0d
+local_path: raw/2026-12-06-isaac-ros-release-notes-and-platforms.txt
+sha256: cbd791662c363717b49665830546a32bdc125a0577147acb6357d22d6c685789
+local_path_superseded: raw/2026-09-27-isaac-ros-release-notes-and-platforms.txt
+sha256_superseded: 3995d0333c559b36e36d25e4ab384da8d2c69dd7c4070e042509ef432f755f0d
 author: NVIDIA Corporation
-published: 2026-09-21 (Isaac ROS 5.0.0, latest entry at re-capture; 4.5.0 / 2026-07-06 at first ingest)
+published: 2026-11-16 (Isaac ROS 5.1.0, latest entry at re-capture; 5.0.0 at the 2026-09-27 capture; 4.5.0 / 2026-07-06 at first ingest)
 ingested: 2026-08-17
-recaptured: 2026-09-27
+recaptured: 2026-12-06
 venue: NVIDIA Isaac ROS documentation
 tags: [isaac-ros, nvidia, ros2, jetson, thor, orin, jetpack, dgx-spark, jazzy, lyrical, nitros, rosidl-buffer, compatibility]
 ---
@@ -92,6 +94,27 @@ Prefaced with: "The platforms defined in this table are **the only hardware and 
 - Stale TensorRT engine-cache failures on Thor were *fixed* in 4.5.0 (nvbugs/6032663).
 - RealSense SDK stability on JetPack 7 was a 4.x issue addressed by following the RealSense setup tutorial.
 
+## Isaac ROS 5.1.0 (2026-11-16), from the 2026-12-06 re-capture
+
+Found by the drift check on 2026-12-06. A point release, eight weeks after 5.0.0.
+
+- **"Added support for JetPack 7.2.1 and DeepStream 9.1."**
+- **`isaac_ros_physical_ai`: "Restored the GR00T reference architecture for Unitree G1 on ROS 2 Lyrical Luth, covering teleoperation, data collection, policy fine-tuning, and deployment."** "Restored" means the 5.0.0 move to Lyrical had dropped it.
+- **`isaac_ros_grasping`: a new package** for [GraspGenX](../entities/graspgen.md) grasp generation from segmented point clouds, single-object and batch.
+- `isaac_ros_sipl_camera`: flexible multi-camera capture, image resizing with scaled `CameraInfo`, and a reference guide for Sensing S56C stereo and SHF3L cameras on a GMSL-adapted Jetson Thor.
+- `isaac_ros_deploy`: input publish rates and output trajectory timing set from LEAPP bundle metadata.
+- **Fixed:** VPI errors in `isaac_ros_stereo_image_proc` with `backend:=JETSON`; the H.264 encoder's shutdown crash on Thor (`LD_PRELOAD` no longer needed); **the PyTorch backend of `isaac_ros_triton` in source builds**, on x86_64 and aarch64.
+- **Two 5.0.0 known issues were removed from the page** (the occupancy-grid localizer scene failing to load on DGX Spark, and the gear-assembly pose-accuracy test failing on Debian installs).
+- **New limitations:** AprilTag detection may publish nothing on DGX Spark with the CUDA backend; the nvblox RealSense D455 example on Thor logs repeated invalid-topic errors under Foxglove (use RViz); the H.264 decoder can lose a topic-creation race if the encoder starts first; two stereo timestamp-skew issues on SIPL cameras.
+
+> [!warning] The page disagrees with itself on JetPack
+> The 5.1.0 notes say JetPack **7.2.1** support was added. The Supported Platforms table, captured the same day, still lists **JetPack 7.2** for Jetson, and its power-settings links point at the r39.2 archive. Either the table was not updated or 7.2.1 is supported without being the tested baseline. The page does not say.
+
+> [!warning] A release date changed in place
+> The 5.0.0 heading read **"September 21, 2026"** in the 2026-09-27 capture and reads **"September 18, 2026"** now. No note marks the change. The [announcement blog](nvidia-isaac-ros-5-0-blog.md) is dated 2026-09-22. Pages in this wiki that give 2026-09-21 follow the earlier capture.
+
+- The docs landing page (`nvidia-isaac-ros.github.io`) is now part of the capture. It is a seven-line index; its header image is served from a `release-5.1` path.
+
 ## Entities mentioned
 
 - [Jetson AGX Orin](../entities/jetson-agx-orin.md) — absent from the 4.0–4.5 table; supported again from 4.6.0 on JetPack 7.2, and the Orin named in the 5.0 setup guide.
@@ -114,12 +137,13 @@ Prefaced with: "The platforms defined in this table are **the only hardware and 
 
 ## Edition history
 
-This is a living docs page with no versioned snapshots; the first ingest kept no local copy, so there is no superseded file to retain — only the text of this page as written on 2026-08-17.
+This is a living docs page with no versioned snapshots. The first ingest kept no local copy. The 2026-09-27 capture is retained as the superseded file; the 2026-12-06 capture is current and also includes the docs landing page.
 
 | Captured | Latest entry | Platform table (Jetson row) | ROS 2 |
 |---|---|---|---|
 | 2026-08-17 | 4.5.0 (2026-07-06) | Thor T5000/T4000 · JetPack 7.1 | Jazzy |
-| **2026-09-27** | **5.0.0 (2026-09-21)** | **Thor T5000/T4000 and Jetson Orin · JetPack 7.2** | **Lyrical** |
+| 2026-09-27 | 5.0.0 (then dated 2026-09-21) | Thor T5000/T4000 and Jetson Orin · JetPack 7.2 | Lyrical |
+| **2026-12-06** | **5.1.0 (2026-11-16)** | **unchanged: JetPack 7.2, though 5.1.0 "added support for JetPack 7.2.1"** | **Lyrical** |
 
 **What changed and what it touched**: the Orin claim (propagated to [Isaac ROS](../entities/isaac-ros.md), [Jetson Orin NX](../entities/jetson-orin-nx.md), [Jetson AGX Orin](../entities/jetson-agx-orin.md), [Jetson Orin Nano](../entities/jetson-orin-nano.md), [JetPack](../entities/jetpack.md), [Jetson Thor](../entities/jetson-thor.md), [nvblox](../entities/nvblox.md), [the NVIDIA robot-AI stack](../syntheses/platforms/nvidia-robot-ai-stack.md) and [Jetson onboard compute for XLeRobot](../syntheses/platforms/jetson-onboard-compute-xlerobot.md) — all corrected 2026-09-27); the JetPack pin (7.1 → 7.2); the ROS 2 distro (Jazzy → Lyrical); the x86 CUDA floor (13.0 → 13.2); and NITROS (removed).
 

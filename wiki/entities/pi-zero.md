@@ -3,7 +3,7 @@ title: π0 (pi-zero)
 type: entity
 subtype: model
 created: 2026-05-25
-updated: 2026-11-29
+updated: 2026-12-06
 sources: 49
 tags: [pi-zero, pi0, vla, flow-matching, physical-intelligence, paligemma, action-expert, generalist-policy, cross-embodiment, lerobot, hugging-face]
 ---
@@ -14,7 +14,7 @@ tags: [pi-zero, pi0, vla, flow-matching, physical-intelligence, paligemma, actio
 
 - **Base VLM**: [PaliGemma](https://arxiv.org/abs/2407.07726) 3 B — chosen for size/performance tradeoff suitable for real-time control. The framework is VLM-agnostic.
 - **Action expert**: transformer module added to the VLM; emits flow-based outputs. ~0.3 B params on top of PaliGemma's 3 B.
-- **Attention**: action expert uses a **full bidirectional attention mask** — all action tokens attend to each other. (Contrast with [SmolVLA](smolvla.md)'s interleaved cross-attention + causal self-attention.)
+- **Attention**: action expert uses a **full bidirectional attention mask** — all action tokens attend to each other. (Across the three input blocks the mask is causal: images and language, then state, then actions, per [Seeed's reading](../sources/seeed-paper-reading-pi0.md); the π0 PDF is not in `raw/` to confirm.) (Contrast with [SmolVLA](smolvla.md)'s interleaved cross-attention + causal self-attention.)
 - **Inputs**: 3 RGB images + proprioceptive state + natural-language instruction.
 - **Outputs**: action chunks; flow-matching head with `τ ~ Beta(...)`.
 
@@ -90,6 +90,7 @@ Still, the direction is consistent with [SmolVLA](smolvla.md)'s result from the 
 - Tutorial code example: see the [LeRobot "Robot Learning: A Tutorial"](../sources/lerobot-robot-learning-tutorial.md) §"Code Example: Using π0".
 
 ## Mentioned in
+- [π0 (Seeed deep-dive)](../sources/seeed-paper-reading-pi0.md) — data mixture, attention blocks, LeRobot `pi0_base`.
 
 > [!note] Curated list — **49** source pages link here; the ones below are those that shaped this page.
 

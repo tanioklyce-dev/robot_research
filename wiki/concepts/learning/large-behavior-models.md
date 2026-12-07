@@ -2,7 +2,7 @@
 title: Large Behavior Models (LBMs)
 type: concept
 created: 2026-07-08
-updated: 2026-07-15
+updated: 2026-12-06
 sources: 10
 tags: [lbm, large-behavior-model, tri, vla, diffusion-policy, multitask, foundation-model, manipulation, walden-robotics]
 ---
@@ -38,6 +38,7 @@ As of **2026-07-15**, the LBM program has a named commercial vehicle: **[Walden 
 The term is TRI-house vocabulary that is escaping into general use (RoboCasa365 uses "large behavior models" for multitask manipulation policies generally; [Tedrake's stealth startup](../../entities/russ-tedrake.md) apparently carries it in its name). In practice the field's public systems are almost all the VLA subtype — and notably **LBM 1.0 itself is not a VLA** (ViT-encoder diffusion transformer, no VLM backbone — [paper](../../sources/tri-lbm-paper.md)), while the video-backbone alternative Tedrake now advocates is best evidenced by [Cosmos 3's](../../entities/nvidia-cosmos.md) policy mode topping RoboArena. Whether "LBM" displaces "VLA" as the umbrella term likely depends on his startup's visibility.
 
 ## Mentioned in
+- [LBM and MultiTask DiT (Seeed deep-dive)](../../sources/seeed-paper-reading-multi-task-dit.md) — LBM training table and the LeRobot port.
 
 - [TRI LBM paper](../../sources/tri-lbm-paper.md) — **primary source**.
 - [Automated Podcast — Tedrake](../../sources/automated-podcast-tedrake-rocket-ship.md)

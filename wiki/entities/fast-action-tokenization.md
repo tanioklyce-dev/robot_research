@@ -3,7 +3,7 @@ title: FAST (action tokenization) / π0-FAST
 type: entity
 subtype: method
 created: 2026-07-17
-updated: 2026-07-25
+updated: 2026-12-06
 sources: 14
 tags: [fast, action-tokenization, dct, bpe, vla, discrete-tokens, autoregressive, physical-intelligence, pi-zero, molmoact2, open-data]
 ---
@@ -35,7 +35,7 @@ Normalize actions (quantile-based, robust to outliers) → **DCT** per action di
 - **π0-FAST vs π0-diffusion** ([FAST paper](../sources/fast-paper.md)): **matches** the SOTA π0 flow-matching VLA on dexterous/long-horizon tasks while **training up to 5× faster**; scales to 10k hours; enables the **first zero-shot DROID eval** in an unseen environment.
 - **LIBERO** ([KI paper](../sources/knowledge-insulation-paper.md), Table 1): π0-FAST Spatial 96.4 / Object 96.8 / Goal 88.6 / **Long 60.2** — the weak Long score exposes autoregressive FAST decoding's cost; [KI](../concepts/learning/knowledge-insulation.md) (same team) lifts Long to 85.8.
 - **RoboLab-120** ([Cosmos 3 report](../sources/cosmos-3-technical-report.md)): π0-FAST **14.9%** avg vs Cosmos3-Nano 39.7 / π0.5 28.1 / π0 3.5.
-- **Inference speed** ([KI paper](../sources/knowledge-insulation-paper.md) §4): ~**750 ms** to decode a 1 s chunk on an RTX 4090 (~1.3 Hz) — the autoregressive-decoding cost that motivates flow-matching experts and [OpenVLA-OFT](openvla-oft.md)'s parallel decoding.
+- **Inference speed** ([FAST paper](../sources/fast-paper.md) §VI-E, also cited by the [KI paper](../sources/knowledge-insulation-paper.md) §4; π0 takes under 100 ms on the same card): ~**750 ms** to decode a 1 s chunk on an RTX 4090 (~1.3 Hz) — the autoregressive-decoding cost that motivates flow-matching experts and [OpenVLA-OFT](openvla-oft.md)'s parallel decoding.
 
 ## Related
 
@@ -47,6 +47,8 @@ Normalize actions (quantile-based, robust to outliers) → **DCT** per action di
 - [VLA models](../concepts/learning/vla-models.md) — action-head taxonomy.
 
 ## Mentioned in
+- [FAST and π0-FAST (Seeed deep-dive)](../sources/seeed-paper-reading-pi0-fast.md) — FAST+ padding, decoding temperature, DROID recipe.
+- [NAT VLA (Seeed deep-dive)](../sources/seeed-paper-reading-nat-vla.md) — NAT, a causal tokenizer that emits first actions after 4 of 14 tokens: 19.0 ms vs 97.5 ms for FAST+.
 
 - [FAST paper](../sources/fast-paper.md) — the introducing primary source.
 - [VLA-0 paper](../sources/vla-0-paper.md) — π0-FAST as a custom-architecture / discrete-token baseline.

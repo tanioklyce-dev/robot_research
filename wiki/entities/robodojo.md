@@ -3,7 +3,7 @@ title: RoboDojo
 type: entity
 subtype: benchmark
 created: 2026-11-07
-updated: 2026-11-09
+updated: 2026-12-06
 sources: 7
 tags: [robodojo, benchmark, evaluation, isaac-sim, isaac-lab-arena, sim-and-real, bimanual, arx-x5, piper, xpolicylab, robotwin, mit]
 ---
@@ -78,6 +78,7 @@ GR00T 2 itself scores 35.5% over three layout banks, 40.8% with RL (one bank), a
 - [ToyBlocks](toyblocks.md), the opposite design choice: one narrow, editable world rather than a broad fixed suite.
 
 ## Mentioned in
+- [DM0.5 (Seeed deep-dive)](../sources/seeed-paper-reading-dm0-5.md) — DM0.5 (Dexmal): LIBERO 99.0%, RoboTwin 93.6 / 93.3.
 - [RoboDojo — RoboDojo-IsaacLabArena branch (GitHub READMEs)](../sources/robodojo-isaaclabarena-branch.md)
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md): listed as "coming soon" in Arena's ecosystem, 2026-09-14.
 - [RoboDojo paper (Chen et al., 2026)](../sources/robodojo-paper.md) — the primary: task design, both leaderboards, governance, efficiency and stability.

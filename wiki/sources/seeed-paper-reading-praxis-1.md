@@ -17,7 +17,7 @@ tags: [seeed-studio, paper-deep-dive, secondary-source, praxis-1, runway, world-
 A teaching walkthrough of Runway's [Praxis-1 technical report](runway-praxis-1-technical-report.md), from Part 5 of [Seeed Studio](../entities/seeed-studio.md)'s "Paper Deep-Dives" series. The report material matches the primary. The new content is the **LeRobot `main` integration**, checked by Seeed on 2026-12-01: a Praxis policy now exists in [LeRobot](../entities/lerobot.md), with converted DROID, YAM and base checkpoints, and with limits that the Runway repository does not have.
 
 > [!note] Secondary source; the primaries are already in the wiki
-> The [technical report](runway-praxis-1-technical-report.md) and the [praxis-1-oss README](praxis-1-oss-github.md) are the authorities. The LeRobot facts below come from Seeed's reading of the LeRobot documentation, which is not itself ingested.
+> The [technical report](runway-praxis-1-technical-report.md) and the [praxis-1-oss README](praxis-1-oss-github.md) are the authorities. The LeRobot facts below come from Seeed's reading of the [LeRobot documentation](lerobot-main-praxis-docs.md), ingested later the same day, which confirms all of them.
 
 ## Key claims
 
@@ -63,4 +63,4 @@ A teaching walkthrough of Runway's [Praxis-1 technical report](runway-praxis-1-t
 
 - Will LeRobot's remote policy runner gain observation history? Until it does, a Praxis policy cannot be served to a small on-robot computer through LeRobot, only through Runway's server.
 - Still no published SO-101 success rate.
-- The LeRobot Praxis documentation page should be ingested as the primary for the integration facts.
+- Answered by the [LeRobot docs](lerobot-main-praxis-docs.md) for everything except latency, which they do not give.

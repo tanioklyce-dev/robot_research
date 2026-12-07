@@ -3,7 +3,7 @@ title: World-action model (WAM)
 type: concept
 created: 2026-06-02
 updated: 2026-12-06
-sources: 53
+sources: 56
 tags: [world-action-model, wam, flux-3, video-action-model, frozen-backbone, world-model, vla, forward-dynamics, inverse-dynamics, policy, cosmos, dreamzero]
 ---
 
@@ -146,6 +146,18 @@ GR00T 2's authors left it *"unclear whether prediction helps mainly as a trainin
 - **Fast-WAM's tie is a tie of means.** Per task, imagining the future changes RoboTwin success by tens of points in both directions (Open Microwave 62 without, 3 with joint denoising; Place Mouse Pad 83 without, 96 with). Whatever imagination does, it is not nothing.
 - **In another lab's hands Fast-WAM is weak on real robots**: 6% on an eight-step table-clearing task against 28% for π0.5 and 42% for LaWAM ([LaWAM paper](../../sources/lawam-paper.md); a competitor's fine-tune, intervals overlap for the top two but not for Fast-WAM).
 
+**A third controlled comparison points the other way (added 2026-12-06, secondary only).** [Long-WAM](../../sources/seeed-paper-reading-long-wam.md) runs the same three-way test inside its own framework, as relayed by Seeed:
+
+| Variant | LIBERO | LIBERO-Long | RoboTwin |
+|---|---|---|---|
+| No future prediction | 97.3% | 94.5% | 92.0% |
+| Joint co-denoising | 97.8% | 95.8% | 93.6% |
+| Predict future latents, then act | 99.5% | 99.5% | 94.4% |
+
+Here imagining the future at inference is worth 2.2 points on LIBERO, 5.0 on its long suite and 2.4 on RoboTwin, where Fast-WAM found it worth about zero. Three differences could explain the gap, and the Seeed page cannot separate them: Long-WAM's video backbone is pretrained **autoregressively** and conditions on up to 2.4 s of history; its future latents are only partly denoised; and it is unclear from the secondary whether the "no future prediction" row keeps video co-training, which is the variable Fast-WAM isolated. It also reports 19 of 20 on dynamic cup stacking against 0 for Fast-WAM in its own setup. **So "training signal only" is one framework's result, not a settled property of WAMs.** The Long-WAM paper is not ingested.
+
+[LingBot-VA](../../sources/seeed-paper-reading-lingbot-va.md) adds a constraint from the other side: running imagination asynchronously to hide its latency costs 2.5 points even with re-grounding on fresh observations, and 18.6 without (92.9 → 90.4 → 74.3 on RoboTwin Easy).
+
 > [!note] The wiki's reading: these are answers to different questions
 > The oracle test shows a *correct* future is highly informative. It does not show that the model's *own* imagined future adds anything, because that future is computed from the same observation and the same weights as the action. Fast-WAM's result is that, on LIBERO and RoboTwin, this computation can be folded into the shared weights. The two fit together: imagination helps to the extent it is right, and when it is wrong the policy *"faithfully executes whatever trajectory the video predicts"* ([DreamZero](../../sources/dreamzero-paper.md)).
 >
@@ -170,8 +182,11 @@ By November 2026 the architecture had reached a flagship product line. [GR00T 2]
 
 ## Mentioned in
 
-> [!note] Curated list — 52 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 55 source pages link here; the ones below are those that shaped this page.
 
+- [Long-WAM (Seeed paper deep-dive)](../../sources/seeed-paper-reading-long-wam.md) — the counter-result: predicting future latents before acting is worth 2 to 5 points in its own controlled comparison.
+- [LingBot-VA (Seeed paper deep-dive)](../../sources/seeed-paper-reading-lingbot-va.md) — the autoregressive video-then-action baseline everyone times; asynchronous-inference ablation.
+- [FLUX 3 Action (Seeed paper deep-dive)](../../sources/seeed-paper-reading-flux-3.md) — reads a BFL report describing joint denoising in a shared trunk, not the frozen-backbone design recorded above for FLUX-mimic.
 - [Fast-WAM paper](../../sources/fast-wam-paper.md) — the primary for the controlled test, including the per-task spread behind the tied means.
 - [LaWAM paper](../../sources/lawam-paper.md) — the primary: 187 ms and 6 GB, the ablation separating "predict" from "predict and use", and the moving-camera limitation.
 - [Fast-WAM (Seeed paper deep-dive)](../../sources/seeed-paper-reading-fast-wam.md) — the controlled test: video co-training matters, test-time video generation barely does.

@@ -2,7 +2,7 @@
 title: Cross-embodiment transfer
 type: concept
 created: 2026-09-11
-updated: 2026-11-17
+updated: 2026-12-06
 sources: 42
 tags: [cross-embodiment, embodiment-gap, action-space, normalized-actions, soft-prompts, latent-action-tokens, embodiment-conditioning, retargeting, whole-body-control, navigation, manipulation, humanoid, scaling]
 ---
@@ -80,6 +80,7 @@ Nineteen distinct answers appear across the sources. Grouped by what they change
 - [Action representation languages](../../syntheses/agents/action-representation-languages.md), [the abstraction tax](../../syntheses/world-models/abstraction-tax.md), [locomotion adaptation lineage](../../syntheses/rl/locomotion-adaptation-lineage.md), [Ten open questions](../../syntheses/world-models/open-questions-and-research-direction.md) (#10).
 
 ## Mentioned in
+- [LingBot-VLA 2.0 (Seeed deep-dive)](../../sources/seeed-paper-reading-lingbot-vla-2.md) — LingBot-VLA 2.0: a 55-D canonical state/action vector over 20 robot configurations.
 
 > [!note] Curated list — the term appears on 100+ pages; the ones below supplied this page's claims.
 

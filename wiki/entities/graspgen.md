@@ -3,7 +3,7 @@ title: GraspGen / GraspGen-X
 type: entity
 subtype: model
 created: 2026-08-23
-updated: 2026-11-10
+updated: 2026-12-06
 sources: 3
 tags: [nvidia, grasping, 6-dof-grasping, diffusion, cross-embodiment, swept-volume, open-source, cvpr-2026]
 ---
@@ -82,6 +82,7 @@ GraspGen-X is the wiki's first entry on **grasping as a transferable module** ra
 - [Soft-prompt cross-embodiment conditioning](../concepts/learning/soft-prompt-cross-embodiment.md) — the policy-side analogue.
 
 ## Mentioned in
+- [Isaac ROS release notes](../sources/isaac-ros-release-notes-and-platforms.md) — Isaac ROS 5.1.0 adds `isaac_ros_grasping`, a ROS 2 package for GraspGenX on segmented point clouds.
 
 - [GraspGen-X: Cross-Embodiment 6-DOF Diffusion-based Grasping](../sources/graspgenx-paper.md)
 - [R²D²: dexterous robots](../sources/nvidia-r2d2-dexterous-robots-blog.md) — 81.3% real success; 57M-grasp dataset.

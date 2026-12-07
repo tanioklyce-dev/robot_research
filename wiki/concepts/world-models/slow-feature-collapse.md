@@ -2,8 +2,8 @@
 title: Slow-feature collapse
 type: concept
 created: 2026-10-13
-updated: 2026-12-05
-sources: 15
+updated: 2026-12-06
+sources: 16
 tags: [slow-feature-collapse, jepa, anti-collapse, sigreg, inverse-dynamics, pldm, droid, world-model, representation-learning, disreg, predictive-closure, motionjepa, hamiltonian-jepa]
 ---
 
@@ -86,6 +86,7 @@ Two 2026 demonstrations of the condition:
 A theory now matches the 2022 observation, Predictive Closure generalises it, and the practical answer for real robots is unchanged: **use action labels**. For a home robot, whose scenes vary by construction, this means LeWM-style training on teleop or play data with logged actions, **not** passive video. The new option is **IDM + DISReg** together, the best row in MotionJEPA, for static-camera views. Whether any label-free barrier survives a **moving camera** (a mobile manipulator's head or wrist camera) is the open question. A single-protocol comparison of all six barriers is proposed in the [synthesis](../../syntheses/world-models/jepa-dynamics-collapse-fixes.md#6-the-experiment-this-batch-makes-cheap).
 
 ## Mentioned in
+- [On the Identifiability of Controlled World Models](../../sources/identifiability-controlled-world-models-paper.md) — not about this failure by name, but its representation margin `λ_min − λ_max²` goes negative when one direction is far more predictable than the rest, which is this page's mechanism as a theorem; see the note on the [identifiability](identifiability.md) page. The link is the wiki's reading, not the paper's.
 - [Content–Geometry Tradeoff](../../sources/content-geometry-tradeoff-paper.md) — the opposite-direction case: a predictability-driven objective dropping slow, contact-driven objects; slow channels + gated residual as the fix.
 - [H-JEPA paper](../../sources/h-jepa-hierarchical-world-models-paper.md)
 - [Sobal et al. 2022](../../sources/sobal2022-jepa-slow-features-paper.md)

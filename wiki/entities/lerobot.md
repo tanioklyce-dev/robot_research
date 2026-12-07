@@ -4,7 +4,7 @@ type: entity
 subtype: software-framework
 created: 2026-05-10
 updated: 2026-12-06
-sources: 76
+sources: 96
 tags: [lerobot, imitation-learning, hugging-face, framework, open-source, act, mobile-manipulator, smolvla, pi0, tutorial, iclr-2026, xvla, sourccey, plugin-system]
 ---
 
@@ -217,10 +217,25 @@ Seeed's paper deep-dives each end with the LeRobot integration, which gives a si
 | [Fast-WAM](fast-wam.md) | v0.7.0 | 97.6% LIBERO | **96.4%** over 2,000 episodes ([deep-dive](../sources/seeed-paper-reading-fast-wam.md)) |
 | [LaWAM](lawam.md) | v0.7.0 | 98.6% | 98.5% (1,970 / 2,000) ([deep-dive](../sources/seeed-paper-reading-lawam.md)) |
 | [Cosmos 3](nvidia-cosmos.md) Nano / Edge | v0.7.0 | 97.4% (LIBERO-10, report) | 97.90% / 97.95% four-suite; 97.6% LIBERO-10-only Nano ([deep-dive](../sources/seeed-paper-reading-cosmos-3.md)) |
-| [VLA-JEPA](vla-jepa.md) | `main` | 97.2% | not given ([deep-dive](../sources/seeed-paper-reading-vla-jepa.md)) |
-| [Praxis-1](praxis-1.md) | `main` | n/a | 54/56 on `droid_guard` ([deep-dive](../sources/seeed-paper-reading-praxis-1.md)) |
+| [VLA-JEPA](vla-jepa.md) | `main` | 97.2% | about 96.5% on 400 episodes; the docs table contradicts itself ([docs](../sources/lerobot-main-vla-jepa-docs.md)) |
+| [Praxis-1](praxis-1.md) | `main` | n/a | 54/56 on `droid_guard`, equal to Runway's runner ([docs](../sources/lerobot-main-praxis-docs.md)) |
 
-- **Praxis-1 and VLA-JEPA are documented on `main`, not in v0.7.0.**
+- **More rows from the rest of Seeed's series** (all secondary; "n/g" = Seeed gives no reproduction score):
+
+| Policy | Paper | LeRobot checkpoint |
+|---|---|---|
+| Long-WAM (IDM / co-denoising) | 99.5% / 97.8% LIBERO | 99.00% / 98.45% ([deep-dive](../sources/seeed-paper-reading-long-wam.md)) |
+| [MolmoAct2](molmoact2.md) | 97.20% | **98.25%**, after 10k further training steps ([deep-dive](../sources/seeed-paper-reading-molmoact2.md)) |
+| [X-VLA](x-vla.md) | 98.1% | about 93% ([deep-dive](../sources/seeed-paper-reading-x-vla.md)) |
+| DM0.5 | 99.0% | n/g; 98.5% in the v0.7.0 blog ([deep-dive](../sources/seeed-paper-reading-dm0-5.md)) |
+| G0.5 | 98.9% | n/g; non-commercial licence ([deep-dive](../sources/seeed-paper-reading-g0-5.md)) |
+| LingBot-VA, LingBot-VLA 2.0, FLUX 3 Action, FineART-VLA, EO-1, WALL-OSS, WALL-OSS-0.5, NAT VLA, π0, π0-FAST, π0.5, SmolVLA, ACT | various | n/g |
+
+- **Ports often ship less than the paper.** Per Seeed: the DM0.5 port exposes none of its three headline mechanisms; the MolmoAct2 adapter has no Think mode; WALL-OSS-0.5's RVQ token path is not exposed; the LingBot-VA and Long-WAM adapters are synchronous only, so the papers' latency figures do not apply; NAT's streaming is limited to seven action dimensions. A LeRobot checkpoint name is not evidence that the paper's method is what runs.
+- **Praxis-1 and VLA-JEPA are documented on `main`, not in v0.7.0.** Both pages are now ingested as primaries.
+- **What a 27B policy looks like in LeRobot** ([Praxis docs](../sources/lerobot-main-praxis-docs.md)): 54 GB sharded safetensors, an 80 GB GPU to run, at least 4 × 80 GB under FSDP to fine-tune in full, LoRA on one 96 GB card. The port is verified bitwise against the vendor's code on four GPU families.
+- **Two porting hazards the docs record.** A `transformers` range (5.4.0–5.5.4) silently loads Praxis's Qwen3.5 text encoder with random weights, giving a policy that moves and scores 7/56. And VLA-JEPA's LIBERO gripper binarization turns the gripper command into a constant on robots with other gripper units ([VLA-JEPA docs](../sources/lerobot-main-vla-jepa-docs.md)).
+- **LeRobot has no robot class for a Franka**, so Praxis's Cartesian targets cannot be executed on hardware from inside LeRobot.
 - **Praxis-1 does not work with the generic [remote policy runner](../sources/lerobot-remote-inference-docs.md)**, which lacks the observation history the policy needs. In-process inference only, on an 80 GB GPU.
 - Fast-WAM is the one case where the shipped checkpoint is more than a point below the paper.
 
@@ -233,8 +248,9 @@ Seeed's paper deep-dives each end with the LeRobot integration, which gives a si
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — the EnvHub recipe in detail: `lerobot-eval --env.type=isaaclab_arena --env.hub_path=nvidia/isaaclab-arena-envs` with `nvidia/smolvla-arena-gr1-microwave`; documented against Arena release/0.1.1 + Isaac Sim 5.1, with hand-pinned numpy and a reported `packaging` conflict — whether EnvHub tracks Arena v0.3 is unstated.
 - [NVIDIA to acquire Hugging Face](../sources/nvidia-hugging-face-acquisition.md) — the maintainer changes hands.
 
-> [!note] Curated list — **72** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **92** source pages link here; the ones below are those that shaped this page.
 
+- [LeRobot docs (main): Praxis-1](../sources/lerobot-main-praxis-docs.md) and [VLA-JEPA](../sources/lerobot-main-vla-jepa-docs.md) — the two policies added after v0.7.0, with parity results, hardware needs and stated limits.
 - Seeed paper deep-dives: [VLA-JEPA](../sources/seeed-paper-reading-vla-jepa.md), [LaWAM](../sources/seeed-paper-reading-lawam.md), [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md), [Cosmos 3](../sources/seeed-paper-reading-cosmos-3.md), [Praxis-1](../sources/seeed-paper-reading-praxis-1.md) — LeRobot flags, checkpoints and reproduction scores for five world-model policies.
 
 

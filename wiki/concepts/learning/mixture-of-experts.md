@@ -2,7 +2,7 @@
 title: Mixture-of-Experts (MoE)
 type: concept
 created: 2026-07-24
-updated: 2026-11-12
+updated: 2026-12-06
 sources: 5
 tags: [mixture-of-experts, moe, sparse-models, routing, language-model, efficiency]
 ---
@@ -75,6 +75,7 @@ upcycling, and routing algorithm** — the exact axes [OLMoE](../../sources/olmo
 documents openly and where its conclusions diverge from the closed frontier MoEs.
 
 ## Mentioned in
+- [LingBot-VLA 2.0 (Seeed deep-dive)](../../sources/seeed-paper-reading-lingbot-vla-2.md) — LingBot-VLA 2.0: a 32-expert top-4 sparse MoE action expert.
 
 - [OLMoE (Muennighoff et al. 2024)](../../sources/olmoe-paper.md)
 - [Praxis-1 technical report](../../sources/runway-praxis-1-technical-report.md) — MoE in a robot world-action model; DeepSeek-V3-style balancing; routed-only NVFP4.

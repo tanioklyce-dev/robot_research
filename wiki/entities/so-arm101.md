@@ -3,7 +3,7 @@ title: SO-ARM101 (SO-ARM100 lineage)
 type: entity
 subtype: robot
 created: 2026-05-10
-updated: 2026-12-01
+updated: 2026-12-06
 sources: 47
 tags: [so-arm, so-arm100, so-arm101, the-robot-studio, low-cost-arm, open-source, lerobot, leader-follower, teleoperation]
 ---
@@ -51,6 +51,7 @@ The leader-follower convention is the dominant data-collection pattern for imita
 - [Imitation learning](../concepts/learning/imitation-learning.md)
 
 ## Mentioned in
+- [FLUX 3 Action (Seeed deep-dive)](../sources/seeed-paper-reading-flux-3.md) — `black-forest-labs/flux-3-action-so101`: 42 actions predicted, 32 executed at 30 Hz.
 - [Cosmos3-Edge SO-101 on Thor (HIL repo)](../sources/so101-cosmos-edge-thor-hil.md) — first Cosmos 3 policy scored on the SO-101 (5.1% in simulation); `so101_bench` ported to Isaac Lab 3.0.
 
 > [!note] Curated list — **46** source pages link here; the ones below are those that shaped this page.

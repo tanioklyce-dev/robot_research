@@ -2,7 +2,7 @@
 title: JetPack SDK
 type: entity
 created: 2026-05-16
-updated: 2026-12-01
+updated: 2026-12-06
 sources: 22
 tags: [nvidia, jetson, jetpack, sdk, cuda, tensorrt, jetpack-7, jetson-thor, mig, sbsa]
 ---
@@ -134,6 +134,7 @@ The Jetson Linux build in the JetPack 7.2.x line ships `nvidia-l4t-usb-service` 
 Torch-TensorRT 2.15 needs **TensorRT 11.4**, and JetPack 7.2 ships TensorRT 10. The [ExecuTorch](executorch.md)-TensorRT wheels therefore require JetPack 7.2 or newer for CUDA 13.2 but download their own TensorRT, about 2.6 GB on Arm64, rather than using the bundled one ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). The published benchmarks ran on JetPack 7.2.1 ([benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). So for this route the JetPack version fixes CUDA, not TensorRT.
 
 ## Mentioned in
+- [Isaac ROS release notes](../sources/isaac-ros-release-notes-and-platforms.md) — Isaac ROS 5.1.0 (2026-11-16) "added support for JetPack 7.2.1", while its supported-platforms table still lists 7.2.
 
 - [jetson-usb-network-recovery (GitHub)](../sources/jetson-usb-network-recovery-github.md) — R39.2.1 USB-service defect and NVIDIA's guarded workaround.
 - [AI-assisted development on Jetson (Jetson AI Lab)](../sources/jetson-ai-lab-ai-assisted-development.md) — the setup walkthrough that ran into the R39.2.1 defect.

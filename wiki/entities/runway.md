@@ -3,7 +3,7 @@ title: Runway
 type: entity
 subtype: company
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-06
 sources: 5
 tags: [runway, video-generation, world-model, world-action-model, gen-4-5, praxis-1, open-weights, cosmos-coalition, physical-ai]
 ---
@@ -20,7 +20,7 @@ tags: [runway, video-generation, world-model, world-action-model, gen-4-5, praxi
 
 ## Positioning
 
-- **The same path as [Black Forest Labs](black-forest-labs.md).** Both are generative-video labs that turned their video model into an action model, FLUX 3 Action for BFL and Praxis-1 for Runway. BFL decodes actions from a frozen backbone, while Runway fine-tunes the whole model with the video loss kept on. Runway's report benchmarks directly against FLUX 3 Action on BFL's own published tasks.
+- **The same path as [Black Forest Labs](black-forest-labs.md).** Both are generative-video labs that turned their video model into an action model, FLUX 3 Action for BFL and Praxis-1 for Runway. BFL's FLUX-mimic decodes actions from a frozen backbone, while Runway fine-tunes the whole model with the video loss kept on. (FLUX 3 Action itself, per [Seeed's reading of a BFL report](../sources/seeed-paper-reading-flux-3.md) not yet in this wiki, denoises video and actions jointly in a shared trunk, which would make the two closer than this sentence says.) Runway's report benchmarks directly against FLUX 3 Action on BFL's own published tasks.
 - **Open weights as a political argument.** The launch frames Apache-2.0 release as part of *"U.S. leadership in physical AI"*. Runway calls itself a **founding member of the Cosmos Coalition** with [NVIDIA](nvidia.md) ([launch](../sources/runway-praxis-1-launch.md)).
 - **Launch partners:** Noble Machines (legged humanoid / bimanual), [Standard Bots](standard-bots.md) (RO1 six-axis arm) and Ultra (dual-arm warehouse robot / mobile base). Positronic operated the Franka FR3 used for the real-robot evaluations.
 

@@ -55,6 +55,7 @@ Both use 10 denoising steps. The difference is the GPU. The paper's "over 4× fa
 - [DreamZero](dreamzero.md) — DreamZero-Flash is another route to cheap WAM inference.
 
 ## Mentioned in
+- [Long-WAM (Seeed deep-dive)](../sources/seeed-paper-reading-long-wam.md) — Long-WAM: future prediction at inference helps (LIBERO 97.3 without, 99.5 with video-then-action), the opposite direction to Fast-WAM's result.
 
 - [Fast-WAM paper](../sources/fast-wam-paper.md) — the primary.
 - [LaWAM paper](../sources/lawam-paper.md) — Fast-WAM re-run as a baseline: latency, memory, RoboTwin and four real tasks.

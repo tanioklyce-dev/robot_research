@@ -3,7 +3,7 @@ title: Robbyant (Ant Group robotics)
 type: entity
 subtype: company
 created: 2026-08-13
-updated: 2026-09-12
+updated: 2026-12-06
 sources: 5
 tags: [robbyant, ant-group, lingbot, physical-ai, foundation-models, open-weights, china]
 ---
@@ -27,7 +27,7 @@ That is **policy + world model + map + data-collection hardware**, published ope
 > LingBot-Map is **Apache-2.0 with weights on both Hugging Face and ModelScope** (the dual publication is a deliberate reach into the Chinese ecosystem). UME publishes a full **bill of materials**. This is not a "weights-only" release pattern — it more closely resembles [Ai2](ai2.md)'s openness than a frontier lab's.
 
 > [!warning] Coverage here is thin and secondhand on two of the four
-> LingBot-VLA is known only from a listicle; LingBot-World only from a third-party benchmark where it placed mid-field and **collapsed on physics (47.32)**. Neither primary source is ingested. The company itself — founding, size, relationship to Ant Group formally — is **not established by anything read here**.
+> LingBot-VLA was known only from a listicle until 2026-12-06; Seeed's deep-dives on [LingBot-VLA 2.0](../sources/seeed-paper-reading-lingbot-vla-2.md) and [LingBot-VA](../sources/seeed-paper-reading-lingbot-va.md) now give secondaries on both (LingBot-Depth is a training-time teacher for VLA 2.0, the first evidence the LingBot stack composes); LingBot-World only from a third-party benchmark where it placed mid-field and **collapsed on physics (47.32)**. Neither primary source is ingested. The company itself — founding, size, relationship to Ant Group formally — is **not established by anything read here**.
 
 ## Related
 
@@ -42,6 +42,7 @@ That is **policy + world model + map + data-collection hardware**, published ope
 - Does the LingBot stack **compose**? Four layers from one lab is unusual; whether Map feeds World feeds VLA, or they are independent efforts sharing a prefix, is unknown.
 
 ## Mentioned in
+- [LingBot-VA (Seeed deep-dive)](../sources/seeed-paper-reading-lingbot-va.md) — LingBot-VA: Wan2.2-5B plus a 350M action branch; asynchronous inference ablation.
 
 - [LingBot-Map GitHub repository](../sources/lingbot-map-github.md)
 - [UME paper](../sources/ume-paper.md)

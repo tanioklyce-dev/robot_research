@@ -2,7 +2,7 @@
 title: Counterfactual world model
 type: concept
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 sources: 2
 tags: [counterfactual, world-model, causal-inference, identifiability, additive-noise-model, residual-reuse, disturbance-observer, hindsight-planning, jepa]
 ---
@@ -74,6 +74,7 @@ Failure attribution ("bad decision or bad luck?"), retry selection after a miss,
 - [Test-time adaptation](../learning/test-time-adaptation.md), [runtime failure detection](../robotics/runtime-failure-detection.md).
 
 ## Mentioned in
+- [On the Identifiability of Controlled World Models](../../sources/identifiability-controlled-world-models-paper.md) — uses "counterfactual" for the conditional mean under a rarely taken action, which is interventional and identifiable given action coverage. A different object from the individual counterfactual on this page.
 
 - [Counterfactual World Models paper](../../sources/counterfactual-world-models-paper.md)
 - [counterfactual-WM repo](../../sources/counterfactual-wm-github.md)

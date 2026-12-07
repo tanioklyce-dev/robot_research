@@ -3,7 +3,7 @@ title: MolmoAct2
 type: entity
 subtype: model
 created: 2026-07-25
-updated: 2026-11-29
+updated: 2026-12-06
 sources: 13
 tags: [molmoact2, molmoact, vla, vision-language-action, flow-matching, per-layer-kv-conditioning, adaptive-depth, fast-tokenizer, hybrid-action-head, allen-institute, molmo, real-world-deployment, open-source, open-data]
 ---
@@ -104,6 +104,7 @@ From the [GitHub repo](../sources/molmoact2-github-repo.md) and the [SO-100/101 
 - How does adaptive-depth's latency advantage hold up on **egocentric / mobile** views where the whole scene moves and few cells stay static?
 
 ## Mentioned in
+- [MolmoAct2 (Seeed deep-dive)](../sources/seeed-paper-reading-molmoact2.md) — the LeRobot LIBERO checkpoint, trained 10k further steps, scores 98.25% vs the paper's 97.20%, above MolmoAct2-Think's 98.1%.
 
 - [RoboTrack blog (Ai2)](../sources/ai2-robotrack-blog.md) — MolmoAct 2 footage is one of four video sources in RoboTrack-Bench.
 - [MolmoAct2 paper (Fang, Duan et al. 2026)](../sources/molmoact2-paper.md) — the primary source.

@@ -60,7 +60,7 @@ Decouples the standard `predict-chunk → execute-chunk` synchronous loop into:
 | `g` | Behavior |
 |---|---|
 | **0 (sequential)** | Drain entire chunk before requesting next → robot idle during inference latency. |
-| **0.7 (recommended async)** | Trigger new chunk when 70% of current chunk consumed; ~30% overlap absorbs prediction errors. |
+| **0.7 (recommended async)** | Trigger a new chunk after about **30%** of the current queue is consumed (paper §3.3: *"consume a fraction of roughly 1 − g = 0.3 of a queue… before triggering inference"*); the remaining ~70% overlaps the next chunk. *Corrected 2026-12-06: this row had the two fractions swapped.* |
 | **1 (compute-intensive)** | Send observation every timestep; maximally reactive but expensive — one forward pass per control tick. |
 
 Analytical result: queue stays non-empty iff `g ≥ E[ℓ_S] / (∆t · n)` where `ℓ_S` = server inference latency, `∆t` = control cycle (33 ms at 30 fps), `n` = chunk size.

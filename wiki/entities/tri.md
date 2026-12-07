@@ -3,7 +3,7 @@ title: Toyota Research Institute (TRI)
 type: entity
 subtype: company
 created: 2026-05-10
-updated: 2026-08-29
+updated: 2026-12-06
 sources: 14
 tags: [tri, toyota-research-institute, robotics-research, automated-driving, lbm, drake, organization, walden-robotics, spinout]
 ---
@@ -56,6 +56,7 @@ The pattern: TRI is the *industrial resourcing partner* in academic robotics-fou
 - [Boston Dynamics](boston-dynamics.md) — homepage reference to "Atlas robot development" needs disambiguation.
 
 ## Mentioned in
+- [LBM and MultiTask DiT (Seeed deep-dive)](../sources/seeed-paper-reading-multi-task-dit.md) — training configuration, demonstration counts, LeRobot MultiTask DiT defaults.
 
 - [TRI Website](../sources/tri-website.md) — homepage ingest.
 - [Diffusion Policy Paper](../sources/diffusion-policy-paper.md) — TRI co-authors.

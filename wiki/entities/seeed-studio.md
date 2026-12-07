@@ -4,7 +4,7 @@ type: entity
 subtype: organization
 created: 2026-05-10
 updated: 2026-12-06
-sources: 19
+sources: 42
 tags: [seeed-studio, distributor, open-hardware, shenzhen, lekiwi, raspberry-pi, hackathon, jetson, recomputer, rebot-arm, nvidia-dli]
 ---
 
@@ -34,14 +34,22 @@ Seeed also publishes **[`jetson-examples`](jetson-examples.md)** (Seeed-Projects
 
 ## Paper Deep-Dives: Seeed as an explainer (2026-11)
 
-Inside the [reBot Arm](rebot-arm-b601.md) course documentation Seeed publishes a **"Paper Deep-Dives" series**: about 26 pages in six parts (action chunking; lightweight VLAs; the π models; generalist VLAs and cross-embodiment; world models and video-action learning; unified evaluation). Each page paraphrases one paper, works a numeric example for the loss, and ends with the [LeRobot](lerobot.md) flags and checkpoint for that policy.
+Inside the [reBot Arm](rebot-arm-b601.md) course documentation Seeed publishes a free course with two tracks: seven hands-on deployment steps (ACT first, then switching policies) and a **"Paper Deep-Dives" series of 27 readings** in five parts, plus [an index](../sources/seeed-paper-reading-getting-started.md) and [a hardware setup page](../sources/seeed-paper-reading-hardware-and-teleoperation.md). Each reading paraphrases one paper, works a numeric example for the loss, and ends with the [LeRobot](lerobot.md) flags and checkpoint for that policy. **All 29 pages were ingested on 2026-12-06.** A sixth part, "Unified Evaluation & Research Summary", is announced and empty.
 
-The wiki has ingested the Part 5 pages on [VLA-JEPA](../sources/seeed-paper-reading-vla-jepa.md), [GR00T 2](../sources/seeed-paper-reading-gr00t-2.md), [LaWAM](../sources/seeed-paper-reading-lawam.md), [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md), [Cosmos 3](../sources/seeed-paper-reading-cosmos-3.md) and [Praxis-1](../sources/seeed-paper-reading-praxis-1.md).
+| Part | Readings |
+|---|---|
+| 1 · Action chunking and multitask policies | [ACT](../sources/seeed-paper-reading-act.md) · [LBM / MultiTask DiT](../sources/seeed-paper-reading-multi-task-dit.md) |
+| 2 · Lightweight VLAs | [SmolVLA](../sources/seeed-paper-reading-smolvla.md) · [Evo-1](../sources/seeed-paper-reading-evo-1.md) · [NAT VLA](../sources/seeed-paper-reading-nat-vla.md) |
+| 3 · The π models | [π0](../sources/seeed-paper-reading-pi0.md) · [π0-FAST](../sources/seeed-paper-reading-pi0-fast.md) · [π0.5](../sources/seeed-paper-reading-pi05.md) |
+| 4 · Generalist VLAs and cross-embodiment | [GR00T N1](../sources/seeed-paper-reading-gr00t-n1.md) · [EO-1](../sources/seeed-paper-reading-eo-1.md) · [WALL-OSS](../sources/seeed-paper-reading-wall-oss.md) · [LingBot-VLA 2.0](../sources/seeed-paper-reading-lingbot-vla-2.md) · [DM0.5](../sources/seeed-paper-reading-dm0-5.md) · [G0.5](../sources/seeed-paper-reading-g0-5.md) · [FineART-VLA](../sources/seeed-paper-reading-fineart-vla.md) · [MolmoAct2](../sources/seeed-paper-reading-molmoact2.md) · [X-VLA](../sources/seeed-paper-reading-x-vla.md) · [WALL-OSS-0.5](../sources/seeed-paper-reading-wall-oss-05.md) |
+| 5 · World models and video-action learning | [VLA-JEPA](../sources/seeed-paper-reading-vla-jepa.md) · [LingBot-VA](../sources/seeed-paper-reading-lingbot-va.md) · [GR00T 2](../sources/seeed-paper-reading-gr00t-2.md) · [LaWAM](../sources/seeed-paper-reading-lawam.md) · [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md) · [Long-WAM](../sources/seeed-paper-reading-long-wam.md) · [FLUX 3 Action](../sources/seeed-paper-reading-flux-3.md) · [Cosmos 3](../sources/seeed-paper-reading-cosmos-3.md) · [Praxis-1](../sources/seeed-paper-reading-praxis-1.md) |
 
-- **Quality.** The pages are unusually careful for vendor content. They separate paper results from LeRobot reproductions, flag paper-versus-code differences, and state what each experiment does not isolate. Against the primaries already in the wiki, the Cosmos 3 and Praxis-1 pages match. The GR00T 2 page has one error (it calls Turbo a smaller transformer) and several omissions.
-- **Turnaround.** The GR00T 2 page is dated one day after NVIDIA's whitepaper.
-- **Why a hardware vendor writes these.** The series is filed under a robot kit's courses, and every page lands on a `lerobot-train` or `lerobot-eval` command. It is documentation for what to run on the arm Seeed sells.
-- They are still secondaries. The LaWAM, Fast-WAM and VLA-JEPA papers were ingested afterwards and confirmed every figure on those three pages. What the pages lose is context that changes the reading: baselines, per-task spread, and stated limitations.
+- **Quality.** Unusually careful for vendor content. The pages separate paper results from LeRobot reproductions, flag paper-versus-code differences, and state what each experiment does not isolate. Wherever a primary was available to check (π0-FAST, π0.5, GR00T N1, GR00T 2, SmolVLA, LBM, MolmoAct2, X-VLA, Cosmos 3, Praxis-1, and later Fast-WAM, LaWAM and VLA-JEPA), the figures matched. One error was found: the GR00T 2 page calls Turbo a smaller transformer.
+- **They caught errors in this wiki.** Cross-checking them corrected the SmolVLA asynchronous threshold (two fractions swapped), the source of π0-FAST's 750 ms figure, and the count of GR00T 2's human-only lab tasks.
+- **What they lose is context:** baselines, per-task spread, stated limitations. See the LaWAM and Fast-WAM pages for cases where that changed the reading.
+- **Course rig:** B601 follower, [Star Arm 102](star-arm-102.md) leader, two 720p USB cameras, an RTX 4080-class PC or a Jetson Thor, native Ubuntu 22.04 with virtual machines and WSL ruled out; teleoperation at 60 Hz.
+- **Why a hardware vendor writes these.** Every page lands on a `lerobot-train` or `lerobot-eval` command. It is documentation for what to run on the arm Seeed sells, and the index also advertises Seeed's no-code SenseCraft Robotics app.
+- **Still secondaries.** For thirteen of the papers (ACT, Evo-1, NAT, π0's PDF, EO-1, WALL-OSS, WALL-OSS-0.5, LingBot-VLA 2.0, LingBot-VA, DM0.5, G0.5, FineART, Long-WAM, and the FLUX 3 Action report) the wiki has no primary to check against.
 
 ## Related
 

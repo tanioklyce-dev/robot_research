@@ -2,7 +2,7 @@
 title: Soft-prompt cross-embodiment conditioning
 type: concept
 created: 2026-08-13
-updated: 2026-09-11
+updated: 2026-12-06
 sources: 10
 tags: [soft-prompt, cross-embodiment, prompt-learning, vla, heterogeneity, conditioning, peft, xvla]
 ---
@@ -83,6 +83,7 @@ One paper, one model, strong results — treat accordingly. Notable open edges:
 > [ViNT](../../sources/vint-paper.md) (CoRL 2023) adapted a frozen navigation transformer to new *goal modalities* — GPS waypoints, turn-by-turn routing — by training a small network that maps the new modality into the goal-token space, citing Lester et al.'s prompt tuning and calling it a "soft prompt." Same mechanism, applied to task specification rather than embodiment, two years earlier; <1 h of data took it from 40% to 80% success in CARLA.
 
 ## Mentioned in
+- [X-VLA (Seeed deep-dive)](../../sources/seeed-paper-reading-x-vla.md) — walkthrough of the soft-prompt mechanism.
 
 - [X-VLA paper](../../sources/xvla-paper.md)
 - [X-VLA](../../entities/x-vla.md), [Sourccey](../../entities/sourccey.md)

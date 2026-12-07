@@ -3,7 +3,7 @@ title: X-VLA
 type: entity
 subtype: model
 created: 2026-08-13
-updated: 2026-11-07
+updated: 2026-12-06
 sources: 15
 tags: [xvla, vla, soft-prompt, cross-embodiment, flow-matching, florence-2, lerobot, air-tsinghua, shanghai-ai-lab, cloth-folding]
 ---
@@ -78,6 +78,7 @@ X-VLA is upstreamed into [LeRobot](lerobot.md) as the `xvla` policy (`src/lerobo
 - [Sourccey](sourccey.md), [Vulcan Robotics](vulcan-robotics.md) — first product deployment
 
 ## Mentioned in
+- [X-VLA (Seeed deep-dive)](../sources/seeed-paper-reading-x-vla.md) — `lerobot/xvla-libero` documented at about 93% vs the paper's 98.1%.
 
 - [X-VLA paper](../sources/xvla-paper.md)
 - [Vulcan Robotics / Sourccey site](../sources/vulcan-robotics-sourccey-site.md)

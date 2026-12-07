@@ -65,4 +65,4 @@ A teaching walkthrough of the [VLA-JEPA paper](vla-jepa-paper.md) (arXiv 2602.10
 
 - Does the JEPA objective matter, or would any future-feature target do? The paper has a human-video ablation but no ablation of the objective itself.
 - Why does human video cost 13 points on SimplerEnv Google Robot? Neither Seeed nor (per Seeed) the paper explains it.
-- β = 0.1, the L1 loss and Beta time sampling are code facts that the [paper](vla-jepa-paper.md) does not state. They rest on this page until the repository is read.
+- β = 0.1 is confirmed by the [LeRobot docs](lerobot-main-vla-jepa-docs.md) (`world_model_loss_weight`). The L1 loss, Beta time sampling, and the statement that `freeze_qwen` also disables world-model training are not on that page and still rest on this one.

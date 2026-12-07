@@ -3,7 +3,7 @@ title: Qwen
 type: entity
 subtype: product
 created: 2026-05-07
-updated: 2026-11-14
+updated: 2026-12-06
 sources: 21
 tags: [qwen, llm, alibaba, open-weights]
 status: stub
@@ -35,6 +35,7 @@ Qwen has become a default open-weights LLM for agentic robotics on edge devices 
 - [LLM-agent architecture](../concepts/agents/llm-agent-architecture.md) — the dominant use pattern.
 
 ## Mentioned in
+- [EO-1 (Seeed deep-dive)](../sources/seeed-paper-reading-eo-1.md) — EO-1: a single Qwen2.5-VL backbone with no separate action expert.
 - [Hiwonder ROSOrin Documentation](../sources/hiwonder-rosorin-docs.md)
 - [Stretch AI LLM Agent Documentation](../sources/stretch-ai-llm-agent-docs.md)
 - [VLA-0 paper](../sources/vla-0-paper.md) — Qwen2.5-VL-3B as the VLA backbone.

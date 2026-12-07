@@ -7,6 +7,7 @@ sha256: 95d533ea7741eddb22c6705e768a3ff5c70960a085af49e119f1c48b2e6abc78
 author: Katie Washabaugh (NVIDIA)
 published: 2026-09-22
 ingested: 2026-09-27
+rechecked: 2026-12-06
 venue: NVIDIA blog (released at ROSCon 2026, Toronto)
 format: "vendor announcement blog (~1,300 words) with partner roll-call; read against the Isaac ROS 5.0.0 release notes, which are the primary"
 tags: [isaac-ros, nvidia, ros2, ros-lyrical, agent-skills, agentic-development, foundationpose, foundationstereo, jetson, jetson-orin, jetson-thor, realsense, agenticros, nemotron, nemoclaw, intrinsic, partners, vendor-source]
@@ -16,6 +17,9 @@ tags: [isaac-ros, nvidia, ros2, ros-lyrical, agent-skills, agentic-development, 
 
 > [!note] Read with the primary
 > This is the announcement; the decision-grade content is in the **[Isaac ROS release notes and supported-platform table](isaac-ros-release-notes-and-platforms.md)**, re-captured for this ingest. Two things the blog compresses away matter more than anything it headlines: **Isaac ROS 5.0 removes NITROS** (a source-level migration for anyone calling its APIs), and **Jetson Orin returned to the supported-platform table in 4.6.0 (2026-08-18)** — a month before this post — which reverses a correction this wiki made on 2026-08-17. The blog's only trace of the latter is the phrase *"from entry-level NVIDIA Jetson Orin Nano to high-performance Jetson Thor."*
+
+> [!note] Rechecked 2026-12-06
+> Asked to ingest this post again. The live article body matches the stored capture; only page chrome and recent-news links differ. Two things it links to have since moved: [AgenticROS is now Corebrum Synapse](corebrum-synapse-github.md), and the [FoundationPose model card](ngc-foundationpose-model-card.md) it points at predates the "5.5x faster" library it announces. Isaac ROS itself is at [5.1.0](isaac-ros-release-notes-and-platforms.md).
 
 ## Summary
 

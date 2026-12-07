@@ -3,7 +3,7 @@ title: Physical Intelligence
 type: entity
 subtype: organization
 created: 2026-05-09
-updated: 2026-11-14
+updated: 2026-12-06
 sources: 34
 tags: [physical-intelligence, vla, pi-zero, pi-zero-7, pi-star-zero-6, generalist-policy, robotics, flow-matching, recap]
 ---
@@ -54,6 +54,7 @@ Physical Intelligence and [NVIDIA GR00T](../entities/nvidia-groot.md) / Gemini R
 - [NVIDIA GR00T](../entities/nvidia-groot.md) — parallel generalist-policy effort.
 
 ## Mentioned in
+- [π0 (Seeed deep-dive)](../sources/seeed-paper-reading-pi0.md) — π0, π0-FAST and π0.5 walkthroughs.
 
 > [!note] Curated list — 31 source pages link here; the ones below are those that shaped this page.
 

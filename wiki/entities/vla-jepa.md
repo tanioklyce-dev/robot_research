@@ -4,7 +4,7 @@ type: entity
 subtype: model
 created: 2026-05-07
 updated: 2026-12-06
-sources: 6
+sources: 7
 tags: [vla-jepa, vla-models, jepa, world-model, libero, simplerenv]
 ---
 
@@ -31,7 +31,7 @@ From the [paper](../sources/vla-jepa-paper.md), with implementation details from
 - **Modules:** Qwen3-VL-2B (latent actions and action conditioning), a frozen [V-JEPA 2](v-jepa-2.md) target encoder, a world-model predictor, and a DiT [flow-matching](../concepts/learning/flow-matching.md) action head (four Euler steps, 7 × 7 chunks).
 - **Leakage-free means the VLM never sees a future frame.** Latent actions are computed from the initial observation and instruction only. Future frames enter as stop-gradient targets.
 - **The world model is a training-time teacher.** The video encoder and predictor are dropped at deployment.
-- **Data:** about 220k Something-Something-v2 human videos plus 76k [DROID](droid.md) trajectories; world-model loss weighted 0.1 against the action loss (the weight is from the code, via Seeed; the paper does not give it).
+- **Data:** about 220k Something-Something-v2 human videos plus 76k [DROID](droid.md) trajectories; world-model loss weighted 0.1 against the action loss (the paper does not give the weight; it is the LeRobot port's default).
 - **Where human video helps and where it doesn't:**
 
 | Evaluation | With human video | Without |
@@ -46,7 +46,10 @@ From the [paper](../sources/vla-jepa-paper.md), with implementation details from
 - **It picks the wrong object more often than π0.5**, which the authors attribute to weak reasoning over the instruction.
 - **The paper overstates itself.** The abstract claims consistent gains; its own SimplerEnv table shows human video costing 13 points on Google Robot, and §4.5 concedes that human video strengthens existing skills and adds no new ones.
 - **Not isolated:** the JEPA objective itself is never ablated, only the human video.
-- **In LeRobot `main`** as a policy, with flags to freeze Qwen or disable the world model.
+- **In LeRobot `main`** as the `vla_jepa` policy, Apache 2.0, with LIBERO, DROID-pretrain and SimplerEnv checkpoints ([LeRobot docs](../sources/lerobot-main-vla-jepa-docs.md)). It reproduces about 96.5% on 400 LIBERO episodes; the docs table is internally inconsistent.
+- **The port's own guidance is that the world model is optional for fine-tuning**: `enable_world_model=False` *"is sufficient for good action performance."* No number is given.
+- **"Leakage-free" has a hole in the default configuration.** A `causal_world_model_context` flag, off by default, exists so that V-JEPA 2's bidirectional attention *"can't leak future frames into the predictor input."* The VLM still never sees the future; the predictor's context does.
+- **Gripper post-processing is LIBERO-specific.** With a gripper measured in degrees or millimetres the two binarize options turn the command into a constant. They default to off.
 
 ## Why it matters
 - **A "training signal only" world model**, the same position [Fast-WAM](fast-wam.md) takes with video and the opposite of [LaWAM](lawam.md), which keeps a latent subgoal at inference. See the [WAM page](../concepts/world-models/world-action-model.md).
@@ -63,5 +66,6 @@ From the [paper](../sources/vla-jepa-paper.md), with implementation details from
 
 ## Mentioned in
 - [VLA-JEPA Paper](../sources/vla-jepa-paper.md)
+- [LeRobot docs (main): VLA-JEPA](../sources/lerobot-main-vla-jepa-docs.md) — the port: defaults, the causal-context flag, the gripper trap, a 400-episode LIBERO reproduction.
 - [VLA-JEPA (Seeed paper deep-dive)](../sources/seeed-paper-reading-vla-jepa.md) — architecture, data, the human-video ablation and the LeRobot flags.
 - [GR00T 2 (Seeed paper deep-dive)](../sources/seeed-paper-reading-gr00t-2.md) — named as the representation-learning precursor to joint video-action modelling.

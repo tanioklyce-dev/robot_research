@@ -61,6 +61,7 @@ Primary reference is [VLA-JEPA](../sources/vla-jepa-paper.md) (Sun et al., Feb 2
 - **[VLA-0](vla-0.md) (NVIDIA, no action pretraining)** — Spatial **97.0**, Object **97.8**, Goal **96.2**, Long **87.6**, avg **94.7** — **best rank (1.0) among no-pretraining models** and rank 2.8 overall, above π0 (94.2), [π0.5-KI](../concepts/learning/knowledge-insulation.md) (94.3), GR00T-N1 (93.9), [MolmoAct](molmoact.md) (86.8), [π0-FAST](fast-action-tokenization.md) (86.0), OpenVLA (76.5); only [OpenVLA-OFT](openvla-oft.md)-pretrained (97.1) is higher. A rare **cross-method LIBERO table with consistent baselines** ([VLA-0 paper](../sources/vla-0-paper.md), Table I).
 
 ## Mentioned in
+- [EO-1 (Seeed deep-dive)](../sources/seeed-paper-reading-eo-1.md) — EO-1 98.2%.
 
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — **Lightwheel LIBERO Tasks**: LIBERO adapted onto Isaac Lab-Arena (`LW-BenchHub`), part of Lightwheel's *"250+ tasks."*
 > [!note] Curated list — **42** source pages link here; the ones below are those that shaped this page.

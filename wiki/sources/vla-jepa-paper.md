@@ -35,7 +35,7 @@ Four failure modes of learning latent actions from video: pixel objectives bias 
 - **Latent world model (Table 5):** an autoregressive transformer, 12 layers, 8 heads, 256 image tokens of width 2048 per step, 3 action tokens per step, **future horizon T = 8**. Attention is bidirectional within a step and causal across steps. The predictor is randomly initialised.
 - **Loss (Eqs. 3–5):** teacher-forced prediction of the next state chunk. The paper frames it as an ELBO whose KL term vanishes because the frozen encoder is deterministic. **Equation 5 is written without a norm.**
 - **Action head (Table 6):** DiT-B, 16 layers, width 1024, conditioned on the `⟨action⟩` token repeated 32 times; state dimension 8, action dimension 7, horizon 7, **4 denoising steps**. Conditional flow matching with uniform time sampling (Eqs. 7–8).
-- **Robot-data objective (Eq. 9):** `L_FM + β·L_WM`. The paper does not give β.
+- **Robot-data objective (Eq. 9):** `L_FM + β·L_WM`. The paper does not give β; the [LeRobot port](lerobot-main-vla-jepa-docs.md) defaults to 0.1.
 - The action queries read the latent-action tokens inside the VLM. **The decoded future prediction is not passed to the action head**, and the world model is not needed at inference.
 
 ### Training (§4.1, App. A.2)
@@ -112,6 +112,7 @@ On Google Robot the no-human-video model wins Drawer 75.5 to 59.3 and Place 86.1
 - [Flow matching](../concepts/learning/flow-matching.md)
 
 ## Open questions
+- **Is the default training really leakage-free?** The [LeRobot port](lerobot-main-vla-jepa-docs.md) has an off-by-default flag to stop V-JEPA 2's bidirectional attention leaking future frames into the predictor's context.
 - Does the JEPA target matter? No pixel-target or no-world-model control is run on the same backbone. [LaWAM](lawam-paper.md)'s Table 4 has a "future prediction only" row in this style at 93.4% on LIBERO-10, below latent-action distillation alone (95.2%).
 - Why does human video hurt Drawer and Place on Google Robot by 16 and 37 points? The paper offers only that demonstration quality matters more than human video on that benchmark.
 - Real-robot numbers exist only as a bar chart, at 10 trials per task.

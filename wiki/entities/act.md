@@ -3,7 +3,7 @@ title: ACT (Action Chunking Transformer)
 type: entity
 subtype: method
 created: 2026-05-25
-updated: 2026-11-29
+updated: 2026-12-06
 sources: 34
 tags: [act, action-chunking, transformer, imitation-learning, behavior-cloning, aloha, mobile-aloha, tony-zhao, stanford, lerobot]
 ---
@@ -14,7 +14,7 @@ tags: [act, action-chunking, transformer, imitation-learning, behavior-cloning, 
 
 - Transformer-based encoder-decoder over a fixed observation window.
 - Predicts an action chunk of length **k** (typically 50–100 timesteps).
-- Executes the first k action steps before re-predicting (vs Diffusion Policy's `T_a < T_p` receding-horizon approach).
+- Two execution modes. The original re-predicts **every step** and averages the overlapping chunks (temporal ensembling, weights `exp(−m·i)`); the common LeRobot setting instead executes the first k steps before re-predicting (vs Diffusion Policy's `T_a < T_p` receding horizon). In LeRobot, `temporal_ensemble_coeff` requires `n_action_steps=1` ([Seeed deep-dive](../sources/seeed-paper-reading-act.md)).
 - **Action chunking** as a primitive: predicting longer sequences helps with non-Markovian / multi-modal demonstrations and absorbs per-step jitter.
 - Compatible with **co-training over heterogeneous bimanual datasets**: Mobile ALOHA uses ACT as the default and shows co-training gains of up to +95% absolute success on hard mobile-manipulation tasks ([source](../sources/mobile-aloha-paper.md), Table 1).
 
@@ -64,6 +64,7 @@ From [LeRobot ICLR 2026 paper](../sources/lerobot-iclr-2026-paper.md) Tables 2 +
 - Paper attributes ACT's popularity dominance (Figure 7) to (1) small size + fast inference and (2) usability with as few as **50 real-world trajectories**.
 
 ## Mentioned in
+- [ACT (Seeed deep-dive)](../sources/seeed-paper-reading-act.md) — execution modes, CVAE details, LeRobot flags.
 
 > [!note] Curated list — 34 source pages link here; the ones below are those that shaped this page.
 

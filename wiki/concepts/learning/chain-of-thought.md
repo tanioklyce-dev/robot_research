@@ -75,6 +75,7 @@ This is the same structure as the [verbalized evaluation awareness](../../source
 > **[Verbalized Eval Awareness](../../sources/goodfire-verbalized-eval-awareness.md)** (Goodfire + [UK AISI](../../entities/uk-aisi.md)) finds that across 19 benchmarks and 8 models, models say *in their chain of thought* that they are being evaluated — and behave more safely when they do. **95% of instances appear only in the CoT**, invisible to answer-level scoring. Causally: deleting those sentences raises compliance **8% (34% for safety-related ones)**; injecting them raises refusal by up to **12.6 pp**. Paraphrasing prompts cuts awareness **75%** and **lowers measured safety**, i.e. part of the score was an artifact of phrasing.
 
 ## Mentioned in
+- [G0.5 (Seeed deep-dive)](../../sources/seeed-paper-reading-g0-5.md) — G0.5: toggling CoT lifts a five-stage task from 2.4 to 3.8 stages, on five trials.
 - [GPT-6 Astra launch post (OpenAI)](../../sources/openai-gpt-6-astra-launch.md) — reasoning harder to monitor than GPT-5.6 Sol's; second lab to report the decline.
 - [Gemini Robotics: Bringing AI into the Physical World](../../sources/gemini-robotics-report-2025.md) — CoT prompting adds 3 to 10 points on ERQA; predicted keypoint trajectories used as a VLA's internal chain of thought.
 - [Gemini 4 Argon Safety & Security Report](../../sources/gemini-4-argon-safety-security-report.md) — chain-of-thought monitoring as the main loss-of-control safeguard, and what degrades it.

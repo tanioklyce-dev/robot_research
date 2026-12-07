@@ -3,7 +3,7 @@ title: π0.5
 type: entity
 subtype: model
 created: 2026-08-03
-updated: 2026-11-29
+updated: 2026-12-06
 sources: 31
 tags: [pi-zero-5, physical-intelligence, vla, co-training, open-world, mobile-manipulation, hierarchical-inference, baseline]
 ---
@@ -43,6 +43,8 @@ tags: [pi-zero-5, physical-intelligence, vla, co-training, open-world, mobile-ma
 Compiled with [ExecuTorch](executorch.md)-TensorRT, π0.5 produces a 50-action chunk in **467 ms on a Jetson Orin Nano 8 GB**, holding 5.5 GB, where eager PyTorch runs out of memory; on Thor it takes 80.5 ms against 218.9 ms eager ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)). To build on the small board the policy is split into a chain of programs, with the denoising step as one program run ten times. Checkpoints with visual or proprioceptive memory cannot be exported, and the accuracy and out-of-memory results come from a pre-release run ([benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). The measurement is latency and numerical agreement only, not task success.
 
 ## Mentioned in
+- [FineART-VLA (Seeed deep-dive)](../sources/seeed-paper-reading-fineart-vla.md) — FineART-VLA builds on the π0.5 recipe with subtask supervision.
+- [π0.5 (Seeed deep-dive)](../sources/seeed-paper-reading-pi05.md) — training schedule (280k + 80k steps, α = 10), 50 Hz control, ablation ordering.
 - [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — FineART-VLA extends π0.5 with a language head trained on 533k subtask annotations.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — π0.5 (3.6B) on an 8 GB Orin Nano: 467 ms per chunk, 5.5 GB; split into chained programs with the denoising step looped ten times.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — π0.5 with visual or proprioceptive memory cannot be exported; changing task costs about 2 s on the Orin Nano.

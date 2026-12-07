@@ -3,7 +3,7 @@ title: Galaxea R1 (and R1 Pro)
 type: entity
 subtype: robot
 created: 2026-07-04
-updated: 2026-10-23
+updated: 2026-12-06
 sources: 5
 tags: [galaxea, galaxea-r1, wheeled-humanoid, bimanual, mobile-manipulator, groot]
 ---
@@ -28,6 +28,7 @@ tags: [galaxea, galaxea-r1, wheeled-humanoid, bimanual, mobile-manipulator, groo
 - [Stretch](stretch.md), [Reachy](reachy.md) — mobile-manipulator peers.
 
 ## Mentioned in
+- [G0.5 (Seeed deep-dive)](../sources/seeed-paper-reading-g0-5.md) — Galaxea G0.5: one autoregressive stream for reasoning then RVQ action codes.
 - [Galaxea R1 User Guide](../sources/galaxea-r1-user-guide.md) — primary source.
 - [GR00T N1.6 research page](../sources/groot-n1_6.md) — simulated R1 Pro training data.
 - [OmniGibson codebase](../sources/omnigibson-github.md) — R1 / R1 Pro are supported OmniGibson robots.
