@@ -3,8 +3,8 @@ title: VLA-JEPA
 type: entity
 subtype: model
 created: 2026-05-07
-updated: 2026-05-31
-sources: 4
+updated: 2026-12-06
+sources: 6
 tags: [vla-jepa, vla-models, jepa, world-model, libero, simplerenv]
 ---
 
@@ -22,9 +22,34 @@ tags: [vla-jepa, vla-models, jepa, world-model, libero, simplerenv]
 - **LIBERO** — manipulation benchmark.
 - **LIBERO-Plus** — extended LIBERO.
 - **SimplerEnv** — Sapien-adjacent mid-weight simulator suite.
-- **Real-world manipulation** — platform not named in abstract.
+- **Real-world manipulation** — Franka Research 3, Robotiq gripper, three D435 cameras ([Seeed deep-dive](../sources/seeed-paper-reading-vla-jepa.md)).
+
+## What the paper says (read from the PDF, 2026-12-06)
+
+From the [paper](../sources/vla-jepa-paper.md), with implementation details from [Seeed's deep-dive](../sources/seeed-paper-reading-vla-jepa.md) where marked.
+
+- **Modules:** Qwen3-VL-2B (latent actions and action conditioning), a frozen [V-JEPA 2](v-jepa-2.md) target encoder, a world-model predictor, and a DiT [flow-matching](../concepts/learning/flow-matching.md) action head (four Euler steps, 7 × 7 chunks).
+- **Leakage-free means the VLM never sees a future frame.** Latent actions are computed from the initial observation and instruction only. Future frames enter as stop-gradient targets.
+- **The world model is a training-time teacher.** The video encoder and predictor are dropped at deployment.
+- **Data:** about 220k Something-Something-v2 human videos plus 76k [DROID](droid.md) trajectories; world-model loss weighted 0.1 against the action loss (the weight is from the code, via Seeed; the paper does not give it).
+- **Where human video helps and where it doesn't:**
+
+| Evaluation | With human video | Without |
+|---|---|---|
+| LIBERO | 97.2% | 96.1% |
+| LIBERO-Plus (perturbations) | 79.5% | 62.9% |
+| SimplerEnv, Google Robot | 65.2% | 78.4% |
+| SimplerEnv, WidowX | 57.3% | 57.3% |
+
+- **Real robot:** best in distribution and under shuffled layouts, second to π0.5 on unseen tasks. The scores are in a bar chart only; Seeed reads them as 0.70, 0.47 and 0.17 (π0.5: 0.20). Ten trials per task.
+- **Regrasping from human video.** After a failed grasp VLA-JEPA reopens the gripper and retries; π0 and π0.5, fine-tuned on the same 100 demonstrations, do not. The authors' reading: human video teaches *when* to act, not new dynamics.
+- **It picks the wrong object more often than π0.5**, which the authors attribute to weak reasoning over the instruction.
+- **The paper overstates itself.** The abstract claims consistent gains; its own SimplerEnv table shows human video costing 13 points on Google Robot, and §4.5 concedes that human video strengthens existing skills and adds no new ones.
+- **Not isolated:** the JEPA objective itself is never ablated, only the human video.
+- **In LeRobot `main`** as a policy, with flags to freeze Qwen or disable the world model.
 
 ## Why it matters
+- **A "training signal only" world model**, the same position [Fast-WAM](fast-wam.md) takes with video and the opposite of [LaWAM](lawam.md), which keeps a latent subgoal at inference. See the [WAM page](../concepts/world-models/world-action-model.md).
 - **Third design point** in the JEPA-for-robotics taxonomy (alongside the V-JEPA 2 / LeWM / JEPA-WMs lines): JEPA-as-auxiliary-objective inside a VLA, not standalone world model.
 - **Mid-weight sim choice (SimplerEnv)** — sits between LeWM-style classic benches and JEPA-WMs' RoboCasa.
 - Strengthens the case in [the revised synthesis](../syntheses/world-models/why-jepa-research-skips-the-simulator-stack.md) that the JEPA literature is **fragmenting across sim weight classes** rather than skipping sim wholesale.
@@ -38,3 +63,5 @@ tags: [vla-jepa, vla-models, jepa, world-model, libero, simplerenv]
 
 ## Mentioned in
 - [VLA-JEPA Paper](../sources/vla-jepa-paper.md)
+- [VLA-JEPA (Seeed paper deep-dive)](../sources/seeed-paper-reading-vla-jepa.md) — architecture, data, the human-video ablation and the LeRobot flags.
+- [GR00T 2 (Seeed paper deep-dive)](../sources/seeed-paper-reading-gr00t-2.md) — named as the representation-learning precursor to joint video-action modelling.

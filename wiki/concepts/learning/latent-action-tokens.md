@@ -2,8 +2,8 @@
 title: Latent action tokens
 type: concept
 created: 2026-08-04
-updated: 2026-10-25
-sources: 10
+updated: 2026-12-06
+sources: 13
 tags: [latent-action-tokens, cross-embodiment, rq-vae, codebook, unit, univla, visual-anchoring, action-representation, humanoid]
 ---
 
@@ -83,7 +83,9 @@ A codebook index is not inspectable, not loggable in human terms, and **not corr
 - [World-action model](../world-models/world-action-model.md) — WM-UniT conditions video generation on these tokens
 
 ## Mentioned in
-- [UniT paper](../../sources/unit-paper.md)
+- [LaWAM paper](../../sources/lawam-paper.md) — reuses the latent action model's *decoder* as the world model; argues a latent action is most useful after it is expanded into a scene-grounded subgoal; latent actions fail under dominant camera motion.
+- [LaWAM (Seeed paper deep-dive)](../../sources/seeed-paper-reading-lawam.md) — continuous, KL-regularised latent actions from frame pairs, distilled into a VLM and decoded to a DINOv3 subgoal.
+- [VLA-JEPA (Seeed paper deep-dive)](../../sources/seeed-paper-reading-vla-jepa.md) — latent actions as VLM query tokens that never see the future frame, trained through a world-model loss.- [UniT paper](../../sources/unit-paper.md)
 - [Bengio et al. 2003 — A Neural Probabilistic Language Model](../../sources/bengio2003-neural-probabilistic-language-model.md) — the ancestor: a learned lookup table over a discrete alphabet, trained jointly with the task. The readability complaint here is a restatement of its central property — the geometry is learned, so nobody specified what the axes mean. See [distributed representations](distributed-representations.md).
 - [Introducing Index (Figure AI)](../../sources/figure-index-announcement.md) — Named as one of the published approaches to the human→robot action-label gap that [Figure's Index](../../entities/figure-index.md) leaves entirely unaddressed while claiming *"the world's largest robot training dataset."*
 - [MBRA paper](../../sources/mbra-paper.md) — forward-model relabeling vs inverse-dynamics labeling under heavy noise.

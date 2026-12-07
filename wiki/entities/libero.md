@@ -3,8 +3,8 @@ title: LIBERO
 type: entity
 subtype: benchmark
 created: 2026-05-08
-updated: 2026-09-14
-sources: 38
+updated: 2026-12-06
+sources: 42
 tags: [libero, manipulation-benchmark, lifelong-learning, robosuite, mujoco, code-as-policy]
 ---
 
@@ -63,7 +63,9 @@ Primary reference is [VLA-JEPA](../sources/vla-jepa-paper.md) (Sun et al., Feb 2
 ## Mentioned in
 
 - [Isaac Lab-Arena GitHub](../sources/isaaclab-arena-github.md) — **Lightwheel LIBERO Tasks**: LIBERO adapted onto Isaac Lab-Arena (`LW-BenchHub`), part of Lightwheel's *"250+ tasks."*
-> [!note] Curated list — **38** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **42** source pages link here; the ones below are those that shaped this page.
+
+- Seeed deep-dives on [LaWAM](../sources/seeed-paper-reading-lawam.md) and [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md) — LIBERO as the board where world-action models are compared on latency (187 ms to 4.5 s per chunk at 97.6–98.6%), and where LeRobot reproductions land 0.1 to 1.2 points under the papers.
 - [LIBERO-PRO paper](../sources/libero-pro-paper.md) — perturbation-based critique; confirms the 50-episodes-per-task protocol.
 - [HAI Issue Brief — The World Model and Spatial Intelligence Era](../sources/hai-world-model-spatial-intelligence-brief.md) — LIBERO as the robotics entry in a policy-facing survey of world-model benchmarks.
 - [What Makes Video World Model Latents Action-Relevant](../sources/action-relevant-latents-paper.md) — uses a **task-OOD split** (104 train / **26 tasks held out entirely**) for frozen-feature action probing. A stricter protocol than the standard suites, and a template worth reusing: the held-out tasks never touch world-model training.

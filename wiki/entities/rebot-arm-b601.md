@@ -3,8 +3,8 @@ title: reBot Arm B601
 type: entity
 subtype: robot
 created: 2026-08-27
-updated: 2026-11-29
-sources: 7
+updated: 2026-12-06
+sources: 9
 tags: [rebot-arm, gravity-compensation, torque-control, holoscan, motorbridge, b601-dm, b601-rs, seeed-studio, robot-arm, damiao, robstride, can-bus, open-hardware, lerobot, isaac-sim, groot, jetson-thor]
 ---
 
@@ -83,6 +83,7 @@ This answers part of the backdrivability question below. The arm *is* backdrivab
 
 ## Mentioned in
 
+- Seeed's Paper Deep-Dives (e.g. [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md), [VLA-JEPA](../sources/seeed-paper-reading-vla-jepa.md)) — the series is published under the reBot Arm course documentation; no arm-specific results.
 - [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — B601 now runs on RobStride as well as Damiao motors (`motor_family`); config keys changed.
 - [DM-J4340P-2EC datasheet](../sources/damiao-dm-j4340p-2ec-datasheet.md) / [DM-J4310-2EC datasheet](../sources/damiao-dm-j4310-2ec-datasheet.md) — the DM variant's actual gear ratios (40:1 proximal, 10:1 distal) and the mode numbering.
 - [Torque-controllable arms](../syntheses/platforms/torque-controllable-arms.md) — where the B601 sits among arms that can do gravity compensation.

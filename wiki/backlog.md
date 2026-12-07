@@ -2,13 +2,24 @@
 title: Wiki Backlog — deferred lint items & knowledge gaps
 type: meta
 created: 2026-07-04
-updated: 2026-11-16
+updated: 2026-12-06
 tags: [backlog, lint, todo, knowledge-gaps]
 ---
 
 # Wiki Backlog
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
+
+## [2026-12-06] From the Seeed paper deep-dives ingest
+- [x] **Ingest the Fast-WAM paper** *(done 2026-12-06)* (arXiv 2603.16666). The [WAM page](concepts/world-models/world-action-model.md)'s new "training signal or imagination" section rests on [Seeed's paraphrase](sources/seeed-paper-reading-fast-wam.md). Wanted from the primary: the real-robot towel-folding numbers, the latency setup behind "about 190 ms", authors.
+- [x] **Ingest the LaWAM paper** *(done 2026-12-06)* (arXiv 2606.15768, CoRL 2026; `RLinf/LaWAM`). Wanted: the mixed-frequency numbers, the matched-or-not latency protocol, the coloured-lighting failure analysis.
+- [x] **Get the VLA-JEPA PDF into `raw/`.** *(done 2026-12-06)* The [paper page](sources/vla-jepa-paper.md) is still abstract-only; the numbers now on the entity page come from a secondary.
+- [ ] **LeRobot `main` docs for Praxis-1 and VLA-JEPA** as primaries for the integration facts (observation history, remote-runner limit, `droid_guard` 54/56).
+- [ ] **Read the VLA-JEPA and Fast-WAM repositories** for the loss weights the papers omit (VLA-JEPA β and loss norm; Fast-WAM λ).
+- [ ] **"Reconstruction or semantics? What makes a latent space useful for robotic world models"** (arXiv 2605.06388, Chandar group) — cited by LaWAM for DINO-style latents beating reconstruction latents; directly on the wiki's JEPA-vs-pixels question.
+- [ ] **LaWAM on a moving camera** — the authors' stated limitation; watch for a follow-up or an independent test on a mobile manipulator.
+- [ ] **LingBot-VA** — named by Seeed as the "future prediction for control" design and timed at 4,482 ms per chunk in LaWAM's table; no page. Also Long-WAM and Cosmos-Policy.
+- [ ] **Rest of Seeed's Paper Deep-Dives** (about 20 pages; Part 6 "Unified Evaluation & Research Summary" is the likeliest to add something).
 
 ## [2026-11-29] From the news-sweep ingest
 - **Read the Business Insider funding roundup and the Crunchbase data behind it.** The [funding tally](sources/robotics-funding-2026-crunchbase-tally.md) rests on three secondaries; the $47.4B figure appears elsewhere as an H1-2026 total, not a 2025 total.

@@ -2,8 +2,8 @@
 title: Knowledge Insulation (KI)
 type: concept
 created: 2026-07-17
-updated: 2026-09-11
-sources: 12
+updated: 2026-12-06
+sources: 14
 tags: [knowledge-insulation, vla, flow-matching, fast-tokens, stop-gradient, co-training, physical-intelligence, molmoact2, allen-institute, training-recipe]
 ---
 
@@ -50,6 +50,8 @@ A further detail: the attention mask keeps **discrete FAST action tokens and con
 
 ## Mentioned in
 
+- [LaWAM paper](../../sources/lawam-paper.md) — the primary; KI as `sg[û_T]` on the subgoal passed to the action expert.
+- [LaWAM (Seeed paper deep-dive)](../../sources/seeed-paper-reading-lawam.md) — KI outside the π line: it blocks action-loss gradients from a latent-subgoal branch; removing it costs 2.2 points on LIBERO-10 (96.4 → 94.2%).
 - [Knowledge Insulation paper](../../sources/knowledge-insulation-paper.md)
 - [π0.7 paper](../../sources/pi07-paper.md)
 - [π*0.6 paper](../../sources/pistar06-paper.md)

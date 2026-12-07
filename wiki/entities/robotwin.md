@@ -3,8 +3,8 @@ title: RoboTwin 2.0
 type: entity
 subtype: benchmark
 created: 2026-08-04
-updated: 2026-11-07
-sources: 13
+updated: 2026-12-06
+sources: 17
 tags: [robotwin, benchmark, bimanual, manipulation, domain-randomization, data-generation, simulation, robotwin-od, mllm-code-generation, embodiment-aware-grasping, sim-to-real]
 ---
 
@@ -132,6 +132,8 @@ The same team (Tianxing Chen et al.) released [RoboDojo](robodojo.md) in July 20
 
 ## Mentioned in (additional)
 
+- [Fast-WAM paper](../sources/fast-wam-paper.md) and [LaWAM paper](../sources/lawam-paper.md) — full 50-task tables for both, with Fast-WAM's three variants; per-task differences of tens of points behind near-identical means.
+- Seeed deep-dives on [LaWAM](../sources/seeed-paper-reading-lawam.md) and [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md) — RoboTwin 2.0: LaWAM 92.64% clean / 89.80% randomized, Fast-WAM 91.98% / 90.52%; removing video co-training from Fast-WAM costs 8.0 points (83.8%).
 - [WorldArena paper](../sources/worldarena-paper.md) · [WorldArena 2.0 paper](../sources/worldarena-2-paper.md)
 - [AW-0 paper](../sources/agentic-world-action-models-aw0-paper.md) — 80.8% clean / 20.6% randomized (hybrid 63.1 / 29.2) on 50 tasks, trained on 50 clean demos/task per the leaderboard protocol.
 - [RoboDojo — IsaacLabArena branch](../sources/robodojo-isaaclabarena-branch.md) — the sibling benchmark; shared RGB fix; same Arena-branch pattern.

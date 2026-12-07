@@ -3,8 +3,8 @@ title: Seeed Studio
 type: entity
 subtype: organization
 created: 2026-05-10
-updated: 2026-11-16
-sources: 13
+updated: 2026-12-06
+sources: 19
 tags: [seeed-studio, distributor, open-hardware, shenzhen, lekiwi, raspberry-pi, hackathon, jetson, recomputer, rebot-arm, nvidia-dli]
 ---
 
@@ -32,6 +32,17 @@ Seeed is also a major **NVIDIA Jetson** carrier-board vendor: its **reComputer**
 
 Seeed also publishes **[`jetson-examples`](jetson-examples.md)** (Seeed-Projects/jetson-examples), a `reComputer`-based one-command example runner for the Jetson (MIT; ~37 recipes spanning LLM/VLM serving, detection/depth/pose, image+audio generation, and robotics — built on top of [jetson-containers](jetson-containers.md)). See the [repo source page](../sources/seeed-jetson-examples.md) for the full catalog; the wiki also deep-dives its **[nvblox recipe](../sources/seeed-jetson-examples-nvblox.md)** — a `reComputer run nvblox` path to a working [Isaac ROS NVBlox](nvblox.md) 3D-mapping demo (Orin + JetPack 6.x + Docker + [Orbbec Gemini2](orbbec.md)).
 
+## Paper Deep-Dives: Seeed as an explainer (2026-11)
+
+Inside the [reBot Arm](rebot-arm-b601.md) course documentation Seeed publishes a **"Paper Deep-Dives" series**: about 26 pages in six parts (action chunking; lightweight VLAs; the π models; generalist VLAs and cross-embodiment; world models and video-action learning; unified evaluation). Each page paraphrases one paper, works a numeric example for the loss, and ends with the [LeRobot](lerobot.md) flags and checkpoint for that policy.
+
+The wiki has ingested the Part 5 pages on [VLA-JEPA](../sources/seeed-paper-reading-vla-jepa.md), [GR00T 2](../sources/seeed-paper-reading-gr00t-2.md), [LaWAM](../sources/seeed-paper-reading-lawam.md), [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md), [Cosmos 3](../sources/seeed-paper-reading-cosmos-3.md) and [Praxis-1](../sources/seeed-paper-reading-praxis-1.md).
+
+- **Quality.** The pages are unusually careful for vendor content. They separate paper results from LeRobot reproductions, flag paper-versus-code differences, and state what each experiment does not isolate. Against the primaries already in the wiki, the Cosmos 3 and Praxis-1 pages match. The GR00T 2 page has one error (it calls Turbo a smaller transformer) and several omissions.
+- **Turnaround.** The GR00T 2 page is dated one day after NVIDIA's whitepaper.
+- **Why a hardware vendor writes these.** The series is filed under a robot kit's courses, and every page lands on a `lerobot-train` or `lerobot-eval` command. It is documentation for what to run on the arm Seeed sells.
+- They are still secondaries. The LaWAM, Fast-WAM and VLA-JEPA papers were ingested afterwards and confirmed every figure on those three pages. What the pages lose is context that changes the reading: baselines, per-task spread, and stated limitations.
+
 ## Related
 
 - [reBot Arm B601](rebot-arm-b601.md) — Seeed's own robot arm
@@ -43,6 +54,7 @@ Seeed also publishes **[`jetson-examples`](jetson-examples.md)** (Seeed-Projects
 
 ## Mentioned in
 
+- Paper Deep-Dives, Part 5: [VLA-JEPA](../sources/seeed-paper-reading-vla-jepa.md) · [GR00T 2](../sources/seeed-paper-reading-gr00t-2.md) · [LaWAM](../sources/seeed-paper-reading-lawam.md) · [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md) · [Cosmos 3](../sources/seeed-paper-reading-cosmos-3.md) · [Praxis-1](../sources/seeed-paper-reading-praxis-1.md)
 - [Make a Robot Arm Feel Weightless with NVIDIA Holoscan 5](../sources/nvidia-holoscan-5-rebot-gravity-compensation.md) — reBot B601-DM + `motorbridge` as NVIDIA's Holoscan control demo platform.
 - [Seeed Studio LeRobot LeKiwi Wiki](../sources/seeed-lekiwi-wiki.md)
 - [LeRobot Worldwide Hackathon 2025 — All Winners](../sources/lerobot-worldwide-hackathon-2025-winners.md) — sponsor.

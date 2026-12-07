@@ -3,8 +3,8 @@ title: NVIDIA GR00T
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-11-29
-sources: 67
+updated: 2026-12-06
+sources: 68
 tags: [groot, vla, nvidia, foundation-model, humanoid]
 ---
 
@@ -93,8 +93,9 @@ First measured latency numbers, from the [official TensorRT deployment docs](../
 
 ## Mentioned in
 
-> [!note] Curated list — **66** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **67** source pages link here; the ones below are those that shaped this page.
 
+- [GR00T 2 (Seeed paper deep-dive)](../sources/seeed-paper-reading-gr00t-2.md) — a secondary walkthrough. It calls Turbo a *smaller* transformer; the whitepaper says Turbo keeps the 2B transformer and changes the video VAE.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — GR00T 1.7 (3B, fine-tuned) compiled end to end: 215 ms per chunk on an Orin Nano 8 GB, 59.7 ms on Thor.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — GR00T N1.7 through LeRobot: 16-action chunks, four denoising steps, tasks capped at 32 tokens by default.
 - [GR00T N1 Paper](../sources/groot-n1-paper.md) — **primary source (N1)**

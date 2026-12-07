@@ -2,8 +2,8 @@
 title: World-action model (WAM)
 type: concept
 created: 2026-06-02
-updated: 2026-11-29
-sources: 45
+updated: 2026-12-06
+sources: 53
 tags: [world-action-model, wam, flux-3, video-action-model, frozen-backbone, world-model, vla, forward-dynamics, inverse-dynamics, policy, cosmos, dreamzero]
 ---
 
@@ -101,7 +101,7 @@ The harness has since grown. [XPolicyLab](../../entities/xpolicylab.md) lists at
 **What the report adds for the WAM thesis.**
 - Video prediction gives human footage a training target even without robot actions. Real-robot success rises from 18% to 41% with more human video, with robot data fixed.
 - With simulated data added, Turbo goes from 6.7% to 63.3% on an out-of-distribution G1 task and GR00T 1.7 reaches 40%, over 30 trials each. The authors call this suggestive (Fisher p ≈ 0.12).
-- **Human-only tasks are the cleanest WAM-vs-VLA comparison in the report** (App. B.1.5). Trained on retargeted human demonstrations plus robot play data, GR00T 2 succeeds on 10–65% of trials across three lab tasks. GR00T 1.7, a VLA pretrained on the same data, gets 0% even with 10 robot demonstrations. The proposed mechanism: video prediction learns *what changes in the scene*, which people and robots share, and play data teaches *how this robot causes it*. Conditioned on a robot frame, the model draws robot hands doing tasks only people demonstrated. The backbones also differ, and n = 20 per task.
+- **Human-only tasks are the cleanest WAM-vs-VLA comparison in the report** (App. B.1.5). Trained on retargeted human demonstrations plus robot play data, GR00T 2 succeeds on 10–65% of trials across four lab tasks (65%, 30%, 10% and 50%). GR00T 1.7, a VLA pretrained on the same data, gets 0% even with 10 robot demonstrations. The proposed mechanism: video prediction learns *what changes in the scene*, which people and robots share, and play data teaches *how this robot causes it*. Conditioned on a robot frame, the model draws robot hands doing tasks only people demonstrated. The backbones also differ, and n = 20 per task.
 - **The appearance gap closes but the camera-geometry gap doesn't** (App. E.3). Human arms and a handheld gripper in training don't block transfer to YAM. A wrist camera with the wrong field of view drops long-horizon success to 0%.
 
 **What it leaves open.** The authors say it is *"unclear whether prediction helps mainly as a training signal or also as imagination at inference time."* The higher-compression Turbo loses half its dexterous success (68.6% to 34.3%) but only 6.7 points on grippers, which suggests the visual detail required depends on the body and task. GR00T 2 also exposes a WAM API for agents, a different coupling from [AW-0](../../sources/agentic-world-action-models-aw0-paper.md), which places code inside the WAM.
@@ -118,6 +118,41 @@ The harness has since grown. [XPolicyLab](../../entities/xpolicylab.md) lists at
 
 The WAM-over-FLUX-3-Action margins (3.3 pp sim, 8 pp real) are not statistically separable at the reported sample sizes. The lead over open VLAs (π0.5 28.0%, GR00T N1.6 7.3%) is.
 
+## Training signal or inference-time imagination? (2026-12-06)
+
+GR00T 2's authors left it *"unclear whether prediction helps mainly as a training signal or also as imagination at inference time."* Three models answer by construction. With the full video WAMs they form a ladder of how much future survives to deployment.
+
+| Model | Future target in training | Future at inference | Reported cost per chunk |
+|---|---|---|---|
+| [VLA-JEPA](../../entities/vla-jepa.md) | frozen V-JEPA 2 features | **none**; encoder and predictor dropped | four Euler steps of the action head |
+| [Fast-WAM](../../entities/fast-wam.md) | Wan2.2 video latents | **none**; future tokens deleted | 190 ms (RTX 5090D V2); 486 ms and 23.7 GB (A100) |
+| [LaWAM](../../entities/lawam.md) | frozen DINOv3 features | **one subgoal feature map**, one forward pass | 187 ms and 6.0 GB (A100) |
+| GR00T 2 / [Praxis-1](../../entities/praxis-1.md) / Cosmos 3 policy | video latents | **full joint denoising** | 153 ms (GR00T 2, RTX 5090); 522 ms (Praxis-1, H100) |
+
+> [!note] Sources
+> First written from [Seeed's paper deep-dives](../../entities/seeed-studio.md); checked against the three papers the same day ([Fast-WAM](../../sources/fast-wam-paper.md), [LaWAM](../../sources/lawam-paper.md), [VLA-JEPA](../../sources/vla-jepa-paper.md)). The costs are from different hardware and are comparable only where the GPU matches.
+
+**Evidence that prediction is mainly a training signal.**
+- [Fast-WAM](../../sources/fast-wam-paper.md) holds the framework fixed and varies one thing. Removing video *generation* moves LIBERO by −0.4 to −0.9 points and RoboTwin by +0.5 to +1.2. Removing video *training* costs 4.1 and 8.0 points. Its attention mask is the mechanism: actions never read future tokens, so nothing is lost when those tokens go.
+- On Fast-WAM's real towel-folding task, dropping video co-training cuts success to 10%, while the three co-trained variants stay close together.
+- [VLA-JEPA](../../sources/vla-jepa-paper.md) gains 16.6 points on LIBERO-Plus from human video with no world model running at deployment.
+- In [LaWAM](../../sources/lawam-paper.md)'s own ablation, removing the distillation loss (3.0 points) costs more than removing the subgoal input (1.8).
+- This extends [mimic-video](../../sources/mimic-video-paper.md)'s finding above that the best policy runs with the video at pure noise.
+
+**Evidence that the future matters at inference.**
+- [Praxis-1](../../sources/runway-praxis-1-technical-report.md)'s oracle test: action error falls from 5.71 cm to 1.14 cm given the true future.
+- LaWAM's subgoal input is still worth 1.8 points on a benchmark at 96%. And a future-prediction loss whose output is *not* consumed scores **below** having no such loss (94.6 against 95.2 for distillation alone; the VLA-JEPA-style "future prediction only" row is 93.4). In that architecture prediction pays only when it is used.
+- Fast-WAM's future-generating variants do win on LIBERO, by under a point.
+- **Fast-WAM's tie is a tie of means.** Per task, imagining the future changes RoboTwin success by tens of points in both directions (Open Microwave 62 without, 3 with joint denoising; Place Mouse Pad 83 without, 96 with). Whatever imagination does, it is not nothing.
+- **In another lab's hands Fast-WAM is weak on real robots**: 6% on an eight-step table-clearing task against 28% for π0.5 and 42% for LaWAM ([LaWAM paper](../../sources/lawam-paper.md); a competitor's fine-tune, intervals overlap for the top two but not for Fast-WAM).
+
+> [!note] The wiki's reading: these are answers to different questions
+> The oracle test shows a *correct* future is highly informative. It does not show that the model's *own* imagined future adds anything, because that future is computed from the same observation and the same weights as the action. Fast-WAM's result is that, on LIBERO and RoboTwin, this computation can be folded into the shared weights. The two fit together: imagination helps to the extent it is right, and when it is wrong the policy *"faithfully executes whatever trajectory the video predicts"* ([DreamZero](../../sources/dreamzero-paper.md)).
+>
+> Where the answer could still differ is untested. Both Fast-WAM benchmarks are near ceiling, the paper has no seeds or intervals, and it omits the outer autoregressive loop that DreamZero-style WAMs use. No one has run the deletion on [RoboLab](../../entities/nvidia-robolab.md) or [RoboDojo](../../entities/robodojo.md), on tasks with several valid futures where committing to one may coordinate a long chunk, or on the uses that need the rollout itself: returning the imagined video to an agent, or scoring it to predict success.
+
+**For a small on-robot computer the practical consequence is direct.** If the training-signal reading holds, the video half of a WAM is a training cost, not a deployment cost, and a 2B-class policy with a latent or absent future (LaWAM at 2.3B and 6 GB, VLA-JEPA on a 2B VLM) is the relevant size class. Two cautions. A deleted-future policy built on a video backbone is still large: Fast-WAM runs the 5B video DiT every chunk and peaks at 23.7 GB. And LaWAM's authors say its latent actions break down when camera motion dominates, which *"limits the present formulation for humanoid or mobile robots"*. None of the three papers reports a result with a moving main camera.
+
 ## Related concepts
 
 - [World model](world-model.md) — the FD direction is exactly an action-conditioned world model.
@@ -129,12 +164,20 @@ The WAM-over-FLUX-3-Action margins (3.3 pp sim, 8 pp real) are not statistically
 
 As of mid-2026 the strongest published WAMs are generative-video / diffusion models (Cosmos 3, the Dream* line, GE-Sim2) — i.e. they live on the **pixel-prediction** side of the [generative-video vs JEPA](../../syntheses/world-models/generative-video-vs-jepa-world-models.md) split. Cosmos 3 is the first to show a WAM's policy mode reaching SOTA across **three** benchmarks — a sim benchmark (RoboLab), a real-world crowdsourced one (RoboArena), and a controlled-variation generalization suite ([MolmoSpaces](../../sources/cosmos-3-technical-report.md#molmospaces--the-third-benchmark-added-in-the-june-revision), added in the report's June revision) — the last **without benchmark-specific tuning**. That no-retuning detail is the clearest evidence that the FD+ID+policy unification pays off rather than just adding cost, since it is the cross-benchmark transfer the thesis actually predicts. Whether jointly modeling the visual consequence improves *deployment* robustness over a pure action head, at fixed compute, is not yet isolated.
 
+By December 2026 the open question had shifted from *whether* video prediction helps to *when it has to run*: Fast-WAM, VLA-JEPA and LaWAM all get the benefit with no video generated at inference (see the section above). The evidence is from near-ceiling benchmarks and tabletop setups.
+
 By November 2026 the architecture had reached a flagship product line. [GR00T 2](../../sources/gr00t-2-whitepaper.md) reports broad real-robot WAM results on NVIDIA's own evaluation, with code promised for December.
 
 ## Mentioned in
 
-> [!note] Curated list — 44 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 52 source pages link here; the ones below are those that shaped this page.
 
+- [Fast-WAM paper](../../sources/fast-wam-paper.md) — the primary for the controlled test, including the per-task spread behind the tied means.
+- [LaWAM paper](../../sources/lawam-paper.md) — the primary: 187 ms and 6 GB, the ablation separating "predict" from "predict and use", and the moving-camera limitation.
+- [Fast-WAM (Seeed paper deep-dive)](../../sources/seeed-paper-reading-fast-wam.md) — the controlled test: video co-training matters, test-time video generation barely does.
+- [LaWAM (Seeed paper deep-dive)](../../sources/seeed-paper-reading-lawam.md) — a latent subgoal in DINOv3 space instead of video; 98.6% LIBERO at 187 ms.
+- [VLA-JEPA (Seeed paper deep-dive)](../../sources/seeed-paper-reading-vla-jepa.md) — the world model as a training-time teacher only.
+- Seeed deep-dives on [GR00T 2](../../sources/seeed-paper-reading-gr00t-2.md), [Cosmos 3](../../sources/seeed-paper-reading-cosmos-3.md) and [Praxis-1](../../sources/seeed-paper-reading-praxis-1.md) — secondaries on primaries already here; the GR00T 2 one corrected this page's count of human-only lab tasks.
 - [LeRobot v0.7.0 release](../../sources/lerobot-v0-7-0-release.md) — seven world action models now ship in LeRobot, with a training stack rebuilt for 5–20B models.
 - [Introducing Embo](../../sources/embo-introducing-embo.md) — a $110M seed for a from-scratch video-and-action model trained by RL in imagination; nothing shown yet.
 - [History-Guided Video Diffusion (DFoT)](../../sources/history-guided-video-diffusion-paper.md) — sampling-time score composition (History Guidance) as a control knob for action-conditioned video models; physical-robot IL result (83%) composing memory + reactivity behaviors never co-present in training data.
