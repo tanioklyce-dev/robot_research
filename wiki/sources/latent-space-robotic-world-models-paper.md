@@ -88,6 +88,9 @@ That split is the sharpest thing in the paper: **scale buys you the parts of the
 >
 > Both papers agree on the load-bearing claim — reconstruction-aligned latents are the worst control representations, and V-JEPA is the best. They disagree on whether image-SSL encoders belong with V-JEPA or with the VAEs. Relevant to [DINO-WM](../entities/dino-wm.md), which is built on exactly that class of encoder.
 
+> [!note] A later data point on the DINO side (added 2026-12-06)
+> [LaWAM](lawam-paper.md) cites this paper and builds its whole world model in frozen **distilled DINOv3 ViT-B/16** features: a 230M latent-action-conditioned predictor whose output conditions a deployed policy (98.6% LIBERO, best of five methods on real tasks). That is evidence that an image-SSL encoder is an adequate substrate for *policy-facing* dynamics, which favours this paper's grouping over the SNU study's. It does not settle the disagreement: LaWAM never compares encoders, its auxiliary end-effector head supplies the action grounding the SNU probes found missing, and its authors report that the latent actions break down under camera motion.
+
 ## Entities mentioned
 
 - [V-JEPA 2](../entities/v-jepa-2.md) (V-JEPA 2.1) · [NVIDIA Cosmos](../entities/nvidia-cosmos.md) (as an encoder) · [OpenVLA](../entities/openvla.md) · [DINO-WM](../entities/dino-wm.md) · [DINOv2](../entities/dinov2.md) (Web-DINO lineage) · [WorldArena](../entities/worldarena.md) (metrics reused) · [Mila](../entities/mila.md)

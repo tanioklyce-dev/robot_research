@@ -7100,3 +7100,8 @@ Structure was sound: **0 broken file links, 0 orphans, 0 schema violations, all 
 - **Inconsistencies recorded inside the VLA-JEPA paper:** "consistent gains" in the abstract against a 13.2-point loss from human video on SimplerEnv Google Robot; §4.3 text against Table 2 on which method leads; "two-stage" against "single-stage"; no ablation of the JEPA objective.
 - Findings: Fast-WAM's "imagination barely matters" holds for means only; single tasks move by tens of points in both directions. LaWAM's ablation separates predicting a future from using it: an unused future loss scores below none (94.6 vs 95.2). LaWAM peaks at 6 GB against Fast-WAM's 23.7 GB. LaWAM's authors state the method is limited on mobile and humanoid robots because camera motion corrupts the latent action.
 - Open: Fast-WAM's λ and VLA-JEPA's β are not in the papers; real-robot figures in the Fast-WAM and VLA-JEPA papers exist only as plots.
+
+## [2026-12-06] recheck | arXiv 2605.06388 was already ingested
+- Asked to ingest "Reconstruction or Semantics?" (Nilaksh et al.). It has been in the wiki since 2026-08-08 as [latent-space-robotic-world-models-paper](sources/latent-space-robotic-world-models-paper.md). arXiv is still at v1 and a fresh download matches the sealed sha256, so there is no revision and no second page.
+- Corrected: the [LaWAM paper](sources/lawam-paper.md) page and the backlog, written earlier the same day, said this paper was not in the wiki. The backlog item is removed.
+- Cross-linked the two: LaWAM added to the existing page as a later data point on its DINO-versus-V-JEPA disagreement with the [SNU probe study](sources/action-relevant-latents-paper.md).

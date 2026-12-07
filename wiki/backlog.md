@@ -16,7 +16,6 @@ Deferred maintenance items and knowledge gaps surfaced during lint passes but no
 - [x] **Get the VLA-JEPA PDF into `raw/`.** *(done 2026-12-06)* The [paper page](sources/vla-jepa-paper.md) is still abstract-only; the numbers now on the entity page come from a secondary.
 - [ ] **LeRobot `main` docs for Praxis-1 and VLA-JEPA** as primaries for the integration facts (observation history, remote-runner limit, `droid_guard` 54/56).
 - [ ] **Read the VLA-JEPA and Fast-WAM repositories** for the loss weights the papers omit (VLA-JEPA β and loss norm; Fast-WAM λ).
-- [ ] **"Reconstruction or semantics? What makes a latent space useful for robotic world models"** (arXiv 2605.06388, Chandar group) — cited by LaWAM for DINO-style latents beating reconstruction latents; directly on the wiki's JEPA-vs-pixels question.
 - [ ] **LaWAM on a moving camera** — the authors' stated limitation; watch for a follow-up or an independent test on a mobile manipulator.
 - [ ] **LingBot-VA** — named by Seeed as the "future prediction for control" design and timed at 4,482 ms per chunk in LaWAM's table; no page. Also Long-WAM and Cosmos-Policy.
 - [ ] **Rest of Seeed's Paper Deep-Dives** (about 20 pages; Part 6 "Unified Evaluation & Research Summary" is the likeliest to add something).
