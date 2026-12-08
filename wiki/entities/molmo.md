@@ -3,14 +3,17 @@ title: Molmo
 type: entity
 subtype: vlm
 created: 2026-07-17
-updated: 2026-11-17
-sources: 11
-tags: [molmo, molmo2, vlm, allen-institute, ai2, pixmo, open-weights, open-data, pointing, vla-backbone]
+updated: 2026-12-07
+sources: 14
+tags: [molmo, molmo2, molmo3, vlm, allen-institute, ai2, pixmo, open-weights, open-data, pointing, vla-backbone]
 ---
 
 # Molmo
 
 **Molmo** (*Multimodal Open Language MOdel*) is a family of **[vision-language models](../concepts/learning/vla-models.md)** from the **Allen Institute for AI (Ai2)** ([Deitke et al. 2024](../sources/molmo-pixmo-paper.md)), distinguished by being **fully open** — open *weights and* open training *data* (the PixMo datasets) — rather than open-weights-but-closed-data. It is the VLM backbone under **[MolmoAct](molmoact.md)**.
+
+> [!note] Successor: [Molmo 3](molmo3.md) (2026-12-03)
+> The third generation (4B and 8B) adds a pointing head, native segmentation, depth, normals, camera FoV, 3D boxes and multi-view correspondence. It does not predict robot actions itself ([model card](../sources/molmo3-8b-model-card.md)).
 
 ## Why it matters in this wiki
 
@@ -31,6 +34,7 @@ The distillation-free data recipe pays off: the **Molmo-72B** model **tops acade
 - **Molmo-72B** — **Qwen2-72B** backbone; the flagship / top scorer.
 - Common design: **preprocessor (multi-crop) → ViT vision encoder → connector (pool + project) → decoder LLM**. Default encoder is **OpenAI CLIP ViT-L/14@336**; a 100%-open variant swaps in **MetaCLIP + OLMo**. Trained on the **PixMo** data suite.
 - **Molmo2** (Clark et al. 2026) — the next-generation VLM (4B, **SigLIP2 ViT** encoder). Its embodied-reasoning fine-tune **[Molmo2-ER](molmo2-er.md)** is the backbone of **[MolmoAct2](molmoact2.md)**, and (per the [MolmoAct2 paper](../sources/molmoact2-paper.md)) surpasses GPT-5 and Gemini-ER 1.5 on 13 embodied-reasoning benchmarks. The Molmo2 primary is not yet directly ingested.
+- **[Molmo 3](molmo3.md)** (2026-12-03) — 4B (Qwen3-4B-Instruct-2507) and 8B (Qwen3-8B), both with a SigLIP 2 so400m encoder. Replaces text-coordinate pointing with an attention-based pointing head (from MolmoPoint), adds a native segmentation head with a presence confidence, and outputs depth, surface normals, camera FoV, 3D boxes, multi-view correspondence, affordances, DoPoints and trajectories. Keeps Molmo2's general image and video scores except long video ([Ai2 blog](../sources/ai2-molmo3-blog.md); [model card](../sources/molmo3-8b-model-card.md)).
 
 ## Pointing, arrived at twice
 
@@ -46,6 +50,7 @@ In [ToyBlocks](toyblocks.md), a fine-tuned **Molmo 2** (`allenai/Molmo2-4B-tb`) 
 
 - [MolmoAct](molmoact.md) / [MolmoAct2](molmoact2.md) — the VLAs built on Molmo / Molmo2-ER; the reason this entity exists.
 - [Molmo2-ER](molmo2-er.md) — the embodied-reasoning fine-tune of Molmo2.
+- [Molmo 3](molmo3.md) — the successor generation (2026-12); spatial and 3D grounding; not an action model.
 - [VLA models](../concepts/learning/vla-models.md) — Molmo is a VLM backbone in the VLA taxonomy.
 - [PaliGemma](paligemma.md) / [Gemma3](gemma3.md) / [SmolVLM-2](smolvlm.md) / [Eagle](eagle-vlm.md) — the other VLA VLM backbones tracked in the wiki.
 
@@ -63,3 +68,4 @@ In [ToyBlocks](toyblocks.md), a fine-tuned **Molmo 2** (`allenai/Molmo2-4B-tb`) 
 - [MolmoAct paper](../sources/molmoact-paper.md) — Molmo's VLM pointing generates the visual-trace annotations (box-based detectors collapse to box centers); the ARM line is the robotics application of the Molmo recipe.
 - [Robostral Navigate paper](../sources/robostral-navigate-paper.md) — pointing as a navigation action; Molmo2 masking inspired its prefix-tree training.
 - [ToyBlocks (Ai2 blog)](../sources/ai2-toyblocks-blog.md) — Molmo 2 as the pointing high-level planner over ManiFlow.
+- [Molmo 3 (Ai2 blog)](../sources/ai2-molmo3-blog.md), [Molmo3-8B model card](../sources/molmo3-8b-model-card.md), [Molmo3 tech report](../sources/molmo3-tech-report.md) — the third generation; pointing moves from text coordinates to a pointing head.

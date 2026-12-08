@@ -3,8 +3,8 @@ title: MolmoAct2
 type: entity
 subtype: model
 created: 2026-07-25
-updated: 2026-12-06
-sources: 13
+updated: 2026-12-07
+sources: 14
 tags: [molmoact2, molmoact, vla, vision-language-action, flow-matching, per-layer-kv-conditioning, adaptive-depth, fast-tokenizer, hybrid-action-head, allen-institute, molmo, real-world-deployment, open-source, open-data]
 ---
 
@@ -91,6 +91,7 @@ From the [GitHub repo](../sources/molmoact2-github-repo.md) and the [SO-100/101 
 
 - [MolmoAct](molmoact.md) — the discrete-token predecessor; MolmoAct2 keeps the "reason in space" framing but adds a continuous expert and adaptive depth.
 - [Molmo2-ER](molmo2-er.md) — the embodied-reasoning VLM backbone.
+- [Molmo 3](molmo3.md) — Ai2's next VLM generation (2026-12-03). MolmoAct2 uses the Molmo2-ER backbone (called `MolmoER` in the arXiv abstract; see the [paper page](../sources/molmoact2-paper.md)), not Molmo 3. The [Molmo3 tech report](../sources/molmo3-tech-report.md) tests Molmo3-4B as a policy backbone with OFT and π0-style action heads, but no MolmoAct built on Molmo 3 has been announced as of 2026-12-07.
 - [π0.5 / π0.6](pi-zero-6.md), [π0](pi-zero.md) — the main [Physical Intelligence](physical-intelligence.md) baselines it targets and beats.
 - [Knowledge insulation](../concepts/learning/knowledge-insulation.md) / [FAST](fast-action-tokenization.md) — the PI training-recipe ingredients MolmoAct2 adopts and open-sources.
 - [Per-layer KV conditioning](../concepts/learning/per-layer-kv-conditioning.md) / [adaptive depth reasoning](../concepts/learning/adaptive-depth-reasoning.md) — its two architectural contributions.
@@ -111,4 +112,5 @@ From the [GitHub repo](../sources/molmoact2-github-repo.md) and the [SO-100/101 
 - [MolmoAct2-SO100_101 model card](../sources/molmoact2-so100-101-model-card.md) — the SO-100/101 checkpoint; 5B params, ~16 GB bf16, absolute joint-pose control.
 - [MolmoAct2 GitHub repo](../sources/molmoact2-github-repo.md) — full checkpoint family, LeRobot-native training, FastAPI deployment servers, ManiSkill sim eval.
 - [ToyBlocks (Ai2 blog)](../sources/ai2-toyblocks-blog.md) — poor spatial extrapolation, per Ai2's own testbed.
+- [Molmo3 tech report](../sources/molmo3-tech-report.md) — cites MolmoAct2 in related work as a VLA that attaches a flow-matching action module; MolmoAct2 is not in its backbone comparison.
 - [RoboDojo paper](../sources/robodojo-paper.md) — 0.38% average on the RoboDojo sim leaderboard, against 97.2 on LIBERO.

@@ -3,8 +3,8 @@ title: RoboTwin 2.0
 type: entity
 subtype: benchmark
 created: 2026-08-04
-updated: 2026-12-06
-sources: 17
+updated: 2026-12-07
+sources: 19
 tags: [robotwin, benchmark, bimanual, manipulation, domain-randomization, data-generation, simulation, robotwin-od, mllm-code-generation, embodiment-aware-grasping, sim-to-real]
 ---
 
@@ -133,6 +133,7 @@ The same team (Tianxing Chen et al.) released [RoboDojo](robodojo.md) in July 20
 
 ## Mentioned in (additional)
 
+- [Molmo3 tech report](../sources/molmo3-tech-report.md) and [Molmo 3 blog](../sources/ai2-molmo3-blog.md) — VLM-backbone comparison with a fixed OFT head: RoboTwin 2.0 Hard 28.7% (Molmo3-4B) vs 16.3% (Qwen3.5-4B) and 9.3% (Qwen3-VL-4B); Easy 78.9 / 78.2 / 74.7. One seed per backbone.
 - [Fast-WAM paper](../sources/fast-wam-paper.md) and [LaWAM paper](../sources/lawam-paper.md) — full 50-task tables for both, with Fast-WAM's three variants; per-task differences of tens of points behind near-identical means.
 - Seeed deep-dives on [LaWAM](../sources/seeed-paper-reading-lawam.md) and [Fast-WAM](../sources/seeed-paper-reading-fast-wam.md) — RoboTwin 2.0: LaWAM 92.64% clean / 89.80% randomized, Fast-WAM 91.98% / 90.52%; removing video co-training from Fast-WAM costs 8.0 points (83.8%).
 - [WorldArena paper](../sources/worldarena-paper.md) · [WorldArena 2.0 paper](../sources/worldarena-2-paper.md)

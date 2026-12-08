@@ -3,8 +3,8 @@ title: SigLIP 2
 type: entity
 subtype: model
 created: 2026-08-26
-updated: 2026-08-26
-sources: 5
+updated: 2026-12-07
+sources: 6
 tags: [siglip-2, vision-encoder, vlm-backbone, language-supervised, action-relevance, frozen-encoder, groot, molmo]
 ---
 
@@ -62,6 +62,7 @@ One indirect datapoint: [Web-DINO matches SigLIP and SigLIP 2 on VQA while seein
 
 ## Mentioned in
 
+- [Molmo3-8B model card](../sources/molmo3-8b-model-card.md) — both [Molmo 3](molmo3.md) sizes initialize the vision encoder from SigLIP 2 so400m (patch14-384).
 - [Are Video World Model Latents Action-Relevant?](../sources/action-relevant-latents-paper.md) — 0.17 action R², negative rotation.
 - [Reconstruction or Semantics?](../sources/latent-space-robotic-world-models-paper.md) — best generated-latent success-classifier accuracy.
 - [Patch Policy paper](../sources/patch-policy-paper.md) — weakest of five frozen policy backbones.

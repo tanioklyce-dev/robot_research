@@ -3,8 +3,8 @@ title: MolmoAct
 type: entity
 subtype: model
 created: 2026-07-17
-updated: 2026-08-03
-sources: 8
+updated: 2026-12-07
+sources: 9
 tags: [molmoact, vla, vision-language-action, discrete-tokens, spatial-reasoning, depth-tokens, allen-institute, molmo, baseline]
 ---
 
@@ -34,6 +34,7 @@ Per the [MolmoAct2 paper](../sources/molmoact2-paper.md) §5, MolmoAct's spatial
 
 - [MolmoAct2](molmoact2.md) — the ingested successor; hybrid continuous action head + adaptive depth reasoning.
 - [Molmo](molmo.md) — the Allen Institute open VLM backbone MolmoAct is built on ([Molmo2-ER](molmo2-er.md) is MolmoAct2's).
+- [Molmo 3](molmo3.md) — the 2026-12 Molmo generation; Ai2 reports it as a VLA backbone in a controlled study ([Molmo3 tech report](../sources/molmo3-tech-report.md)), but it is not a MolmoAct release and no MolmoAct built on it has been announced as of 2026-12-07.
 - [VLA-0](vla-0.md) — the action-as-text VLA that surpasses MolmoAct on LIBERO without any action pretraining.
 - [OpenVLA](openvla.md) — the other open-weights discrete-token VLA baseline.
 - [Adaptive depth reasoning](../concepts/learning/adaptive-depth-reasoning.md) — the successor's fix for MolmoAct's full-grid depth step.
@@ -64,3 +65,4 @@ The variable is deference calibration — how often the supervisor copies MolmoA
 - [VLA-0 paper](../sources/vla-0-paper.md) — MolmoAct as a discrete-token, action-pretrained LIBERO baseline.
 - [MolmoAct2 paper (Fang, Duan et al. 2026)](../sources/molmoact2-paper.md) — describes MolmoAct as its predecessor (depth-token reasoning, LIBERO number).
 - [MolmoAct paper](../sources/molmoact-paper.md) — the primary source, ingested 2026-08-03.
+- [Molmo3 tech report](../sources/molmo3-tech-report.md) — the Molmo 3 backbone study; not a MolmoAct release.

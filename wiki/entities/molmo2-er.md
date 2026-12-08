@@ -3,8 +3,8 @@ title: Molmo2-ER
 type: entity
 subtype: model
 created: 2026-07-25
-updated: 2026-09-11
-sources: 5
+updated: 2026-12-07
+sources: 6
 tags: [molmo2-er, molmo2, molmo, vlm, embodied-reasoning, spatial-reasoning, pointing, vla-backbone, allen-institute, open-source, open-data, specialize-then-rehearse]
 ---
 
@@ -48,6 +48,7 @@ Rather than re-run Molmo2's full multimodal training, it builds on the released 
 
 - [MolmoAct2](molmoact2.md) — the VLA built on Molmo2-ER; the reason this entity exists.
 - [Molmo](molmo.md) — the VLM lineage; Molmo2 is the base Molmo2-ER fine-tunes from.
+- [Molmo 3](molmo3.md) — the next Molmo generation (2026-12-03), a general VLM reporting on a similar embodied and spatial benchmark basket. Its report's "Molmo3-ER" is a training-data group, not a successor to this model ([Molmo3 tech report](../sources/molmo3-tech-report.md)). The Molmo 3 sources do not compare against Molmo2-ER.
 - [VLA models](../concepts/learning/vla-models.md) — VLM-backbone taxonomy.
 - [Chain-of-thought](../concepts/learning/chain-of-thought.md) — pointing / spatial CoT as the bridge from language to action.
 
@@ -62,4 +63,5 @@ Rather than re-run Molmo2's full multimodal training, it builds on the released 
 - [CaP-X paper](../sources/cap-x-paper.md) — Molmo 2 is one of CaP-Gym's perception primitives, providing open-vocabulary pointing alongside SAM3.
 - [MolmoAct2-SO100_101 model card](../sources/molmoact2-so100-101-model-card.md) — restates the architecture independently of the paper: a flow-matching continuous action expert "conditions on the VLM key-value cache through a per-layer connection" on top of Molmo2-ER.
 - [MolmoAct2 GitHub repo](../sources/molmoact2-github-repo.md) — Molmo2-ER is released as a standalone base checkpoint.
+- [Molmo3 tech report](../sources/molmo3-tech-report.md) — names a stage-2 data group "Molmo3-ER" (3.90M embodied examples); not this model.
 - [UnifoLM-WLA-1.0 project page](../sources/unifolm-wla-1-project-page.md) — third-party 8-column comparison against UnifoLM-ER-1-4B; Molmo2-ER's VSI-Bench lead is the standout.

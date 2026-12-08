@@ -3,8 +3,8 @@ title: Ai2 (Allen Institute for AI)
 type: entity
 subtype: research-lab
 created: 2026-07-24
-updated: 2026-11-29
-sources: 17
+updated: 2026-12-07
+sources: 20
 tags: [ai2, allen-institute, research-lab, open-source, open-data, seattle, nonprofit, robotics, vla, ai-for-science, ai-for-the-planet, asta, olmoearth]
 ---
 
@@ -39,6 +39,10 @@ means; these are the ends:
 ## RoboTrack (2026-11-23)
 
 [RoboTrack](robotrack.md) is a point-tracking benchmark (307 real videos, 2,522 human-verified tracks), a synthetic training set of 15 million tracks generated in MolmoSpaces, and two fine-tuned trackers ([Ai2 blog](../sources/ai2-robotrack-blog.md)). Leading trackers score 3.0–6.6 AJ lower on it than on RoboTAP; the synthetic data recovers 0.8–2.1. In a pipetting test learned from one demonstration, point tracking completed 17 of 20 trials against 8 for object masks and 5 for optical flow.
+
+## Molmo 3 (2026-12-03)
+
+[Molmo 3](molmo3.md), 4B and 8B, is a VLM with open weights, data and code for spatial and 3D grounding: a pointing head, native segmentation, depth, normals, camera FoV, 3D boxes and multi-view correspondence, plus 11 new datasets and 11 new benchmarks ([Ai2 blog](../sources/ai2-molmo3-blog.md)). The blog calls it the last of four *Beyond the Model* releases. The weights are Apache 2.0, but some training data is restricted to non-commercial research. The card says the model does not predict robot actions directly ([model card](../sources/molmo3-8b-model-card.md)).
 
 ## What Ai2 has built (as tracked here)
 
@@ -76,6 +80,7 @@ counterweight to the closed frontier labs the wiki otherwise tracks.
 - [OLMo](olmo.md) / [OLMoE](olmoe.md) — the open LLMs.
 - [Dolma](dolma.md) — the open pretraining corpus.
 - [Molmo](molmo.md) / [Molmo2-ER](molmo2-er.md) — the open VLMs (backbones of MolmoAct / MolmoAct2).
+- [Molmo 3](molmo3.md) — the 2026-12 spatial and 3D grounding VLM.
 - [MolmoAct](molmoact.md) / [MolmoAct2](molmoact2.md) — Ai2's open action-reasoning VLAs (Embodied AI pillar).
 - [Asta](asta.md) — the AI-for-Science agentic ecosystem.
 - [OlmoEarth](olmoearth.md) — the AI-for-the-Planet earth-observation foundation model.
@@ -95,4 +100,5 @@ counterweight to the closed frontier labs the wiki otherwise tracks.
 - [MolmoAct2-SO100_101 model card](../sources/molmoact2-so100-101-model-card.md) — the low-cost-arm checkpoint.
 - [MolmoAct paper](../sources/molmoact-paper.md) — the v1 primary; ARM three-stage reasoning, Franka-only hardware, the 10,689-trajectory MolmoAct Dataset.
 - [ToyBlocks (Ai2 blog)](../sources/ai2-toyblocks-blog.md) — the first FoundationWorld.
+- [Molmo 3 (Ai2 blog)](../sources/ai2-molmo3-blog.md), [Molmo3-8B model card](../sources/molmo3-8b-model-card.md), [Molmo3 tech report](../sources/molmo3-tech-report.md) — the 2026-12-03 VLM release.
 - [allenai/agentic_robotics](../sources/allenai-agentic-robotics-github.md) — the MCP agent harness and LEAP behind ToyBlocks's frontier-agent studies.
