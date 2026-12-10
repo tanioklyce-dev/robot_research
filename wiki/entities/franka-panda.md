@@ -3,8 +3,8 @@ title: Franka Panda
 type: entity
 subtype: robot
 created: 2026-05-07
-updated: 2026-11-17
-sources: 61
+updated: 2026-12-10
+sources: 62
 tags: [franka, panda, robot-arm, manipulator, 7-dof, manipulation-platform]
 ---
 
@@ -92,3 +92,4 @@ The consequence is that **the field's tooling is tuned on the platform that need
 - [DreamZero paper](../sources/dreamzero-paper.md) — DROID-Franka as the second embodiment for a 14B WAM.
 - [ToyBlocks (Ai2 blog)](../sources/ai2-toyblocks-blog.md) — explicitly **FR3** (Robotiq gripper, ZED + ZED Mini): zero-shot sim-to-real target; ManiFlow skills 80.0% sim vs 81.1% real.
 - [RoboDojo — IsaacLabArena branch](../sources/robodojo-isaaclabarena-branch.md) — a scripted *support* Franka beside the ARX X5 in some tasks.
+- [FlowDPG](../sources/flowdpg-paper.md) — two Frankas for dual-arm AirPods assembly (8 stages, millimetre insertion), GELLO teleop demonstrations; critic-gradient RL takes end-to-end success 64% → 92%.

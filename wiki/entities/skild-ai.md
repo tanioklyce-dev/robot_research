@@ -3,8 +3,8 @@ title: Skild AI
 type: entity
 subtype: company
 created: 2026-08-29
-updated: 2026-09-29
-sources: 9
+updated: 2026-12-10
+sources: 10
 tags: [skild-ai, s1, robot-foundation-model, in-context-learning, cmu, pittsburgh, physical-ai, omni-bodied, vendor-source]
 ---
 
@@ -89,6 +89,7 @@ Named alongside [Figure](figure.md) and Gecko Robotics as *"building with [OpenS
 - [Introducing S1: In-Context Learning for Robotics](../sources/skild-s1-blog.md) — the flagship manipulation model.
 - [LocoFormer: Generalist Locomotion via Long-context Adaptation](../sources/locoformer-paper.md) — CoRL 2025; the company's locomotion line and its strongest published evidence.
 - [NVIDIA Launches Open Agent Safety Platform (Newsroom)](../sources/nvidia-newsroom-open-agent-safety-platform.md) — named as an OpenShell robotics adopter.
+- [FlowDPG](../sources/flowdpg-paper.md) — CoRL 2026; Skild AI first affiliation, equal advising Shikhar Bahl and Deepak Pathak. Critic-gradient RL on a flow-matching policy; real dual-arm Franka assembly 64% → 92%. A published paper with trial counts and baselines, unlike S1.
 
 ## Open questions / TBD
 
@@ -97,5 +98,5 @@ Named alongside [Figure](figure.md) and Gecko Robotics as *"building with [OpenS
 - ~~LocoFormer uningested~~ — **ingested 2026-08-29** ([LocoFormer](../sources/locoformer-paper.md)). It carries the cross-embodiment evidence, for locomotion. **RMA** (Kumar, Fu, Pathak, Malik 2021), the predecessor LocoFormer argues against, is now the highest-value uningested source in this line.
 - ~~Founders have no entity pages~~ — filed 2026-08-29: [Deepak Pathak](deepak-pathak.md), [Abhinav Gupta](abhinav-gupta.md).
 - **A misattributed citation.** The S1 post cites [FACTR 2](../sources/factr-2-paper.md) (Pathak is its last author) for the claim that from-scratch policies with dense post-training data match post-trained foundation models; the paper makes no such comparison. Small, but it is the company's own CEO's paper, cited for something it does not say.
-- **Is there a paper?** S1 is a blog post. Whether a technical report follows determines whether any of this becomes citable.
+- **Is there a paper?** S1 is a blog post. Whether a technical report follows determines whether any of this becomes citable. (2026-12-10: Skild researchers published [FlowDPG](../sources/flowdpg-paper.md) at CoRL 2026, an RL fine-tuning method with trial counts and baselines; it is not a report on S1.)
 - **Revenue composition.** ~$30M from what, sold to whom, on what contract terms — unknown.

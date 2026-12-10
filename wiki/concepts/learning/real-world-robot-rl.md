@@ -2,8 +2,8 @@
 title: Real-world robotic reinforcement learning
 type: concept
 created: 2026-07-05
-updated: 2026-11-29
-sources: 34
+updated: 2026-12-10
+sources: 35
 tags: [reinforcement-learning, real-world-rl, manipulation, human-in-the-loop, off-policy-rl, sample-efficiency]
 ---
 
@@ -138,3 +138,4 @@ Real-world RL for manipulation went from "considered infeasible" to **100% succe
 - [Robot Self-Improvement via Human-Video Dynamics Models](../../sources/robot-self-improvement-human-video-dynamics-paper.md) — advantage-conditioned extraction (CFGRL / RECAP form) with no online human corrections; the gain over RECAP-without-interventions on π0.5 is +20 points and comes entirely from repairing failed states rather than down-weighting them.
 - [Physical Atari paper](../../sources/physical-atari-paper.md) — long unattended learning on cheap hardware; policies differ between identical robots.
 - [NVIDIA — The Machines that Make the Machines (GB300)](../../sources/nvidia-r2d2-gb300-tester-tray-assembly-blog.md) — SPARR: sim RL base policy plus a real-world force-torque residual.
+- [FlowDPG paper](../../sources/flowdpg-paper.md) — offline-to-online critic-gradient RL on a flow-matching policy, real dual-arm Franka (AirPods, 64% → 92%) and YAM (eggs, rubric 64.2% → 85.8% offline); dense stage-aware learned reward; terminal-only reward falls below BC.

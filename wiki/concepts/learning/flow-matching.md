@@ -2,8 +2,8 @@
 title: Flow matching
 type: concept
 created: 2026-05-25
-updated: 2026-11-14
-sources: 34
+updated: 2026-12-10
+sources: 35
 tags: [flow-matching, generative-model, ode, continuous-actions, vla, action-head, pi-zero, smolvla, molmoact2, dit, lipman, esser, xvla]
 ---
 
@@ -75,6 +75,9 @@ See [reward post-training of diffusion and flow models](reward-post-training-dif
 > [!note] The caveat above now has a counterexample (2026-09-07)
 > [Larchenko's LeHome solution](../../sources/larchenko-lehome-part1-rl-for-vlas.md) RL-post-trains a π0.5 flow-matching head against a task reward (full-fold success) in simulation, on one H200 — and does it **without a gradient estimator at all**. Because the head is a sampler, he changes *what it samples from*: AWR reweights the training distribution by `exp(A)`, RECAP conditions on an advantage indicator, and the flow loss is otherwise untouched. The identity above is not needed. See [RL for flow-matching VLAs](rl-for-flow-matching-vlas.md). The non-differentiable-reward blocker stands; it is routed around, not solved.
 
+> [!note] And a second route, through the gradient (2026-12-10)
+> [FlowDPG](../../sources/flowdpg-paper.md) uses the clean-action identity above as the **query point for a learned critic**: `∇_a Q` is taken at the one-step estimate, normalised, added to it, and distilled back into `v_θ` by L2 regression — a DDPG-style update with no back-propagation through the ODE. Real-robot dual-arm assembly 64% → 92% end-to-end. It also argues for keeping the multi-step head: one-step actors re-sampled at each chunk boundary make transitions jerky. See [RL for flow-matching VLAs](rl-for-flow-matching-vlas.md).
+
 ## Related lineage (not yet ingested as primary sources)
 
 - **Lipman et al. 2022** — "Flow Matching for Generative Modeling" (arXiv 2210.02747). The foundational flow-matching paper. Referenced as `[102]` in π0.7.
@@ -122,6 +125,7 @@ See [reward post-training of diffusion and flow models](reward-post-training-dif
 - [Learning to Fold — tech report](../../sources/larchenko-learning-to-fold-tech-report.md) — the inference contract of a flow-matching VLA as run in a competition: 10 Euler steps, correlated initial noise from the empirical action covariance, **noise temperature 0.7–0.9**, soft inpainting at chunk boundaries active only in the high-noise part of the flow, **CFG on an advantage token at scale 7–9**, best-of-N from a shared prefix — all seven knobs bandit-tuned per task variant.
 - [Robot Self-Improvement via Human-Video Dynamics Models](../../sources/robot-self-improvement-human-video-dynamics-paper.md) — velocity-field *composition* (current context + w·(reference − current), w ~ U(0.1, 1)) as a way to generate candidate corrections that stay anchored to the current scene; x-prediction parameterisation.
 - [FACTR 2](../../sources/factr-2-paper.md) — a flow-matching DiT policy (chunk 30, DINOv3-Base vision, Beta(1, 1.5) time sampling, 10 Euler steps) as the main policy class, with ACT as the replication; gains from phase up-sampling hold for both.
+- [FlowDPG paper](../../sources/flowdpg-paper.md) — DDPG-style RL on a flow-matching policy via the one-step clean-action estimate; no ODE back-propagation; inference unchanged.
 
 ## Open questions
 
