@@ -7168,3 +7168,11 @@ Structure was sound: **0 broken file links, 0 orphans, 0 schema violations, all 
 - Updated [Flow matching](concepts/learning/flow-matching.md) (the clean-action identity as the critic's query point), [Real-world robot RL](concepts/learning/real-world-robot-rl.md), [Skild AI](entities/skild-ai.md) (a published Skild paper, not about S1), [Deepak Pathak](entities/deepak-pathak.md), [Franka Panda](entities/franka-panda.md), [YAM](entities/yam.md), index.
 - Not reported by the paper: number of demonstrations, visual backbone, model size, compute. Table 1's single round of 25 cases does not separate methods under Clopper-Pearson intervals (23/25 vs BC 16/25 overlap).
 - Open: QAM and EDP primaries un-ingested; whether the gain holds with a weaker progress model; scaling to VLA-size policies.
+
+## [2026-12-10] ingest | Carbonhand home trial (Kottink et al., PLOS ONE 2024)
+- Fetched for an assistive-device project. Open-access paper captured as text from the PubMed Central full-text XML (figures and reference list not captured; author list taken from the PubMed Central record). Raw: `raw/2026-12-10-kottink-carbonhand-home-use-therapy-effect.md`. New source page: [Kottink et al.](sources/kottink-carbonhand-home-use-therapy-effect.md), drafted by a reading agent told to cite a table or section for every number; the force and weight figures were spot-checked against the capture.
+- New entity: [Carbonhand](entities/carbonhand.md). Updated [Assistive robotics](concepts/robotics/assistive-robotics.md) (wearable devices), index, backlog.
+- Findings: tendon-driven, three fingers, up to 20 N each, about 700 g with a waist unit, flexion only. The trial (63 people, six weeks, uncontrolled, sponsored by the maker) measured the bare hand: grip +1.9 kg, which the authors call below clinical relevance. No measurement with the glove on, no usability data, no battery life.
+- Source inconsistencies recorded on the page: JTHFT p-value (abstract vs Table 2), dominant-hand share, centre count.
+- Scope note: the same session researched hand weakness in a specific neuromuscular disease, passive gripping aids and cardiac-implant constraints. Those are outside this wiki's focus on robots and physical AI and were filed in a separate project wiki.
+

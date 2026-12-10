@@ -2,13 +2,17 @@
 title: Wiki Backlog — deferred lint items & knowledge gaps
 type: meta
 created: 2026-07-04
-updated: 2026-12-06
+updated: 2026-12-10
 tags: [backlog, lint, todo, knowledge-gaps]
 ---
 
 # Wiki Backlog
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
+
+## [2026-12-10] From the Carbonhand ingest
+- [ ] **A Bioservo specification primary** for [Carbonhand](entities/carbonhand.md) (battery life, glove mass, price), and any study that measures grip or task performance with the glove on.
+- [ ] **Other powered soft gloves** for comparison (the Harvard soft robotic glove, NeoMano): no source yet.
 
 ## [2026-12-06] From the controlled-identifiability ingest
 - [ ] **Measure conditional action excitation on a real dataset.** Estimate `E[Cov(a | state)]` for a teleoperated set (LIBERO, a DROID slice, a community SO-101 set) and for a play or random-policy set, and compare the smallest eigenvalues. No training needed; a nearest-neighbour or small-regressor residual is enough. The [controlled-identifiability paper](sources/identifiability-controlled-world-models-paper.md) predicts demonstrations are close to degenerate.

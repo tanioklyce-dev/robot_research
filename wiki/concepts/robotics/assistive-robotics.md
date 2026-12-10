@@ -2,8 +2,8 @@
 title: Assistive Robotics
 type: concept
 created: 2026-05-09
-updated: 2026-11-29
-sources: 62
+updated: 2026-12-10
+sources: 63
 tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot, accessibility]
 ---
 
@@ -18,6 +18,7 @@ tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot
 
 ### Wearable assistive devices
 - **RELab tenoexo** (ETH Zurich) — robotic hand orthosis; <150g hand module; 5N per finger; immediate functional benefit in spinal cord injury adults and children ([RELab tenoexo](../../sources/relab-ethz-tenoexo.md)). Parallel to soft robotics / exoskeleton work at Virginia Tech ([Assistive Robotics Lab](../../sources/virginia-tech-assistive-robotics-lab.md)).
+- **[Carbonhand](../../entities/carbonhand.md)** (Bioservo) — a commercial tendon-driven soft glove, up to 20 N per finger on three fingers, about 700 g with a waist-worn unit. Like the tenoexo it keeps motors off the hand and assists closing only. A six-week home trial in 63 people found a 1.9 kg gain in bare-hand grip and reported nothing measured with the glove on ([Kottink et al.](../../sources/kottink-carbonhand-home-use-therapy-effect.md)).
 
 ### Social and educational assistive robots
 - **Furhat**, **Social Robot Haru**, **QT Robot**, **Buddy** — robots supporting older adults' social connection, children's educational tasks, and emotional wellbeing ([ITU AI for Good, 2023](../../sources/itu-aiforgood-assistive-robots.md)).

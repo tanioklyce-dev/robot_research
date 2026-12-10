@@ -1288,6 +1288,10 @@ The nine-paper arc behind [code as policy](concepts/agents/code-as-policy.md), i
 - [allenai/Molmo3-8B model card](sources/molmo3-8b-model-card.md) — the deployment primary: Qwen3-8B / Qwen3-4B-Instruct-2507 + SigLIP 2 so400m; weights Apache 2.0, some training data non-commercial; `trust_remote_code`, `transformers>=5.2`, vLLM plugin; 16 GB (4B) / 24 GB (8B) GPU; out of scope: *"does not support predicting robotic actions directly."* CrossPoint and 2D MVP-Eval figures differ from the blog. (2026-12-02)
 - [Molmo3 tech report](sources/molmo3-tech-report.md) — 94 pp, read in part. Same OFT head on Molmo3-4B vs Qwen3-VL-4B vs Qwen3.5-4B (one seed); π0-style head; Molmo3Bot-Img on DROID. Contains both CrossPoint CPt figures (87.9 in Table 3, 90.1 in Table 36). (2026-12-03)
 
+### Carbonhand: a powered grip-assist glove, tried at home (ingested 2026-12-10)
+
+- [Therapy effect on hand function after home use of a soft-robotic glove](sources/kottink-carbonhand-home-use-therapy-effect.md) — Kottink et al., the iHand trial of [Carbonhand](entities/carbonhand.md): 63 people with weak grip, six weeks at home, no control group. Bare-hand grip +1.9 kg, below clinical relevance; **nothing measured with the glove on**; water and heat need an over-glove. (2024-07-11)
+
 ## Entities
 
 ### Companies
@@ -1530,6 +1534,7 @@ The nine-paper arc behind [code as policy](concepts/agents/code-as-policy.md), i
 - [AgileX Piper](entities/agilex-piper.md) — 6-DoF lightweight research arm; the real-world evaluation platform in [TurboVLA](entities/turbovla.md) (wrist + third-person RealSense D435, 65 demos/task), and the "low-cost robot" in [GraspGen-X](sources/graspgenx-paper.md) (100%/10 trials — but 2 objects with **known meshes** and complete point clouds). Now the wiki's most-measured affordable arm for grasping, from two directions that never meet: [RoboTwin](entities/robotwin.md)'s problem is **arm** DoF, GraspGen-X's is **gripper** morphology. Price/payload/reach undocumented here. (13 sources)
 - [Franka Panda](entities/franka-panda.md) — 7-DOF research-grade arm; default tabletop manipulator across DROID, V-JEPA 2, JEPA-WMs, RUM, Diffusion Policy, UMI, Huh-et-al-accessibility, Anthropic's robotics eval. (61 sources)
 - [Kinova Jaco](entities/kinova-jaco.md) — commercial wheelchair-mounted assistive arm (2010, ~$35k, medical device, insurance-reimbursed in DE/NL); 90 cm reach, 1.6 kg payload, Cartesian control via wheelchair drive controls; research editions carry the Nanavati feeding work. (5 sources)
+- [Carbonhand](entities/carbonhand.md) — Bioservo's powered soft glove: three waist-worn motors pull tendons on thumb, middle and ring finger, up to 20 N each, proportional to fingertip pressure; about 700 g; flexion only. (1 source)
 - [xArm 7](entities/xarm-7.md) — UFactory commercial 7-DOF arm; secondary tabletop manipulator; RUM cross-embodiment transfer target (~10pt drop vs Stretch). (7 sources) _stub_
 - [Sharpa Wave hand](entities/sharpa-wave.md) — 22-DoF anthropomorphic dexterous hand; primary post-training target on Galaxea R1Pro in [EgoScale](sources/egoscale-paper.md). Joint-space control. (6 sources) _stub_
 - [TurtleBot](entities/turtlebot.md) — canonical educational ROS mobile robot (4 generations); TurtleBot 4 in education, TurtleBot 2i used in DRAGON 2024 assistive navigation; Rosetta ships `turtlebot3.yaml` as the reference mobile-base contract. (6 sources)
