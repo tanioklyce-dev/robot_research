@@ -1298,6 +1298,18 @@ The nine-paper arc behind [code as policy](concepts/agents/code-as-policy.md), i
 - [Myoelectric Arm Orthosis Assists Functional Activities](sources/chang-myopro-3-month-home-use.md) — Chang et al.: 18 stroke survivors at home for three months, tasks done with and without the device. Far more steps completed with it on. **Maker-funded, no control group, unvalidated tasks.** (2023-07-13)
 - [Myoelectric wearable orthoses in spinal cord injury: a pilot](sources/androwis-myopro-sci-pilot-rct.md) — Androwis et al.: ten people, three arms, six weeks. Bare-hand grip up about 28% from baseline in the device groups, but **no significant difference from conventional therapy on the trained arm**. Defense-funded. (2025-12-02)
 
+### Powered arm braces and gloves: backlog round (ingested 2026-12-10)
+
+- [Efficacy of myoelectric bracing in moderately impaired stroke survivors](sources/page-myoelectric-bracing-stroke-rct.md) — Page et al.: elbow-only Myomo brace, three arms, 31 analysed. About +2.4 to +2.8 Fugl-Meyer points in every arm, p = 0.83. **The abstract's "equivalent efficacy" has no equivalence test behind it.** (2020-02-07)
+- [Use of myoelectric orthosis after stroke or TBI: a systematic review](sources/richards-myoelectric-orthosis-systematic-review.md) — Richards et al., **abstract only**: ten studies; compensatory use positive, restorative use mixed. (2025-09-22)
+- [MyoPro in chronic stroke: a case series](sources/mccabe-myopro-chronic-stroke-case-series.md) — McCabe et al.: Motion G; no torque, weight or battery figures.
+- [MyoPro elbow usability](sources/hoppe-ludwig-myopro-elbow-usability.md) — Hoppe-Ludwig et al.: older models, about 2.75 lb, 7 N·m, lift 2 to 2.5 kg; with-device advantage in one of four elbow conditions.
+- [Fabric soft robotic glove in spinal cord injury](sources/cappello-fabric-soft-robotic-glove-sci.md) — Cappello et al.: 77 g glove, 5 kg box, 15 N grasp; hand-function score 54% to 87% with the glove in nine people.
+- [Soft robotic glove for assistance and rehabilitation](sources/polygerinos-soft-robotic-glove-assistance-rehab.md) — Polygerinos et al.: 285 g glove, 3.3 kg belt pack, about 3.8 h battery, about 8 N at the actuator tip; healthy-subject demonstrations.
+- [ironHand feasibility as an assistive glove](sources/radder-ironhand-feasibility-assistive-function.md) — Radder et al.: 28 older adults; **every task slower with the glove** than without.
+- [Bioservo Carbonhand manuals and product page](sources/bioservo-carbonhand-manual-and-product-page.md) — battery about 8 hours, 1,060 g with carry case, IP22, lock assist, **magnets in the back-carry straps**; no price.
+- [NeoMano reseller listing and Neofect blog](sources/neomano-reseller-listing-and-neofect-blog.md) — button-operated two-finger glove; figures from a reseller, which says it is discontinued.
+
 ## Entities
 
 ### Companies
@@ -1540,8 +1552,8 @@ The nine-paper arc behind [code as policy](concepts/agents/code-as-policy.md), i
 - [AgileX Piper](entities/agilex-piper.md) — 6-DoF lightweight research arm; the real-world evaluation platform in [TurboVLA](entities/turbovla.md) (wrist + third-person RealSense D435, 65 demos/task), and the "low-cost robot" in [GraspGen-X](sources/graspgenx-paper.md) (100%/10 trials — but 2 objects with **known meshes** and complete point clouds). Now the wiki's most-measured affordable arm for grasping, from two directions that never meet: [RoboTwin](entities/robotwin.md)'s problem is **arm** DoF, GraspGen-X's is **gripper** morphology. Price/payload/reach undocumented here. (13 sources)
 - [Franka Panda](entities/franka-panda.md) — 7-DOF research-grade arm; default tabletop manipulator across DROID, V-JEPA 2, JEPA-WMs, RUM, Diffusion Policy, UMI, Huh-et-al-accessibility, Anthropic's robotics eval. (61 sources)
 - [Kinova Jaco](entities/kinova-jaco.md) — commercial wheelchair-mounted assistive arm (2010, ~$35k, medical device, insurance-reimbursed in DE/NL); 90 cm reach, 1.6 kg payload, Cartesian control via wheelchair drive controls; research editions carry the Nanavati feeding work. (5 sources)
-- [Carbonhand](entities/carbonhand.md) — Bioservo's powered soft glove: three waist-worn motors pull tendons on thumb, middle and ring finger, up to 20 N each, proportional to fingertip pressure; about 700 g; flexion only. (1 source)
-- [MyoPro](entities/myopro.md) — Myomo's rigid powered arm brace: skin-surface muscle signals drive an elbow motor and a three-finger grasp; 1.4 to 1.8 kg on the arm; for an arm that barely moves, where Carbonhand is for a weak grip. (3 sources)
+- [Carbonhand](entities/carbonhand.md) — Bioservo's powered soft glove: three waist-worn motors pull tendons on thumb, middle and ring finger, up to 20 N each, proportional to fingertip pressure; 700 g to about 1 kg depending on source; flexion only; about 8 hours of battery. (3 sources)
+- [MyoPro](entities/myopro.md) — Myomo's rigid powered arm brace: skin-surface muscle signals drive an elbow motor and a three-finger grasp; 1.4 to 1.8 kg on the arm; for an arm that barely moves, where Carbonhand is for a weak grip. (7 sources)
 - [xArm 7](entities/xarm-7.md) — UFactory commercial 7-DOF arm; secondary tabletop manipulator; RUM cross-embodiment transfer target (~10pt drop vs Stretch). (7 sources) _stub_
 - [Sharpa Wave hand](entities/sharpa-wave.md) — 22-DoF anthropomorphic dexterous hand; primary post-training target on Galaxea R1Pro in [EgoScale](sources/egoscale-paper.md). Joint-space control. (6 sources) _stub_
 - [TurtleBot](entities/turtlebot.md) — canonical educational ROS mobile robot (4 generations); TurtleBot 4 in education, TurtleBot 2i used in DRAGON 2024 assistive navigation; Rosetta ships `turtlebot3.yaml` as the reference mobile-base contract. (6 sources)

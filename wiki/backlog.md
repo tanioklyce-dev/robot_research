@@ -11,14 +11,18 @@ tags: [backlog, lint, todo, knowledge-gaps]
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
 
 ## [2026-12-10] From the MyoPro ingest
-- [ ] **Ingest the two MyoPro papers known only from abstracts:** Page et al. 2020 (J Rehabil Med, 34-person randomised trial, doi 10.2340/16501977-2644) and Richards et al. 2025 (Top Stroke Rehabil systematic review, doi 10.1080/10749357.2025.2553591).
+- [x] ~~Ingest Page et al. 2020~~ *(2026-12-10, full text)*.
+- [ ] **Richards et al. 2025 full text** (doi 10.1080/10749357.2025.2553591): the publisher refused automated access; the page is abstract-only.
 - [ ] **Primary for the Medicare fee amounts** on [MyoPro](entities/myopro.md): the CMS coding determination and the current fee schedule; the wiki has only a 2024 press release, uncaptured.
-- [ ] **Which model has which grasp torque?** The maker's FAQ says 1.1 N·m, the Androwis paper 1 to 2.7 N·m. A user manual or the paper Androwis cites would settle it.
+- [ ] **Which model has which grasp torque?** The maker's FAQ says 1.1 N·m, the Androwis paper 1 to 2.7 N·m. Androwis cites Dunaway et al. 2017 (Mil Med 182(7):e1963, doi 10.7205/MILMED-D-16-00399), which refused automated access. McCabe 2019 and Hoppe-Ludwig 2021 give no grasp torque.
+- [ ] **Peters et al. 2017 and Correia et al. 2020** (with-device results for MyoPro and the Harvard glove): not open access; abstracts only, no pages.
+- [ ] **Captured, not ingested:** `raw/2026-12-10-pundik-myopro-motor-learning-stroke-tbi.md`, `raw/2026-12-10-radder-ironhand-home-rehab-older-adults-rct.md`, `raw/2026-12-10-osuagwu-sem-glove-home-rehab-sci.md` (all bare-hand outcomes).
 - [ ] **Any powered arm orthosis studied in progressive muscle disease** (muscular dystrophies, ALS): none found.
 
 ## [2026-12-10] From the Carbonhand ingest
-- [ ] **A Bioservo specification primary** for [Carbonhand](entities/carbonhand.md) (battery life, glove mass, price), and any study that measures grip or task performance with the glove on.
-- [ ] **Other powered soft gloves** for comparison (the Harvard soft robotic glove, NeoMano): no source yet.
+- [x] ~~A Bioservo specification primary~~ *(2026-12-10: manuals and product page; battery and weight found, no price)*.
+- [ ] **Grip force or task performance measured with a Carbonhand on.** Only an earlier ironHand prototype has a with-and-without comparison; also the stated relation between ironHand and Carbonhand, and a price.
+- [x] ~~Other powered soft gloves~~ *(2026-12-10: Harvard glove from two papers; NeoMano from a reseller only, no maker specification)*.
 
 ## [2026-12-06] From the controlled-identifiability ingest
 - [ ] **Measure conditional action excitation on a real dataset.** Estimate `E[Cov(a | state)]` for a teleoperated set (LIBERO, a DROID slice, a community SO-101 set) and for a play or random-policy set, and compare the smallest eigenvalues. No training needed; a nearest-neighbour or small-regressor residual is enough. The [controlled-identifiability paper](sources/identifiability-controlled-world-models-paper.md) predicts demonstrations are close to degenerate.
