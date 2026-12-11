@@ -1292,6 +1292,12 @@ The nine-paper arc behind [code as policy](concepts/agents/code-as-policy.md), i
 
 - [Therapy effect on hand function after home use of a soft-robotic glove](sources/kottink-carbonhand-home-use-therapy-effect.md) — Kottink et al., the iHand trial of [Carbonhand](entities/carbonhand.md): 63 people with weak grip, six weeks at home, no control group. Bare-hand grip +1.9 kg, below clinical relevance; **nothing measured with the glove on**; water and heat need an over-glove. (2024-07-11)
 
+### MyoPro: a muscle-signal-controlled powered arm brace (ingested 2026-12-10)
+
+- [Myomo MyoPro product pages](sources/myomo-myopro-product-pages.md) — the maker's own description of [MyoPro](entities/myopro.md): surface EMG in, powered elbow (about 7 N·m) and three-finger grasp (about 11 N pinch) out; 1.4 to 1.8 kg; Class 2, 510(k)-exempt; nine contraindications; no study named on the main page. (captured 2026-12-10)
+- [Myoelectric Arm Orthosis Assists Functional Activities](sources/chang-myopro-3-month-home-use.md) — Chang et al.: 18 stroke survivors at home for three months, tasks done with and without the device. Far more steps completed with it on. **Maker-funded, no control group, unvalidated tasks.** (2023-07-13)
+- [Myoelectric wearable orthoses in spinal cord injury: a pilot](sources/androwis-myopro-sci-pilot-rct.md) — Androwis et al.: ten people, three arms, six weeks. Bare-hand grip up about 28% from baseline in the device groups, but **no significant difference from conventional therapy on the trained arm**. Defense-funded. (2025-12-02)
+
 ## Entities
 
 ### Companies
@@ -1535,6 +1541,7 @@ The nine-paper arc behind [code as policy](concepts/agents/code-as-policy.md), i
 - [Franka Panda](entities/franka-panda.md) — 7-DOF research-grade arm; default tabletop manipulator across DROID, V-JEPA 2, JEPA-WMs, RUM, Diffusion Policy, UMI, Huh-et-al-accessibility, Anthropic's robotics eval. (61 sources)
 - [Kinova Jaco](entities/kinova-jaco.md) — commercial wheelchair-mounted assistive arm (2010, ~$35k, medical device, insurance-reimbursed in DE/NL); 90 cm reach, 1.6 kg payload, Cartesian control via wheelchair drive controls; research editions carry the Nanavati feeding work. (5 sources)
 - [Carbonhand](entities/carbonhand.md) — Bioservo's powered soft glove: three waist-worn motors pull tendons on thumb, middle and ring finger, up to 20 N each, proportional to fingertip pressure; about 700 g; flexion only. (1 source)
+- [MyoPro](entities/myopro.md) — Myomo's rigid powered arm brace: skin-surface muscle signals drive an elbow motor and a three-finger grasp; 1.4 to 1.8 kg on the arm; for an arm that barely moves, where Carbonhand is for a weak grip. (3 sources)
 - [xArm 7](entities/xarm-7.md) — UFactory commercial 7-DOF arm; secondary tabletop manipulator; RUM cross-embodiment transfer target (~10pt drop vs Stretch). (7 sources) _stub_
 - [Sharpa Wave hand](entities/sharpa-wave.md) — 22-DoF anthropomorphic dexterous hand; primary post-training target on Galaxea R1Pro in [EgoScale](sources/egoscale-paper.md). Joint-space control. (6 sources) _stub_
 - [TurtleBot](entities/turtlebot.md) — canonical educational ROS mobile robot (4 generations); TurtleBot 4 in education, TurtleBot 2i used in DRAGON 2024 assistive navigation; Rosetta ships `turtlebot3.yaml` as the reference mobile-base contract. (6 sources)

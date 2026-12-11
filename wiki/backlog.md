@@ -10,6 +10,12 @@ tags: [backlog, lint, todo, knowledge-gaps]
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
 
+## [2026-12-10] From the MyoPro ingest
+- [ ] **Ingest the two MyoPro papers known only from abstracts:** Page et al. 2020 (J Rehabil Med, 34-person randomised trial, doi 10.2340/16501977-2644) and Richards et al. 2025 (Top Stroke Rehabil systematic review, doi 10.1080/10749357.2025.2553591).
+- [ ] **Primary for the Medicare fee amounts** on [MyoPro](entities/myopro.md): the CMS coding determination and the current fee schedule; the wiki has only a 2024 press release, uncaptured.
+- [ ] **Which model has which grasp torque?** The maker's FAQ says 1.1 N·m, the Androwis paper 1 to 2.7 N·m. A user manual or the paper Androwis cites would settle it.
+- [ ] **Any powered arm orthosis studied in progressive muscle disease** (muscular dystrophies, ALS): none found.
+
 ## [2026-12-10] From the Carbonhand ingest
 - [ ] **A Bioservo specification primary** for [Carbonhand](entities/carbonhand.md) (battery life, glove mass, price), and any study that measures grip or task performance with the glove on.
 - [ ] **Other powered soft gloves** for comparison (the Harvard soft robotic glove, NeoMano): no source yet.

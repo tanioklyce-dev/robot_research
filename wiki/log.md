@@ -7176,3 +7176,10 @@ Structure was sound: **0 broken file links, 0 orphans, 0 schema violations, all 
 - Source inconsistencies recorded on the page: JTHFT p-value (abstract vs Table 2), dominant-hand share, centre count.
 - Scope note: the same session researched hand weakness in a specific neuromuscular disease, passive gripping aids and cardiac-implant constraints. Those are outside this wiki's focus on robots and physical AI and were filed in a separate project wiki.
 
+## [2026-12-10] ingest | MyoPro powered arm orthosis (Myomo pages + two trial papers)
+- Asked to research `myomo.com/what-is-a-myopro-orthosis/`. That page is marketing with no named study, so four linked Myomo pages and two open-access papers were captured as well. Raw: `raw/2026-12-10-myomo-myopro-product-pages.md` (five pages, text from HTML), `raw/2026-12-10-chang-myopro-3-month-home-use.md`, `raw/2026-12-10-androwis-myopro-sci-pilot-rct.md` (both from PubMed Central full-text XML; figures and reference lists not captured). Both papers read in full.
+- New sources: [Myomo product pages](sources/myomo-myopro-product-pages.md), [Chang et al. 2023](sources/chang-myopro-3-month-home-use.md), [Androwis et al. 2025](sources/androwis-myopro-sci-pilot-rct.md). New entity: [MyoPro](entities/myopro.md). Updated [Assistive robotics](concepts/robotics/assistive-robotics.md), index, backlog.
+- Findings: rigid custom brace, surface EMG in, powered elbow (about 7 N·m) and three-jaw grasp (about 11 N pinch by the maker's example), 1.4 to 1.8 kg on the arm, no stimulation. Evidence is almost all stroke. The with-device benefit is shown only in a maker-funded uncontrolled study of 18; the one independent randomised pilot (n = 10) claims superiority its own between-group test does not support (flagged on the source page).
+- **Contradiction flagged** on the entity page: grasp torque 1.1 N·m (maker FAQ) vs 1 to 2.7 N·m (Androwis).
+- Not captured: the Medicare fee figures ($33,481 and $65,872, 2024) come from a press release found by search; Page 2020 and Richards 2025 are known from PubMed abstracts only. The FDA listing was not checked against the FDA database.
+

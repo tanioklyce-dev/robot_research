@@ -3,7 +3,7 @@ title: Assistive Robotics
 type: concept
 created: 2026-05-09
 updated: 2026-12-10
-sources: 63
+sources: 66
 tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot, accessibility]
 ---
 
@@ -19,6 +19,7 @@ tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot
 ### Wearable assistive devices
 - **RELab tenoexo** (ETH Zurich) — robotic hand orthosis; <150g hand module; 5N per finger; immediate functional benefit in spinal cord injury adults and children ([RELab tenoexo](../../sources/relab-ethz-tenoexo.md)). Parallel to soft robotics / exoskeleton work at Virginia Tech ([Assistive Robotics Lab](../../sources/virginia-tech-assistive-robotics-lab.md)).
 - **[Carbonhand](../../entities/carbonhand.md)** (Bioservo) — a commercial tendon-driven soft glove, up to 20 N per finger on three fingers, about 700 g with a waist-worn unit. Like the tenoexo it keeps motors off the hand and assists closing only. A six-week home trial in 63 people found a 1.9 kg gain in bare-hand grip and reported nothing measured with the glove on ([Kottink et al.](../../sources/kottink-carbonhand-home-use-therapy-effect.md)).
+- **[MyoPro](../../entities/myopro.md)** (Myomo) — a commercial rigid arm brace driven by the wearer's own muscle signals: powered elbow (about 7 N·m) and a three-finger grasp (about 11 N pinch), 1.4 to 1.8 kg on the arm, around $33k to $66k under Medicare's 2024 fee schedule. Where Carbonhand strengthens a grip the wearer can form, MyoPro moves an arm that barely moves. A maker-funded home study in 18 stroke survivors found tasks were completed far more often with it on ([Chang et al.](../../sources/chang-myopro-3-month-home-use.md)); a ten-person randomised pilot in spinal cord injury did not separate it from conventional therapy on the trained arm ([Androwis et al.](../../sources/androwis-myopro-sci-pilot-rct.md)). Specifications are from the [maker's pages](../../sources/myomo-myopro-product-pages.md).
 
 ### Social and educational assistive robots
 - **Furhat**, **Social Robot Haru**, **QT Robot**, **Buddy** — robots supporting older adults' social connection, children's educational tasks, and emotional wellbeing ([ITU AI for Good, 2023](../../sources/itu-aiforgood-assistive-robots.md)).
