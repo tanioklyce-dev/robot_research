@@ -3,8 +3,8 @@ title: Qwen
 type: entity
 subtype: product
 created: 2026-05-07
-updated: 2026-12-06
-sources: 21
+updated: 2026-12-13
+sources: 23
 tags: [qwen, llm, alibaba, open-weights]
 status: stub
 ---
@@ -27,6 +27,9 @@ One measurement worth carrying beyond Qwen: they report a **260K advertised cont
 - **`Qwen-plus-latest`** — cloud variant accessed via OpenRouter in ROSOrin's chapter 10 cloud curriculum.
 - **`Qwen2.5-VL-3B`** — the unmodified VLM backbone of **[VLA-0](vla-0.md)**, NVIDIA's action-as-text VLA ([VLA-0 paper](../sources/vla-0-paper.md)). A robotics use of Qwen's *vision-language* variant (vs. the text-only variants above).
 
+- **Qwen3 4B/8B/14B** — the main backbones of [LatentMAS](../sources/latentmas-latent-collaboration-paper.md)'s latent multi-agent experiments.
+- **Qwen2.5-1.5B-Instruct** — the frozen receiver/coordinator in [Universal Neuralese](../sources/universal-neuralese-kv-cache-swarms-paper.md), which takes KV-cache messages from three other model families.
+
 ## Why it matters
 Qwen has become a default open-weights LLM for agentic robotics on edge devices because of (a) permissive license, (b) small variants that fit on Jetson-class hardware, (c) good multilingual support including Chinese. The fact that two unrelated robot stacks ([stretch_ai](stretch-ai.md) and [ROSOrin](rosorin.md)) independently default to Qwen 1.5–3B variants is itself a signal.
 
@@ -35,6 +38,8 @@ Qwen has become a default open-weights LLM for agentic robotics on edge devices 
 - [LLM-agent architecture](../concepts/agents/llm-agent-architecture.md) — the dominant use pattern.
 
 ## Mentioned in
+- [LatentMAS](../sources/latentmas-latent-collaboration-paper.md) — Qwen3 backbones.
+- [Universal Neuralese](../sources/universal-neuralese-kv-cache-swarms-paper.md) — Qwen2.5-1.5B as the KV receiver.
 - [EO-1 (Seeed deep-dive)](../sources/seeed-paper-reading-eo-1.md) — EO-1: a single Qwen2.5-VL backbone with no separate action expert.
 - [Hiwonder ROSOrin Documentation](../sources/hiwonder-rosorin-docs.md)
 - [Stretch AI LLM Agent Documentation](../sources/stretch-ai-llm-agent-docs.md)

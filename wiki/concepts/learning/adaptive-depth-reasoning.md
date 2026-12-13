@@ -2,9 +2,9 @@
 title: Adaptive depth reasoning
 type: concept
 created: 2026-07-25
-updated: 2026-10-13
+updated: 2026-12-13
 tags: [adaptive-depth-reasoning, embodied-cot, depth-tokens, vq-vae, temporal-redundancy, inference-latency, molmoact2, molmoact-think, chain-of-thought]
-sources: 6
+sources: 7
 ---
 
 # Adaptive depth reasoning
@@ -40,6 +40,9 @@ The result: **geometric-reasoning cost scales with the fraction of the scene tha
 
 [DeepJEPA](../../sources/deepjepa-scaling-world-models-from-within-paper.md) applies "spend compute where the scene changes" to an action-conditioned JEPA's *imagined* transitions rather than to a VLA's perception tokens. A learned halting head gives each candidate's rollout step 1–4 recurrent refinements, and the extra updates cluster at **contact onset and sustained contact** (PushT: 1.24% → 9.02% of transitions refined at onset) with no contact supervision. Two results generalise beyond that paper. (1) **Uniformly more depth can hurt**: fixed K = 4 never beat K = 1. (2) **Value of computation is planner-relative**: an update cannot change a CEM decision if its largest cost correction is under half the elite margin. Here MolmoAct2-Think saves latency; DeepJEPA is compute-neutral (K̄ ≈ 1.0–1.26) with success gains inside noise.
 
+## The language-model analogue (added 2026-12-13)
+[Coconut](../../sources/coconut-continuous-latent-reasoning-paper.md) makes the same latency trade in pure language reasoning. It replaces decoded reasoning steps with hidden states fed back as input, at 0.09–0.15 s vs 0.26–0.85 s per case for CoT on an A100 (Table 4). Like depth tokens, it needs the explicit form as a training signal first. See [latent reasoning and communication](latent-reasoning-and-communication.md).
+
 ## Related concepts
 
 - [Chain-of-thought](chain-of-thought.md) — depth tokens are a **non-textual "embodied CoT"** reasoning step.
@@ -53,6 +56,7 @@ Single-source concept as of this ingest. On [LIBERO](../../entities/libero.md), 
 
 ## Mentioned in
 
+- [Coconut (Hao et al.)](../../sources/coconut-continuous-latent-reasoning-paper.md) — the language-only version of the trade.
 - [MolmoAct2 paper (Fang, Duan et al. 2026)](../../sources/molmoact2-paper.md) — introduces the mechanism.
 - [MolmoAct2](../../entities/molmoact2.md) — the model (MolmoAct2-Think variant).
 - [DeepJEPA paper](../../sources/deepjepa-scaling-world-models-from-within-paper.md) — adaptive per-transition depth in a JEPA world model; compute follows contact.

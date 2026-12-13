@@ -2,8 +2,8 @@
 title: LLM-agent architecture
 type: concept
 created: 2026-05-07
-updated: 2026-12-06
-sources: 84
+updated: 2026-12-13
+sources: 86
 tags: [llm-agent, tool-use, agentic-robotics, planning, mcp, a2a, mhs, code-as-policy]
 ---
 
@@ -66,6 +66,9 @@ As LLM agents proliferate, three complementary standards have emerged to connect
 - Enables AI agents to discover each other and coordinate — one agent can delegate subtasks to another agent via a standardized handoff.
 - Relevant to multi-robot or heterogeneous-fleet architectures where a high-level planner (cloud LLM) delegates to a low-level executor (on-device LLM agent on the robot).
 
+### Latent hand-offs instead of text (research, 2025–2026)
+All three protocols above carry text or typed calls. A research line replaces the inter-agent message itself with hidden states or KV caches. [LatentMAS](../../sources/latentmas-latent-collaboration-paper.md) does this between copies of one model and reports about 4× faster pipelines with 70.8–83.7% fewer tokens. [Universal Neuralese](../../sources/universal-neuralese-kv-cache-swarms-paper.md) does it across model families: routing nearly matches English at 16.6–19.4× lower latency, but retrieval drops from 85.5% to 43–48%, and 16 copied words beat the pure latent channel. For a robot stack the cost is auditability: a planner-to-verifier message that is a cache cannot be logged or checked by a text rail. See [latent reasoning and communication](../learning/latent-reasoning-and-communication.md).
+
 These protocols represent the infrastructure layer that makes "networked AI" — multiple cooperating agents — practical at scale. Primary source: [Are We Building Skynet? (Medium, 2025)](../../sources/medium-are-we-building-skynet.md) (secondary journalism; MCP and A2A facts corroborated by Anthropic and Google public documentation).
 
 ## The missing layer: guardrails on the planner
@@ -110,7 +113,7 @@ Two things follow for robots specifically:
 ## Mentioned in
 - [MeMo: Memory as a Model](../../sources/memo-memory-as-a-model-paper.md) — a parametric alternative to retrieval for agent memory: a fine-tuned 1.5–14B memory model answering the main model's sub-questions. Beats retrieval on book-length corpora; built offline at about 48 hours on 8 × H100 for 105 documents.
 
-> [!note] Curated list — **83** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **85** source pages link here; the ones below are those that shaped this page.
 
 - [AI is a Strange Loop (Carroll, 2026)](../../sources/arcnem-strange-loops-ai-agents.md) — names this loop Observe→Reason→Act→Evaluate and argues the self-reference *is* the agency.
 - [How Claude Performs on Robotics Tasks](../../sources/anthropic-how-claude-performs-on-robotics-tasks.md) — this pattern **measured**: an LLM supervising a pretrained [MolmoAct](../../entities/molmoact.md) policy scores *worse* than the policy alone in-distribution, better on novel tasks. Knowing when **not** to override is the skill.

@@ -3,8 +3,8 @@ title: Meta FAIR
 type: entity
 subtype: company
 created: 2026-05-07
-updated: 2026-10-13
-sources: 27
+updated: 2026-12-13
+sources: 28
 tags: [meta, fair, lecun, world-model, jepa]
 ---
 
@@ -18,6 +18,8 @@ Meta's Fundamental AI Research lab ("FAIR at Meta"). Center of gravity for the [
 - **Open source**: facebookresearch/vjepa2, facebookresearch/jepa-wms.
 - **Adjacent**: [Robot Utility Models](robot-utility-models.md) (Meta-affiliated co-authors). [Habitat](habitat.md) — embodied-AI sim suite (note: notably absent from FAIR's own JEPA work despite shared institutional context).
 - **Cross-vendor robot research**: Meta has separately used Boston Dynamics' [Spot](spot.md) to test AI systems for locating and retrieving previously unseen objects ([referenced](../sources/bostondynamics-spot-gemini-robotics.md)). Indication that Meta uses external commercial robot platforms for embodied-AI research, not just its own (Habitat-Sim, simulated humanoids).
+
+- **Latent reasoning (outside the JEPA line)**: [Coconut](../sources/coconut-continuous-latent-reasoning-paper.md) (Hao et al., Dec 2024; COLM 2025) has an LLM reason by feeding its last hidden state back as input instead of decoding tokens. It is the reference method for [latent reasoning](../concepts/learning/latent-reasoning-and-communication.md).
 
 ## Why it matters
 With NVIDIA pushing generative video as the world-model paradigm and AGIBOT pushing simulator-native scene generation, **FAIR's bet is latent-prediction JEPA** — predict next-state representation, not pixels. The contrast between paradigms is one of the most consequential open questions in agentic robotics 2026.
@@ -34,6 +36,7 @@ With NVIDIA pushing generative video as the world-model paradigm and AGIBOT push
 - [Robot Utility Models](robot-utility-models.md) — Meta-affiliated adjacent project.
 
 ## Mentioned in
+- [Coconut (Hao et al.)](../sources/coconut-continuous-latent-reasoning-paper.md) — FAIR at Meta with UC San Diego; continuous-thought reasoning.
 - [Debating Technology — WEF Davos 2025](../sources/wef-davos-2025-debating-technology.md) — LeCun, still at Meta: *"new techniques… which is what we're working on at Meta, but it may take a few years before that pans out"*; plus the content-moderation history (hate-speech auto-takedown 20–25% late 2017 → 96% late 2022) and Meta's open-weights fine-tune-and-red-team practice.
 - [A Path Towards Autonomous Machine Intelligence (LeCun, 2022)](../sources/lecun2022-path-towards-ami.md) — the canonical FAIR/NYU position paper that defines the JEPA program.
 - [V-JEPA 2 Paper](../sources/v-jepa-2-paper.md)

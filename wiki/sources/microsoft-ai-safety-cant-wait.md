@@ -99,6 +99,7 @@ The following connections are this wiki's, not the document's:
 - [Corrigibility](../concepts/safety/corrigibility.md) — external safety brake, models as insider risks
 - [AI guardrails](../concepts/safety/ai-guardrails.md) — controls outside the model; agent identity, least privilege, tamper-evident records
 - [Chain-of-thought](../concepts/learning/chain-of-thought.md) — "neuralese", legibility vs monitorability, perplexity and no-CoT reasoning
+- [Latent reasoning and communication](../concepts/learning/latent-reasoning-and-communication.md) — the research methods that produce "neuralese" (Coconut, LatentMAS, Universal Neuralese)
 - [AI red-teaming](../concepts/safety/ai-red-teaming.md) — loss-of-control test classes, secure evaluation environments
 - [Frontier-agent containment incidents, 2026](../syntheses/agents/frontier-agent-containment-incidents-2026.md) — Table 1 extends and in one case reframes the incident record
 

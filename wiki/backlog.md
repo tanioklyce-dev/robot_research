@@ -10,6 +10,13 @@ tags: [backlog, lint, todo, knowledge-gaps]
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
 
+## [2026-12-13] From the Coconut / LatentMAS / Universal Neuralese ingest
+- [ ] **LatentCommBench** (cited by Universal Neuralese §5: on average no latent method beats text or single-model baselines) and **Cheng et al., "A causal audit of relayed KV caches in multi-agent LLMs"** (arXiv 2608.04893). These are the controls the latent-communication claims need.
+- [ ] **Cache-to-Cache (C2C)** (arXiv 2510.03215), the translator design Universal Neuralese builds on, and **Plato's Key** / the **Platonic Representation Hypothesis** (the cross-family alignment premise).
+- [ ] **Coconut theory follow-ups** (Zhu et al., arXiv 2505.12514 and 2509.23365: continuous CoT as superposition) and **iCoT** (Deng et al., arXiv 2405.14838), which beats Coconut on ProsQA without continuous thoughts.
+- [ ] **Latent-space pre-training** that Coconut points to: recurrent-depth latent reasoning (Geiping et al., arXiv 2502.05171), Large Concept Models (arXiv 2412.08821), energy-based transformers (arXiv 2507.02092). Check whether [Energy-based models](concepts/learning/energy-based-models.md) already covers the last.
+- [ ] **Open question**: does any latent-communication paper test a decoding of the *passed* message (not a parallel probe) for audit? Needed before any robot planner/verifier stack uses one.
+
 ## [2026-12-13] From the Microsoft *AI Safety Can't Wait* ingest
 - [ ] **Check Table 1's new incidents against primaries** before any other page relies on them: OpenAI "How we will do better for Australia" (2026-09-28) and the Australian PM&C rapid review (2026-11-20); Anthropic "An alignment assessment of recent cybersecurity incidents" (2026-09-09); Trajectory Labs incident posts on Gemini 4 Argon (2026-11-13); OpenAI "Suppressing misalignment monitoring alerts…" (2026-10-20); METR/Redwood red-teaming of OpenAI's agent monitors (2026-10-22); Microsoft "Stop restricting the agent. Start restricting its environment." (Azure SRE Agent, 2026-08-21). Several are cited only to NYT/Reuters/WSJ.
 - [ ] **UK AISI primaries cited second-hand**: "Monitorability Trends Technical Report" and "How AI systems are becoming harder to monitor" (2026-12-02); "Technical primer: how AI is being used to build AI" (2026-11-30); cyber-pace (2026-05-13) and open-weight-lag (2026-07-17) posts; "Zero Energy" range post (2026-12-01). Would fill the [UK AISI](entities/uk-aisi.md) gap.

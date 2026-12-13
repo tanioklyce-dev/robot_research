@@ -2,8 +2,8 @@
 title: Per-layer KV conditioning
 type: concept
 created: 2026-07-25
-updated: 2026-12-06
-sources: 4
+updated: 2026-12-13
+sources: 6
 tags: [per-layer-kv-conditioning, vla, action-expert, flow-matching, cross-attention, vlm-interface, molmoact2, architecture]
 ---
 
@@ -44,7 +44,12 @@ Each expert block runs action self-attention → cross-attention to the VLM KV �
 
 Per-layer KV conditioning is, as of this ingest, a **single-source concept** — MolmoAct2's architectural contribution. Its ablation (LIBERO, [Table 11](../../sources/molmoact2-paper.md)) reports **95.9%** avg vs. **94.0%** for hidden-state conditioning and **94.8%** for a per-head KV variant, a ~1.9-point gain concentrated on Object/Goal/Long. Whether the gain generalizes beyond LIBERO and beyond Molmo2-ER's specific backbone is open. Note the design requires expert depth to match backbone depth (both 36 layers), roughly doubling forward-pass compute versus a shallow-conditioning expert — the paper argues per-layer KV "preserves a similar compute profile," but the head-to-head is against final-hidden-state experts of comparable size.
 
+## The same interface between agents (2026-12)
+
+Handing one network's per-layer keys and values to another is also how two LLM-agent papers replace text messages. [LatentMAS](../../sources/latentmas-latent-collaboration-paper.md) prepends a predecessor agent's full KV cache to the next agent's. It is training-free because every agent is the same model. [Universal Neuralese](../../sources/universal-neuralese-kv-cache-swarms-paper.md) trains one small translator into a frozen receiver's cache and has to RoPE-rotate translated keys to their cache positions (§2.1). Neither is a VLA. Both are evidence about how much a KV hand-off carries: it is enough for routing, and too little for exact retrieval once compressed to 64 slots. MolmoAct2 sidesteps that by training the projections end to end. See [latent reasoning and communication](latent-reasoning-and-communication.md).
+
 ## Mentioned in
+- [LatentMAS](../../sources/latentmas-latent-collaboration-paper.md) · [Universal Neuralese](../../sources/universal-neuralese-kv-cache-swarms-paper.md) — KV caches as an inter-model interface outside VLAs.
 - [MolmoAct2 (Seeed deep-dive)](../../sources/seeed-paper-reading-molmoact2.md) — walkthrough of the layer-wise conditioning.
 
 - [MolmoAct2 paper (Fang, Duan et al. 2026)](../../sources/molmoact2-paper.md) — introduces the design.

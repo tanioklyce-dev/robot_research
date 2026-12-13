@@ -3,8 +3,8 @@ title: OLMo (Open Language Model)
 type: entity
 subtype: llm
 created: 2026-07-24
-updated: 2026-07-24
-sources: 6
+updated: 2026-12-13
+sources: 7
 tags: [olmo, open-source-llm, language-model, ai2, dolma, reproducibility, open-data, apache-2]
 ---
 
@@ -37,6 +37,8 @@ fully-open configuration ([Molmo-7B-O](molmo.md)), which in turn backs the
 language-model-layer instance of the same reproducibility-first philosophy — the
 "L" whose training data you can actually inspect.
 
+Also used as a frozen **sender** in [Universal Neuralese](../sources/universal-neuralese-kv-cache-swarms-paper.md): OLMo-2-0425-1B-Instruct's hidden states, rotated into another family's space by one Procrustes rotation per layer, route code nearly as well as its own English summaries (92.61% vs 94.55% on MBPP-8 Standard, Table 2).
+
 ## Related
 
 - [OLMoE](olmoe.md) — the sparse-MoE sibling from the same lab.
@@ -53,6 +55,7 @@ language-model-layer instance of the same reproducibility-first philosophy — t
 
 ## Mentioned in
 
+- [Universal Neuralese](../sources/universal-neuralese-kv-cache-swarms-paper.md) — OLMo-2-1B as a cross-family KV sender.
 - [OLMo paper (Groeneveld et al. 2024)](../sources/olmo-paper.md) — the OLMo 1 primary source.
 - [OLMo 2 (2 OLMo 2 Furious)](../sources/olmo-2-paper.md) — the second generation.
 - [OLMoE (Muennighoff et al. 2024)](../sources/olmoe-paper.md) — the MoE sibling.
