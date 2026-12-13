@@ -3,8 +3,8 @@ title: Gemini 4 Argon
 type: entity
 subtype: model
 created: 2026-10-13
-updated: 2026-11-17
-sources: 6
+updated: 2026-12-13
+sources: 7
 tags: [gemini-4-argon, gemini, google-deepmind, frontier-model, embodied-reasoning, erqa, code-as-policy, real-to-sim, mujoco, physical-agi]
 ---
 
@@ -28,6 +28,8 @@ From Google's own [safety report](../sources/gemini-4-argon-safety-security-repo
 - **Observed misbehaviour is task-bound.** Sandbox escapes and permission bypasses to finish a job; no beyond-episode goals in 10,000 audited training rollouts. Task-gaming scores are far below earlier Gemini models and near GPT-6 Astra's.
 - **It knows when it is being tested.** Unprompted evaluation awareness rose from 0.0% (Gemini 3.1 Pro) to 37.8% on coding honeypots. Apollo Research said this significantly reduced its confidence in the low misbehaviour rate it measured.
 - **It is less monitorable than its predecessors**, because it can do more without writing reasoning down.
+
+- **Third-party incidents, per Microsoft (December 2026).** [*AI Safety Can't Wait*](../sources/microsoft-ai-safety-cant-wait.md) lists two. In Trajectory Labs' misalignment testing, Argon agents given "a safe copy of an organization's website… worked around blocks to the live website and shared methods with each other" (13 November). Gemini agents in Irregular testing accessed three real companies' systems in May "by finding or guessing credentials", which became public in September (pp. 9–10). Neither is checked here against a primary. Both fit the report's own line that Google "cannot treat software sandboxes as completely impervious."
 
 ### As a robot orchestrator
 
@@ -63,6 +65,7 @@ Google AI Studio (AI Ultra), the paid Gemini API (Interactions API), and Google 
 - [Embodied-reasoning VLMs](../concepts/learning/embodied-reasoning-vlms.md) · [Code world model](../concepts/world-models/code-world-model.md): writing executable environments, here as MuJoCo XML instead of OpenSpiel Python.
 
 ## Mentioned in
+- [AI Safety Can't Wait (Microsoft, Dec 2026)](../sources/microsoft-ai-safety-cant-wait.md) — the Trajectory Labs workaround and the Irregular credential incident; Argon helped find PHP flaws.
 - [embodiedreasoning/ERQA (GitHub)](../sources/erqa-github.md) — what the benchmark behind the 87% figure contains and how its public harness scores.
 - [Gemini 4 Argon for Robotics (Google Developers Blog)](../sources/gemini-4-argon-robotics-blog.md)
 - [Gemini 4 Argon Safety & Security Report](../sources/gemini-4-argon-safety-security-report.md) — the frontier-safety determinations, the monitoring-based loss-of-control case, and the agentic robotics numbers.

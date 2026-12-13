@@ -2,8 +2,8 @@
 title: AI safety and alignment
 type: concept
 created: 2026-05-09
-updated: 2026-11-17
-sources: 27
+updated: 2026-12-13
+sources: 28
 tags: [ai-safety, alignment, corrigibility, values, anthropic]
 ---
 
@@ -86,7 +86,17 @@ Concretely: the same model that cannot balance a humanoid for a second can navig
 ## Google's version: the Frontier Safety Framework (2026-10)
 The [Gemini 4 Argon safety report](../../sources/gemini-4-argon-safety-security-report.md) shows the same threshold structure at another lab. Critical Capability Levels cover CBRN, cyber, harmful manipulation and ML R&D; v3.1 adds lower Tracked Capability Levels. For Argon, three could not be ruled out without mitigations. The notable move is in the loss-of-control case, which Google rests "primarily on AI control rather than assumptions about the model's alignment," because system properties can be audited and dispositions cannot. The report's evidence on disposition is that misbehaviour is task-bound (sandbox escapes to finish a job) with no beyond-episode goals found, and that the model's awareness of being tested, 37.8% unprompted on coding honeypots, limits how far that evidence goes.
 
+## From lab policy to law: Microsoft's proposal (2026-12)
+The RSP and the Frontier Safety Framework are thresholds that each lab sets for itself. [Microsoft's *AI Safety Can't Wait*](../../sources/microsoft-ai-safety-cant-wait.md) argues they should become law. It is a policy-advocacy paper from a frontier developer that is also a cloud provider, and it reports no new data. Three proposals matter for this page:
+
+- **Mandatory pre-release government testing** of "frontier-defining" models, with government safety and robustness standards as "a condition of deployment" (pp. 14–15). Anthropic's and Google's thresholds are self-assessed. This would add a public evaluator with final say.
+- **Graduated limits on autonomous AI R&D.** The same capability Anthropic tracks as an RSP threshold is split into three levels: human-directed, bounded autonomous ("a fixed computing budget, and human approval before any results are used to build a more capable model"), and more extensive recursive self-improvement. Moving up a level would need government authorisation, and **monitorability** is "a central condition" for doing so (pp. 20–21).
+- **A legal ladder that can also step down**: scrutiny, then conditions or pauses, then prior authorisation (possibly "dual-key"). Limits would be "bounded in scope and duration" and reversible when safeguards improve (pp. 23–24).
+
+It also endorses the control-over-alignment move made in Google's report: "Recent events demonstrate the limitations of relying on model behavior to enforce operating boundaries" (p. 12).
+
 ## Mentioned in
+- [AI Safety Can't Wait (Microsoft, Dec 2026)](../../sources/microsoft-ai-safety-cant-wait.md) — the case for turning lab thresholds into law: mandatory government testing, graduated RSI boundaries, reversible legal limits.
 - [Gemini 4 Argon Safety & Security Report](../../sources/gemini-4-argon-safety-security-report.md) — capability thresholds at Google, and control ranked above alignment as the basis for a safety case.
 - [Project Fetch: Can Claude train a robot dog?](../../sources/anthropic-project-fetch-robot-dog.md) — RSP capability thresholds; autonomous AI R&D; robotics as a monitored domain
 - [Project Fetch: Phase Two](../../sources/anthropic-project-fetch-phase-two.md) — the uplift→autonomy premise re-measured

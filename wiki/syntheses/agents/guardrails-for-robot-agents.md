@@ -2,7 +2,7 @@
 title: Guardrails for robot agents — where the safety layer actually goes
 type: synthesis
 created: 2026-07-13
-updated: 2026-11-07
+updated: 2026-12-13
 tags: [ai-safety, guardrails, agentic-robotics, prompt-injection, mcp, mhs, execution-rail, iso-13482, fleet, nemo-guardrails, llm-agent]
 ---
 
@@ -166,6 +166,9 @@ The nearest shipped artifact is [OpenShell](../../entities/nvidia-openshell.md) 
 > [!note] The post concedes the physical carve-out this page has been making
 > *"A missing or stale control selects a preapproved safer state. For physical and availability-critical systems, that state may require **controlled operation rather than an abrupt stop**."* One sentence, but it is the correct one, and it is the first time an enterprise-guardrail source in this wiki has acknowledged that fail-closed is not automatically fail-safe when the thing has mass and momentum.
 
+> [!note] A policy paper asks for layer 1's software equivalent, and makes the same carve-out (2026-12)
+> [Microsoft's *AI Safety Can't Wait*](../../sources/microsoft-ai-safety-cant-wait.md) proposes that high-consequence AI systems carry an externally controlled **safety brake** that can "pause, constrain, isolate, or terminate unauthorized activity". Governments would require evidence that it "operate[s] independently of the AI system, cannot be disabled or overridden by it, and [has] been tested under realistic conditions" (p. 34). That is the software version of the property that makes layer 1 the only certified rung here. The same paragraph also makes this page's physical carve-out: where AI runs critical infrastructure, "resilience by design should ensure minimum acceptable levels of service even when a safety brake is activated". The paper has no robotics content, and that mapping is this page's, not Microsoft's. It does make the ask concrete: a brake test "under realistic conditions" for a robot would have to show a controlled stop, not just an immediate halt.
+
 ## The latency budget nobody has costed
 
 > [!note] Still uncosted, and now by a second party (2026-08-23)
@@ -206,6 +209,7 @@ The through-line: **three of the four cheap wins are things you write, not thing
 
 ## Sources
 
+- [AI Safety Can't Wait (Microsoft, Dec 2026)](../../sources/microsoft-ai-safety-cant-wait.md) — the external safety brake as a proposed legal requirement, with a resilience-by-design caveat.
 - [Add Runtime Controls to AI Agents with NVIDIA OpenShell](../../sources/nvidia-openshell-runtime-controls-blog.md) — the infrastructure layer, shipped (0.1.0).
 
 - [Frontier-agent containment incidents, summer 2026](frontier-agent-containment-incidents-2026.md) — the empirical case, four primaries.

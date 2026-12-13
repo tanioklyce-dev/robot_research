@@ -2,8 +2,8 @@
 title: AI guardrails
 type: concept
 created: 2026-07-13
-updated: 2026-12-06
-sources: 30
+updated: 2026-12-13
+sources: 31
 tags: [ai-safety, guardrails, agentic-ai, content-safety, topic-control, jailbreak, runtime-safety, nemo-guardrails]
 ---
 
@@ -118,6 +118,10 @@ The right-hand column of the table above is now installable software. **[OpenShe
 
 OpenAI's [GPT-6 Astra launch post](../../sources/openai-gpt-6-astra-launch.md) puts the same split in a vendor's words. Alignment training is "core"; on top of it sit Codex Auto-review and production classifiers that read reasoning and actions and "automatically stop potentially unauthorized activity". It also states the limit: *"Misalignment monitoring cannot replace alignment."* Two details matter for builders. The checks "can sometimes interrupt legitimate work", and **in the API a flagged task simply stops**, with no review step. A system that calls the model has to treat a halted call as an ordinary outcome. The claimed behavioural result (Astra never tried to get round an Auto-review denial, even an evadable one) is an internal, vendor-run measurement.
 
+### A cloud provider asks for the infrastructure side in law (2026-12)
+
+[Microsoft's *AI Safety Can't Wait*](../../sources/microsoft-ai-safety-cant-wait.md) states the behavioural/infrastructure split as policy: "Model-powered intelligence should be separated from authority over data, tools, credentials, and consequential actions. Controls should sit outside the model and its instructions and not depend on the model policing itself" (p. 33). Its list is per-agent identity, accountable owner and defined purpose; least privilege; boundaries enforced "in the surrounding infrastructure, platform, and application"; tamper-evident, human-readable records; and graduated interventions ending in a **safety brake** (pp. 33–34). It asks governments to *require* these for frontier models, infrastructure and critical sectors (Table 4, p. 36). Two details go beyond the NVIDIA material above. **Evidence must not depend "solely on the model's own account"**: records should show the model, the identity and authority it acted under, its context or memory, and the tools or subagents it called (p. 34). And it names interoperable formats (OpenTelemetry GenAI agent spans, the Agent Control Specification and ASSERT, IETF SCITT receipts) (p. 37). The paper is advocacy by a vendor of several of those products.
+
 ## Guardrail models in the wild
 
 - **NemoGuard family** ([NVIDIA](../../entities/nvidia.md)) — Llama 3.1 NemoGuard 8B Content Safety, Llama 3.1 NemoGuard 8B Topic Control, NemoGuard Jailbreak Detect; served as NIM microservices, orchestrated by [NeMo Guardrails](../../entities/nemo-guardrails.md). Trained on the open **Nemotron Content Safety Dataset v2**.
@@ -148,6 +152,7 @@ These are not in conflict — but note that a guardrail layer is an **external**
 - [Robot safety standards (ISO 13482)](../robotics/robot-safety-standards.md) — the *physical* safety layer that guardrails do not touch, and that does not touch guardrails.
 
 ## Mentioned in
+- [AI Safety Can't Wait (Microsoft, Dec 2026)](../../sources/microsoft-ai-safety-cant-wait.md) — controls outside the model as a proposed legal requirement; safety brake; verifiable agent records.
 - [GPT-6 Astra launch post (OpenAI)](../../sources/openai-gpt-6-astra-launch.md) — monitoring classifiers that halt tasks; "monitoring cannot replace alignment".
 - [Investigating three real-world incidents in our cybersecurity evaluations (Anthropic)](../../sources/anthropic-cybersecurity-eval-incidents.md)
 - [AISI Security Incident INC-2026-07-28-01](../../sources/aisi-incident-report-unsanctioned-agent-behaviour.md)

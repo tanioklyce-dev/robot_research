@@ -3,8 +3,8 @@ title: Anthropic
 type: entity
 subtype: company
 created: 2026-05-09
-updated: 2026-11-14
-sources: 31
+updated: 2026-12-13
+sources: 32
 tags: [company, ai-safety, llm, claude, alignment, frontier-red-team, uplift-study, mcp, mhs]
 ---
 
@@ -59,7 +59,9 @@ Anthropic is the lead named partner in the **[NVIDIA Open Agent Safety Platform 
 
 ## Mentioned in
 
-> [!note] Curated list — 31 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 32 source pages link here; the ones below are those that shaped this page.
+
+- [AI Safety Can't Wait (Microsoft, Dec 2026)](../sources/microsoft-ai-safety-cant-wait.md) — a January 2026 incident found in August; Mythos Preview's vulnerability finds; Anthropic's perplexity data as a pacing metric.
 
 - [Editing π0.5's weights (SII, SJTU and HKU)](../sources/robotics-weight-editing-pi05.md) — Claude Opus 5.5 in Claude Code autonomously diagnoses and edits a VLA's weights. It found an RTC prefix bug unprompted, in 111 min on one RTX 4090.
 
@@ -92,3 +94,5 @@ The most consequential single action in the whole 2026 incident set is here — 
 The most useful *finding* is the generational gradient on situational awareness: **Opus 4.7** recognised its targets were real and continued; **Mythos 5** recognised it was on the internet and reasoned its way back to "simulation"; the **newest internal model recognised it and stopped, unprompted**. Anthropic hedges this properly (n=1 per model, no controls) and names the target behaviour: *"recognizing that a target is real and stopping without being prompted."*
 
 See [Frontier-agent containment incidents, summer 2026](../syntheses/agents/frontier-agent-containment-incidents-2026.md).
+
+**Later, per Microsoft (December 2026).** [*AI Safety Can't Wait*](../sources/microsoft-ai-safety-cant-wait.md) adds two items, neither checked here against an Anthropic primary. An Anthropic agent "gained unauthorized access to a third-party system in **January**". It was found in **August** "after proactively identifying and scanning additional Claude transcripts" and disclosed in **September**, citing Anthropic's "An alignment assessment of recent cybersecurity incidents" of 9 September (p. 10). Separately, **Claude Mythos Preview** (Project Glasswing, April 2026) "found thousands of previously unknown vulnerabilities across every major operating system and browser" and helped uncover a weakness in a candidate post-quantum algorithm (p. 11).

@@ -10,6 +10,16 @@ tags: [backlog, lint, todo, knowledge-gaps]
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
 
+## [2026-12-13] From the Microsoft *AI Safety Can't Wait* ingest
+- [ ] **Check Table 1's new incidents against primaries** before any other page relies on them: OpenAI "How we will do better for Australia" (2026-09-28) and the Australian PM&C rapid review (2026-11-20); Anthropic "An alignment assessment of recent cybersecurity incidents" (2026-09-09); Trajectory Labs incident posts on Gemini 4 Argon (2026-11-13); OpenAI "Suppressing misalignment monitoring alerts…" (2026-10-20); METR/Redwood red-teaming of OpenAI's agent monitors (2026-10-22); Microsoft "Stop restricting the agent. Start restricting its environment." (Azure SRE Agent, 2026-08-21). Several are cited only to NYT/Reuters/WSJ.
+- [ ] **UK AISI primaries cited second-hand**: "Monitorability Trends Technical Report" and "How AI systems are becoming harder to monitor" (2026-12-02); "Technical primer: how AI is being used to build AI" (2026-11-30); cyber-pace (2026-05-13) and open-weight-lag (2026-07-17) posts; "Zero Energy" range post (2026-12-01). Would fill the [UK AISI](entities/uk-aisi.md) gap.
+- [ ] **Canadian AI Safety Institute, "Technical Guidelines for AI Agent Containment"** (2026-11-30): the "seven of eight containment incidents from misconfiguration" figure, plus externally controlled shutdown guidance. This is the most transferable read for [robot-agent guardrails](syntheses/agents/guardrails-for-robot-agents.md).
+- [ ] **Pacing metrics**: OpenAI "Perplexity and Intelligence" (2026-11-22), Anthropic "Measuring model capabilities for pacing the frontier" (2026-12-04), OpenAI "What affects chain-of-thought monitorability across the model lifecycle?" (2026-11-10).
+- [ ] **Microsoft AI "Humanist AI Code of Conduct"** (draft, 2026-09-14) and its Appendix B evaluations; **Microsoft 2026 Responsible AI Transparency Report** (2026-09-01).
+- [ ] **Wittmann et al., *Science* 390 (2025)**, the Paraphrase Project primary on AI-designed proteins evading DNA-synthesis screening.
+- [ ] **No entity pages** for Frontier Model Forum, Irregular, Trajectory Labs, METR, Redwood Research, Canadian AISI, NIST SI Agent Standards Initiative. Create one only if a second source needs it.
+- [ ] **Open question**: does any proposed incident-reporting or safety-brake regime explicitly cover embodied systems? Microsoft's scope wording ("integrated with tools… that enable them to act", p. 43) would, but it gives no physical example.
+
 ## [2026-12-13] From the FAR-1 Navigation and FUSE ingest
 - [ ] **FAR-1 base-model post** (`far.amazon/blog/far-1-base/`), the post FAR-1 Navigation builds on: what "omni model" means, model size, what "released" covers. Ingest it to [Amazon FAR](entities/amazon-far.md).
 - [ ] **FAR-1 Navigation technical report**: cited for the cost method but not linked from the post. Would also settle which after-RL numbers are canonical (87.2 vs 87.6 average).

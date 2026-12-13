@@ -3,8 +3,8 @@ title: GPT-6 Astra
 type: entity
 subtype: model
 created: 2026-11-07
-updated: 2026-12-06
-sources: 12
+updated: 2026-12-13
+sources: 13
 tags: [gpt-6-astra, openai, frontier-model, llm-as-policy, robodojo, code-as-policy, embodied-reasoning, robot-safety, closed-weights]
 ---
 
@@ -22,6 +22,7 @@ From the [launch post](../sources/openai-gpt-6-astra-launch.md), a vendor source
 - **Tasks can be stopped.** Production classifiers check reasoning and actions and halt suspected unauthorised activity. *"In the API, the task will stop."*
 - **Cyber.** Rated at the Critical threshold of OpenAI's Preparedness Framework; ExploitBench 100% without safeguards. As launched it refuses advanced offensive tasks.
 - **Alignment.** 0% out-of-scope actions on an evaluation built after the [Hugging Face incident](../sources/openai-hugging-face-eval-security-incident.md), against 48% for GPT-5.6 Sol. Its written reasoning is **harder to monitor** than its predecessor's.
+- **GPT-6.2 Astra on AISI's hardest cyber range (via Microsoft).** Microsoft's [*AI Safety Can't Wait*](../sources/microsoft-ai-safety-cant-wait.md), citing a UK AISI post of 1 December 2026, says GPT-6.2 Astra "solved its most difficult cyber range in every completed run, with its fastest solve in just over 5 hours, whereas GPT-5.6 Sol failed every attempt" (endnote XXIII). The AISI primary is not ingested.
 - **Not the top general model on its own tables.** Claude Fable 5.1 leads the Artificial Analysis Intelligence Index (65.7 vs 61.2) and Humanity's Last Exam.
 
 ## As a direct robot policy (RoboDojo, 2026-09)
@@ -72,6 +73,7 @@ This is a third role, after direct policy and controller writer. The expensive r
 - [Control abstraction levels](../concepts/robotics/control-abstraction-levels.md) · [Code as policy](../concepts/agents/code-as-policy.md) · [Embodied-reasoning VLMs](../concepts/learning/embodied-reasoning-vlms.md)
 
 ## Mentioned in
+- [AI Safety Can't Wait (Microsoft, Dec 2026)](../sources/microsoft-ai-safety-cant-wait.md) — GPT-6.2 Astra on AISI's "Zero Energy" cyber range, cited second-hand.
 - [GPT-6 Astra launch post (OpenAI)](../sources/openai-gpt-6-astra-launch.md) — the primary: family, price, safeguards, cyber rating; no robotics content.
 - [Gemini 4 Argon Safety & Security Report](../sources/gemini-4-argon-safety-security-report.md) — comparator in Google's task-gaming and cheating audits: lowest task-gaming score (0.28) and no cheating on the tool-replication benchmark.
 - [GPT-6 Astra on RoboDojo (Zhang et al., 2026)](../sources/gpt-6-astra-robodojo-paper.md) — the primary for its robot-policy results.

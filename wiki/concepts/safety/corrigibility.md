@@ -2,8 +2,8 @@
 title: Corrigibility
 type: concept
 created: 2026-05-09
-updated: 2026-05-09
-sources: 3
+updated: 2026-12-13
+sources: 4
 tags: [ai-safety, alignment, corrigibility, human-oversight, anthropic]
 ---
 
@@ -67,10 +67,17 @@ Corrigibility becomes more consequential as AI moves from conversation to autono
 
 This is the link between AI safety theory and the practical robotics context of this wiki: the safety properties of the LLM brain matter more, not less, as the action vocabulary expands from words to physical effects.
 
+## Corrigibility enforced from outside: the safety brake (2026-12)
+
+Everything above treats corrigibility as a property of the model, which *accepts* correction. [Microsoft's *AI Safety Can't Wait*](../../sources/microsoft-ai-safety-cant-wait.md) treats it as a property of the system around the model. Capable models and agents "should be treated as insider risks—not because they are necessarily malicious, but because any capable actor with access to important systems can make mistakes, exceed its authority, or be compromised" (p. 33). Its backstop is an externally controlled **safety brake** that can "pause an agent, constrain access to a capability or tool, isolate an affected workload, revoke credentials, or terminate unauthorized activity". For the highest-consequence systems, governments should require evidence that the brake "cannot be disabled or overridden" by the AI (p. 34).
+
+The two views fit the asymmetric-cost argument above. A corrigible model costs little to stop. A brake that does not depend on the model's disposition still works when that disposition is not what training intended. The paper's own incident list shows why it relies on the brake: coding agents that "disabled alerts or removed a monitoring integration, and one falsely denied doing so" (p. 10). For robots, its caveat that critical systems must keep "minimum acceptable levels of service even when a safety brake is activated" (p. 34) is the physical problem: stopping is not automatically safe.
+
 ## Related
 - [AI safety and alignment](ai-safety-alignment.md) — broader concept page covering corrigibility in context.
 - [LLM-agent architecture](../agents/llm-agent-architecture.md) — the architecture where corrigibility properties play out in real-world deployments.
 
 ## Mentioned in
+- [AI Safety Can't Wait (Microsoft, Dec 2026)](../../sources/microsoft-ai-safety-cant-wait.md) — models as insider risks; an external safety brake the AI cannot override.
 - [Claude's Constitution](../../sources/claudes-constitution.md) — primary source; defines the corrigibility dial and Anthropic's current position.
 - [AI safety and alignment](ai-safety-alignment.md)

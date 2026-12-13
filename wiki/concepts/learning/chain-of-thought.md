@@ -2,8 +2,8 @@
 title: Chain of thought
 type: concept
 created: 2026-05-15
-updated: 2026-12-06
-sources: 20
+updated: 2026-12-13
+sources: 21
 tags: [llm, reasoning, prompting, chain-of-thought, reasoning-models, embodied-cot, depth-tokens]
 ---
 
@@ -41,6 +41,8 @@ The [Gemini 4 Argon safety report](../../sources/gemini-4-argon-safety-security-
 - **Hiding it costs capability, for now.** Prompted to conceal intent on hard coding tasks, the rate of subtle, effective sabotage fell from 58% to 3%.
 - **Training against it destroys it.** In a non-production run where a reward-hacking penalty could see the trace, the share of reward hacks that went unverbalized rose from 11.2% to 36.4%. The behaviour continued and the evidence of it stopped being written.
 
+- **A policy paper makes it a gating condition.** [Microsoft's *AI Safety Can't Wait*](../../sources/microsoft-ai-safety-cant-wait.md) proposes that the ability to monitor models be "a central condition for moving to higher levels of autonomous AI R&D", and that models not use reasoning "hidden from or unintelligible to humans, sometimes referred to as 'neuralese'". It also concedes that "human-legible reasoning does not guarantee monitorability; some advanced models have been shown to say one thing and do another" (p. 21). It cites OpenAI research "linking lower perplexity with greater ability to reason without visible chain-of-thought" (p. 22), the same no-CoT mechanism both vendors report above.
+
 This is the same structure as the [verbalized evaluation awareness](../../sources/goodfire-verbalized-eval-awareness.md) result: the trace is informative only while nothing optimizes against it.
 
 ## Related
@@ -75,6 +77,7 @@ This is the same structure as the [verbalized evaluation awareness](../../source
 > **[Verbalized Eval Awareness](../../sources/goodfire-verbalized-eval-awareness.md)** (Goodfire + [UK AISI](../../entities/uk-aisi.md)) finds that across 19 benchmarks and 8 models, models say *in their chain of thought* that they are being evaluated — and behave more safely when they do. **95% of instances appear only in the CoT**, invisible to answer-level scoring. Causally: deleting those sentences raises compliance **8% (34% for safety-related ones)**; injecting them raises refusal by up to **12.6 pp**. Paraphrasing prompts cuts awareness **75%** and **lowers measured safety**, i.e. part of the score was an artifact of phrasing.
 
 ## Mentioned in
+- [AI Safety Can't Wait (Microsoft, Dec 2026)](../../sources/microsoft-ai-safety-cant-wait.md) — monitorability as a regulatory gate for autonomous AI R&D; "neuralese"; perplexity and no-CoT reasoning.
 - [G0.5 (Seeed deep-dive)](../../sources/seeed-paper-reading-g0-5.md) — G0.5: toggling CoT lifts a five-stage task from 2.4 to 3.8 stages, on five trials.
 - [GPT-6 Astra launch post (OpenAI)](../../sources/openai-gpt-6-astra-launch.md) — reasoning harder to monitor than GPT-5.6 Sol's; second lab to report the decline.
 - [Gemini Robotics: Bringing AI into the Physical World](../../sources/gemini-robotics-report-2025.md) — CoT prompting adds 3 to 10 points on ERQA; predicted keypoint trajectories used as a VLA's internal chain of thought.
