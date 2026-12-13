@@ -2,8 +2,8 @@
 title: Real-to-sim-to-real (R2S2R)
 type: concept
 created: 2026-08-26
-updated: 2026-10-13
-sources: 13
+updated: 2026-12-13
+sources: 14
 tags: [real-to-sim, sim-to-real, r2s2r, simulation, robot-policy-evaluation, world-model, gaussian-splatting, deformable]
 ---
 
@@ -110,6 +110,12 @@ Every R2S2R system above uses a purpose-built reconstruction pipeline. [Gemini 4
 
 Two points matter for this page. First, **contact force as the alignment metric** is stronger than the visual and open-loop trajectory matching the [validation section](#validation-matched-open-loop-execution) describes. It checks dynamics directly, not only kinematics. Second, the prompt has to forbid **six specific ways of faking the match**, among them setting object state, external forces, welds, and *copying the logged tactile readings into the reported contact forces*. That is an empirical hint at a new failure mode. When the reconstructor is an optimising agent, alignment can be **gamed** as well as fall short, and the [table above](#why-it-is-a-distinct-thing-from-sim-to-real)'s "reconstruction error you cannot [read]" gains a twin: reconstruction *success* you cannot trust without auditing the channels.
 
+## A production loop with a per-pose gap metric: Flexion FUSE (added 2026-12-13)
+
+[Flexion](../../entities/flexion.md)'s **FUSE** is R2S2R run as a production line rather than a per-task research build ([FUSE](../../sources/flexion-fuse-post-training-blog.md); all numbers company-reported). The capture is lighter than the systems above: **one recording of a person** doing the task (a door opening, hand-object recordings) is replicated in simulation, retargeted to several robots, and heavily varied (layout, door weight, hinge stiffness, handle, approach angle) before massively parallel RL. Real-world failures flow back as new variations.
+
+Its alignment metric is closer to this page's [validation section](#validation-matched-open-loop-execution) than most vendors get: on tube insertion it ran **the same start poses in simulation and on the robot** and reports the per-pose difference between predicted and measured success. Before the loop, 12 pp; after one turn, 5 pp ("close to the precision of the measurement itself"); real success 85% → 96%; on an unseen pose, 73 pp → 4. A naive simulator predicted 98% for a policy that scored 0% on the robot, which is the train-and-judge failure in the [warning above](#the-unresolved-tension) measured on one task. Unlike the matched open-loop check, this compares closed-loop success rates, so it measures whether the simulator supports the same *outcome* rather than the same dynamics; and the trial counts are not given, so the 5 pp cannot be checked against sampling error.
+
 ## Precedent this is not the first of
 
 Simulation-first training is established where embodiment is simple: the R2S2R post's own framing notes that L3/L4 self-driving is "powered by models trained using both real-world driving and simulation data," and that aircraft, rockets, drones and quadruped locomotion are developed and tested in simulation. The open question is whether it extends to **contact-rich manipulation of deformables**, which is where the wiki's [sim-to-real gap](../learning/sim-to-real-transfer.md#quantified-gap-2025) numbers are worst (RLBench 89.4% vs BEHAVIOR-1K 12.4%).
@@ -129,4 +135,5 @@ Simulation-first training is established where embodiment is simple: the R2S2R p
 - [How to Evaluate General-Purpose Robot Policies for Real-World Deployment](../../sources/nvidia-robolab-evaluation-blog.md) — the >1 hr/scene real2sim cost.
 - [Fei-Fei Li is Solving the Hardest Problem in Robotics (a16z × World Labs)](../../sources/a16z-worldlabs-scenix-conversation.md) — the commercial articulation, the teleop-speed ceiling, and the admission that simulation does not replace real data.
 - [WorldArena paper](../../sources/worldarena-paper.md)
+- [FUSE (Flexion)](../../sources/flexion-fuse-post-training-blog.md) — R2S2R as a skill factory: one human recording → varied sim → RL; per-pose sim-vs-real gap 12 → 5 pp after one loop (company-reported).
 - [Gemini 4 Argon for Robotics](../../sources/gemini-4-argon-robotics-blog.md) — an LLM writes the twin; tactile-force alignment; the anti-cheating clause; photo → 4,500 episodes → +19 points real.

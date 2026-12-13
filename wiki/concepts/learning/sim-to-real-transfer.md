@@ -2,8 +2,8 @@
 title: Sim-to-real transfer
 type: concept
 created: 2026-05-06
-updated: 2026-11-29
-sources: 92
+updated: 2026-12-13
+sources: 93
 tags: [sim-to-real, domain-gap, rl, simulation, real-to-sim, r2s2r]
 ---
 
@@ -181,7 +181,12 @@ So the sim-to-real gap is not crossed by the *policy*; it is crossed by the **ta
 
 Ai2 trained ManiFlow and a Molmo 2 planner **only** on [ToyBlocks](../../entities/toyblocks.md) simulation and deployed them zero-shot on a Franka FR3. Atomic skills scored **80.0% sim vs 81.1% real**, and three-letter spelling **55.5% (111/200) vs 50.0% (15/30)**. The recipe has three stages: **system identification** of joint friction and armature against real trajectories before data generation, physical and visual **domain randomization** during it, and **learned stereo depth** (FastFoundationStereo on RGB pairs) at inference instead of the depth sensor ([ToyBlocks (Ai2 blog)](../../sources/ai2-toyblocks-blog.md)). The near-parity is plausibly bought by the narrow domain itself, rigid wooden blocks being among the easiest objects to model. That is the FoundationWorld bet: make the domain small enough that sim fidelity stops being the bottleneck.
 
+## A measured per-pose gap, and what a naive simulator gets wrong: Flexion FUSE (2026-12)
+
+[Flexion](../../entities/flexion.md) reports one of the few direct sim-versus-real comparisons on matched start poses ([FUSE](../../sources/flexion-fuse-post-training-blog.md), company-reported). On tube insertion with a fixed arm, a **naive simulator** (no system identification, weak sensor-noise model) **predicted 98% success, and the policy trained in it failed every real trial**. Flexion's own simulation was 12 pp off per pose on average; one real-to-sim-to-real loop cut that to 5 pp and raised real success from 85% to 96%. On a pose outside the training distribution the gap went from 73 pp to 4. Across eight selected skills (locomotion, door opening, insertion), 100 real trials each, the overall rate was 98%. The lesson matches ToyBlocks above: system identification and sensor modelling, not more randomization, separate 0% from 85-96%. Trial counts for the insertion rates are not given, and the skills in the 800-trial figure were chosen by the company.
+
 ## Mentioned in
+- [FUSE (Flexion)](../../sources/flexion-fuse-post-training-blog.md) — naive sim 98% predicted vs 0% real on tube insertion; per-pose gap 12 → 5 pp after one loop; 98% over 800 real trials on eight selected sim-trained skills (company-reported).
 
 - [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../../sources/hf-nvidia-microduck-obstacle-avoidance.md) — sensor-side randomization for an 8×8 ToF (noise, delay, dropout, mount pose), fitted from real recordings; no transfer rate reported.
 - [Extreme Adaptation](../../sources/extreme-adaptation-quadcopter-controller-paper.md), [Near-hover adaptive controller](../../sources/near-hover-adaptive-quadcopter-controller-paper.md), [ProxFly](../../sources/proxfly-paper.md) — RMA's two-phase recipe moved to quadcopters; design-informed and disturbance-waveform randomization.

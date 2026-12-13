@@ -3,14 +3,14 @@ title: RPG (Reconstruct, Practice, Go Real)
 type: entity
 subtype: system
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-13
 sources: 1
 tags: [rpg, code-as-policy, agent-as-policy, self-improvement, skill-library, regression-gate, privileged-information, uc-berkeley, amazon-far, yam]
 ---
 
 # RPG (Reconstruct, Practice, Go Real)
 
-**RPG** is a framework from UC Berkeley and Amazon FAR (Wang, Jiang, Deng, …, Sastry, Abbeel, Qi; arXiv 2610.02204, 2026-10-01). It improves an **agent-as-policy** robot system by **rewriting its shared skill library and system prompt through practice in simulation**. Model weights are never updated ([paper](../sources/rpg-guided-self-improvement-paper.md)).
+**RPG** is a framework from UC Berkeley and [Amazon FAR](amazon-far.md) (Wang, Jiang, Deng, …, Sastry, Abbeel, Qi; arXiv 2610.02204, 2026-10-01). It improves an **agent-as-policy** robot system by **rewriting its shared skill library and system prompt through practice in simulation**. Model weights are never updated ([paper](../sources/rpg-guided-self-improvement-paper.md)).
 
 ## How it works
 - **Reconstruct:** practice tasks in MuJoCo, derived from an offline dataset (ABC), each with a human-checked success evaluator.

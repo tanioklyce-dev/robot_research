@@ -2,7 +2,7 @@
 title: Sim-heavy vs real-data paths to generalist policies
 type: synthesis
 created: 2026-05-07
-updated: 2026-11-08
+updated: 2026-12-13
 tags: [generalist-policies, vla, imitation-learning, sim-to-real, synthetic-data, world-models]
 ---
 
@@ -61,6 +61,9 @@ The empirical asymmetry is striking. Path B and Path C have **published zero-sho
 > [!note] Stale as of 2026-11-08
 > The [GR00T](../../sources/groot-n1_5.md) and [π0](../../sources/pi-zero-paper.md) primaries have since been ingested. This comparison has not been redone against them, so treat the asymmetry above as provisional.
 
+> [!note] A Path A data point with real-robot numbers (2026-12-13)
+> [Flexion's FUSE](../../sources/flexion-fuse-post-training-blog.md) is a sim-heavy route of a different kind from the ones above: per-skill **RL in simulation** from one human recording, not synthetic demonstrations for a VLA. It is the first source on this page's Path A side with real-robot rates: 98% over 800 trials on eight skills, tube insertion 96%, 44 of 91 skills involving manipulation. All are company-reported on skills it selected, so they narrow the asymmetry above without settling it. It also pushes on the cross-embodiment row: FUSE retrains each skill per robot from a shared environment and objective (median port under 10% of the original time), where Path B transfers one policy across bodies.
+
 ## When each path wins (current best read)
 
 - **You need to scale to hundreds of tasks** → Path A. Hand-collecting 5,509 demos per task at RUM's level for 365 tasks is intractable; sim with synthetic expansion is the only path that scales.
@@ -102,6 +105,7 @@ The empirical asymmetry is striking. Path B and Path C have **published zero-sho
 - [V-JEPA 2 Paper](../../sources/v-jepa-2-paper.md)
 - [LeWorldModel Paper](../../sources/leworldmodel-paper.md)
 - [NVIDIA Newton Contact-Rich Manipulation Blog](../../sources/nvidia-newton-contact-rich-manipulation-blog.md)
+- [FUSE (Flexion)](../../sources/flexion-fuse-post-training-blog.md)
 
 ## Related
 

@@ -2,13 +2,20 @@
 title: Wiki Backlog — deferred lint items & knowledge gaps
 type: meta
 created: 2026-07-04
-updated: 2026-12-10
+updated: 2026-12-13
 tags: [backlog, lint, todo, knowledge-gaps]
 ---
 
 # Wiki Backlog
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
+
+## [2026-12-13] From the FAR-1 Navigation and FUSE ingest
+- [ ] **FAR-1 base-model post** (`far.amazon/blog/far-1-base/`), the post FAR-1 Navigation builds on: what "omni model" means, model size, what "released" covers. Ingest it to [Amazon FAR](entities/amazon-far.md).
+- [ ] **FAR-1 Navigation technical report**: cited for the cost method but not linked from the post. Would also settle which after-RL numbers are canonical (87.2 vs 87.6 average).
+- [ ] **Navigation baselines with no page**: LightNav-0.5, ABot-N0/N1, CoMaTrack, AnyImageNav, and NVIDIA's "Alpamayo 2 Edge for Robotics" card. LightNav-0.5's README is the primary for the VLN-CE numbers that now contradict the Robostral "tops" claim on [Visual navigation policies](concepts/robotics/visual-navigation-policies.md).
+- [ ] **OmniReset and AlphaNIST**: cited by FUSE as independent evidence that sim RL turns compute into coverage; neither has a page.
+- [ ] **Flexion's Reflect v1.5**: no separate release page found; check whether it exists and whether the v1.0 VLA layer remains.
 
 ## [2026-12-10] From the MyoPro ingest
 - [x] ~~Ingest Page et al. 2020~~ *(2026-12-10, full text)*.

@@ -2,9 +2,9 @@
 title: Visual navigation policies (GNM → ViNT → NoMaD → LogoNav → OmniVLA)
 type: concept
 created: 2026-09-11
-updated: 2026-11-10
-sources: 11
-tags: [navigation, visual-navigation, goal-conditioned, topological-memory, gnm, vint, nomad, logonav, omnivla, berkeley, rail, cross-embodiment, sidewalk-robot, normalized-actions, modality-dropout]
+updated: 2026-12-13
+sources: 12
+tags: [navigation, far-1-navigation, pretraining-scaling, visual-navigation, goal-conditioned, topological-memory, gnm, vint, nomad, logonav, omnivla, berkeley, rail, cross-embodiment, sidewalk-robot, normalized-actions, modality-dropout]
 ---
 
 # Visual navigation policies
@@ -41,6 +41,20 @@ Everything above is the RAIL image-goal line: ~50M-parameter models, normalized 
 
 **[Robostral Navigate](../../sources/robostral-navigate-paper.md)** ([Mistral AI](../../entities/mistral-ai.md), 2026-07) now tops this lineage's scoreboard: **77.4% R2R-CE / 75.1% RxR-CE** val-unseen SR from a single RGB camera, vs GA-VLN's 61.0 and the strongest monocular prior (Qwen-RobotNav-4B) at 66.9. It connects the two lineages in one respect. Its action is **pointing at a pixel**, the VLM-scale restatement of GNM's lesson that an embodiment-free action space is the cross-embodiment trick; here it's image-space rather than normalized metric. Same weights drive a [Galaxea R1](../../entities/galaxea-r1.md) and a Hiwonder JetAuto through a 121M diffusion head and per-robot tracker. Two cautions before comparing it with the discrete-action rows: the benchmark runs use **Habitat's pathfinder between its waypoints** (a waypoint-track setting), and the reported checkpoint equals the run's peak on the reported split. Its reusable contribution is a training trick: **episode packing behind a prefix-tree attention mask**, which cuts tokens 22× and applies to any history-conditioned policy.
 
+## A third approach: navigation inside base-model pre-training (FAR-1 Navigation, 2026-12)
+
+[Amazon FAR](../../entities/amazon-far.md)'s **FAR-1 Navigation** ([blog](../../sources/amazon-far-1-navigation-blog.md)) sits between the two lineages. Like the MLLM-VLN line it is a large multimodal model; like the RAIL line it covers several goal types (point, image, object, human tracking, language) from one camera, here a single **90° pinhole RGB** view. What is new is where navigation enters: **in the base model's pre-training**, with more than 100,000 hours of real-world navigation video mixed into a general VLM mixture, rather than post-trained onto a finished VLM. Then SFT on curated expert demonstrations and GRPO RL with one reward shared across tasks.
+
+The SFT recipe is a catalogue of fixes for imitation's known failure modes: **clearance-aware** expert paths (shortest paths graze obstacles and the student then collides), **prompt-conditioned** routes ("avoid traffic", "avoid gardens"), and **scripted mistakes with only the corrections supervised**, a DAgger-like widening of state coverage without an online expert. RL then covers what SFT cannot: the policy's own late turns and early STOPs.
+
+Company-reported results on 10 simulated benchmarks: average 66.7% (SFT only) → 72.6% (+ navigation pre-training) → 78.7% (+ VLM mixture) → 87.6% (+ RL); after RL above the best prior model on every benchmark, including **R2R-CE 82.1 / RxR-CE 82.6**. Pre-training scaling from 0.05T to 4.50T tokens moved the SFT average 71.2% → 76.0%. Frontier VLMs at high reasoning effort are already strong navigators on the same suite (GPT-6.2 Astra at maximum effort averages 89.0) at roughly 70 times FAR-1's estimated cost per decision. No real-robot results and no released weights ([blog](../../sources/amazon-far-1-navigation-blog.md)).
+
+> [!warning] Contradiction: who "tops" VLN-CE
+> This page said [Robostral Navigate](../../sources/robostral-navigate-paper.md) "now tops this lineage's scoreboard" at 77.4% R2R-CE / 75.1% RxR-CE, with Qwen-RobotNav-4B at 66.9 as the strongest monocular prior. The [FAR-1 Navigation post](../../sources/amazon-far-1-navigation-blog.md) lists higher numbers from others: **LightNav-0.5 79.5 / 80.8** (panoramic RGB; FAR reproduced the RxR number under the official "non-sliding" protocol), a Qwen RobotNav 8B (panoramic) variant at 72.1 / 76.5, and its own **82.1 / 82.6** from one 90° camera. Protocols differ: Robostral runs Habitat's pathfinder between its waypoints, and several of the others use panoramic input. Read "tops" as "tops among single-camera results in the sources ingested before December 2026"; FAR-1's single-camera number is higher still, but it is company-reported without episode counts or intervals.
+
+> [!note] Generic pre-training is not losing here
+> The "generic visual pretraining keeps losing" pattern above compared ImageNet-style or manipulation backbones against navigation data. FAR's ablation is a different comparison: adding a **general VLM pre-training mixture on top of navigation video** raised the SFT average from 72.6% to 78.7%. Both can be true: generic pre-training alone does not replace navigation data, but at this scale it adds to it.
+
 ## Where it meets the rest of the wiki
 
 - **Evaluation.** The [Earth Rover Challenge](../../sources/earth-rover-challenge-frodobots-2k.md) is the standing multi-city benchmark for this class; MBRA's six-country deployment and ViNT's kilometer runs are the research-side versions. Metrics worth keeping: mean progress (GNM), max displacement without intervention (ViNT), SPL (ViNT), coverage rate (MBRA) — all partial-credit, all on the [robot policy evaluation](robot-policy-evaluation.md) page.
@@ -52,7 +66,8 @@ Everything above is the RAIL image-goal line: ~50M-parameter models, normalized 
 
 - [GNM](../../sources/gnm-paper.md), [ViNT](../../sources/vint-paper.md), [NoMaD](../../sources/nomad-paper.md), [MBRA / LogoNav](../../sources/mbra-paper.md), [OmniVLA](../../sources/omnivla-paper.md) — all ingested.
 - [Earth Rover Challenge site + FrodoBots-2K card](../../sources/earth-rover-challenge-frodobots-2k.md) — data and benchmark.
-- [Robostral Navigate](../../sources/robostral-navigate-paper.md) — current VLN-CE SOTA claim; pointing actions, sim-only, prefix-tree SFT + CISPO RL.
+- [Robostral Navigate](../../sources/robostral-navigate-paper.md) — VLN-CE SOTA claim as of 2026-07; pointing actions, sim-only, prefix-tree SFT + CISPO RL.
+- [FAR-1 Navigation](../../sources/amazon-far-1-navigation-blog.md) — five task types, one camera, navigation in base-model pre-training; higher VLN-CE numbers claimed (company-reported, sim-only).
 
 ## Related concepts
 
@@ -72,3 +87,4 @@ Everything above is the RAIL image-goal line: ~50M-parameter models, normalized 
 - [GA-VLN](../../sources/ga-vln-paper.md) — the MLLM-VLN lineage's first primary here; BEV tokens instead of video frames.
 - [Robostral Navigate paper](../../sources/robostral-navigate-paper.md) — Mistral's 8B pointing-based VLN model; tops R2R-CE/RxR-CE under a waypoint + pathfinder protocol.
 - [R²D²: mobility and whole-body control](../../sources/nvidia-r2d2-mobility-whole-body-control-blog.md) — COMPASS and X-Mobility, distilled cross-embodiment navigation.
+- [FAR-1 Navigation (Amazon FAR blog)](../../sources/amazon-far-1-navigation-blog.md) — generalist navigation from one 90° camera; >100,000 h navigation video in pre-training, SFT with scripted recoveries, GRPO RL; frontier-VLM cost comparison.

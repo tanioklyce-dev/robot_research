@@ -3,8 +3,8 @@ title: Newton physics engine
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-11-29
-sources: 17
+updated: 2026-12-13
+sources: 18
 tags: [physics-engine, gpu, openusd, usdphysics, warp, linux-foundation]
 ---
 
@@ -44,6 +44,10 @@ Isaac Lab's native **BAM servo actuator** runs only on Newton with `MJWarpSolver
 
 Newton is used for sensing as well as dynamics in NVIDIA's Microduck obstacle-avoidance tutorial: `MicroDuckToFCamera` extends Newton's `LegacyMultiMeshRayCasterCamera` to emulate a VL53L5CX 8×8 time-of-flight sensor at 15 Hz, with noise, delay, dropout and mount-pose randomization ([NVIDIA on HF](../sources/hf-nvidia-microduck-obstacle-avoidance.md)). The class name says "Legacy"; the post does not say what replaces it.
 
+## Adopted for production RL training: Flexion FUSE (2026-12)
+
+[Flexion](flexion.md) says it "fully adopted Newton" for its skill pipeline, customizing it "down to the kernel level" and co-designing environment physics with the model and compute; it reports training **1.7 to 4.8 times faster than on Isaac Lab with PhysX**, depending on the skill (company-reported; the figure also shows Isaac Lab with its Newton backend, values not captured) ([FUSE](../sources/flexion-fuse-post-training-blog.md)). Flexion puts its total throughput at about 300 simulated robot-years a day.
+
 ## Related
 - [MuJoCo Warp](mujoco-warp.md) — a component of Newton, jointly maintained by [Google DeepMind](google-deepmind.md) and NVIDIA.
 - [OpenUSD](openusd.md) — the scene/physics substrate Newton consumes and extends.
@@ -52,6 +56,7 @@ Newton is used for sensing as well as dynamics in NVIDIA's Microduck obstacle-av
 - [NVIDIA](nvidia.md), [Google DeepMind](google-deepmind.md) — co-developers.
 
 ## Mentioned in
+- [FUSE (Flexion)](../sources/flexion-fuse-post-training-blog.md) — Newton as Flexion's simulator; 1.7-4.8× faster than Isaac Lab with PhysX (its own stack vs the baseline).
 - [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — Newton's raycast camera used to emulate an 8×8 ToF sensor for a navigation policy.
 - [SOMA Retargeter post](../sources/nvidia-soma-retargeter-blog.md) — Newton's inverse-kinematics solver, on Warp, is the retargeting solver.
 - [NVIDIA/soma-retargeter v0.2.0](../sources/soma-retargeter-github.md) — specifically Newton's Levenberg–Marquardt IK, 24 iterations per frame with CUDA-graph capture; v0.2.0 requires Newton 1.3.0 and Warp 1.14.

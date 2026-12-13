@@ -3,8 +3,8 @@ title: Unitree G1
 type: entity
 subtype: robot
 created: 2026-05-08
-updated: 2026-12-06
-sources: 32
+updated: 2026-12-13
+sources: 34
 tags: [unitree-g1, humanoid, bipedal, china, affordable, accessible, groot, whole-body-control]
 ---
 
@@ -77,6 +77,8 @@ The same paper gives the assessed unit's compute as an RK3588 with 8 GB RAM, run
 - [Humanoid platforms survey](../syntheses/platforms/humanoid-platforms-survey.md) — landscape; G1 is the educational-research bridge.
 
 ## Mentioned in
+- [FUSE (Flexion)](../sources/flexion-fuse-post-training-blog.md) — the reference robot for Flexion's skill-port times: skills first built on the G1 (6 hours to 6 months) and ported to other robots at a median under 10% of that time (company-reported).
+- [FAR-1 Navigation (Amazon FAR)](../sources/amazon-far-1-navigation-blog.md) — a G1 appears only in an illustrative animation of expert paths; no G1 results.
 - [Isaac ROS release notes](../sources/isaac-ros-release-notes-and-platforms.md) — Isaac ROS 5.1.0 restores the GR00T reference architecture for the G1 on ROS 2 Lyrical.
 - [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — SONIC decoder on the G1 (64-dimensional motion tokens to 50 Hz joint targets) and a 23-DoF variant.
 - [SOMA Retargeter post](../sources/nvidia-soma-retargeter-blog.md) — the default configuration in SOMA Retargeter v0.2, with a bundled reference walk; SONIC's SOMA converter targets G1.
