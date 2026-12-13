@@ -2,8 +2,8 @@
 title: Tactile sensing
 type: concept
 created: 2026-09-07
-updated: 2026-11-10
-sources: 9
+updated: 2026-12-13
+sources: 12
 tags: [tactile-sensing, gelsight, vision-based-tactile, slip-detection, force-torque, visuo-tactile, contact-rich, multimodal-fusion]
 ---
 
@@ -19,6 +19,7 @@ The distinction that matters is **distribution versus resultant**. A wrist-mount
 
 - **Vision-based tactile** — a camera behind a deformable gel membrane, reading contact geometry from the gel's deformation. The **GelSight** family dominates robot learning use. High spatial resolution; bulky; a full image pipeline per fingertip. Task-adapted geometries (hemispherical, finger-shaped) extend it beyond the original flat pad.
 - **Tactile arrays / skins** — flexible, low-cost, arrayable taxel grids. Lower resolution, far easier to distribute over a hand or a link.
+- **Soft strain sensors** — stretchable tracks whose resistance changes as the surface bends or folds. They report shape first and touch only indirectly. See [below](#soft-strain-skins-shape-and-touch-in-one-signal).
 - **Proprioceptive contact estimation** — not a sensor: an observer that estimates contact state from joint torques and motion. The fallback when no tactile hardware exists.
 
 ## What touch buys that a wrist sensor cannot
@@ -69,6 +70,16 @@ Caveats: **20 trials per cell**, one robot, one sensor model, 100 demos per task
 
 NVIDIA's TacSL simulates visuotactile images and force fields on the GPU, reportedly over 200× faster than earlier methods ([assembly digest](../../sources/nvidia-r2d2-robotic-assembly-blog.md)). VT-Refine builds on it: a bimanual policy pretrained on about 30 real demonstrations is fine-tuned with RL in simulation. Real success rises about 20% with vision alone and about 40% with vision plus touch ([digest](../../sources/nvidia-r2d2-neural-robot-learning-blog.md)). Both figures come from vendor summaries of the papers.
 
+## Soft strain skins: shape and touch in one signal
+
+Two EPFL papers use the same kind of sensor, a gallium film about 1.5 μm thick in a silicone sheet. The trace is winding because the material's gauge factor is only about 1.
+
+- **On a person.** Sensors about 100 μm thick over the finger joints tracked one volunteer's hand. Readings repeated to within 2 to 7° across a session but were up to 11° off camera motion capture ([Dejace et al. 2019](../../sources/dejace-gallium-thin-film-motion-sensors.md)). They measure bending, not force.
+- **On a robot.** Bonded to a vacuum-driven foam actuator, the sensor gave the bend angle for closed-loop control and also noticed a person's touch, which steered the arm ([Robertson et al. 2019](../../sources/robertson-bimodal-vspa-liquid-metal-skin.md)). No tracking error or touch-detection rate is given.
+
+> [!note] One signal, two causes
+> A strain skin cannot by itself say whether it bent because the robot moved or because someone pushed. Robertson et al. show each use separately, not both at once. This is the wiki's observation.
+
 ## Related concepts
 
 - [Contact-rich manipulation](contact-rich-manipulation.md) — the task class, and why vision degrades exactly at contact.
@@ -84,6 +95,9 @@ Vision-based tactile is the research default and GelSight the reference design; 
 
 ## Mentioned in
 
+- [Gallium thin-film motion sensors (Dejace et al.)](../../sources/dejace-gallium-thin-film-motion-sensors.md) — thin strain sensors for finger joints.
+- [Vacuum-powered soft actuators with a liquid metal skin (Robertson et al.)](../../sources/robertson-bimodal-vspa-liquid-metal-skin.md) — one sensor for shape feedback and user touch.
+- [Sensor glove for grasp intention (Hennig et al.)](../../sources/hennig-sensor-glove-grasp-intention.md) — contact sensing on the wearer as a command; abstract only.
 - [Safe Learning for Contact-Rich Robot Tasks (survey)](../../sources/safe-learning-contact-rich-survey.md) — §3.3.5, the source for this page.
 - [τ: Touch-Augmented VLA](../../sources/tau-touch-augmented-vla-paper.md) — the measured ablation: 28.75% → 71.25% on contact-rich tasks from adding tactile to the same backbone.
 - [Robot Research Direction (first-party notes)](../../sources/robot-research-direction-notes.md) — τ's 20%→60% and 28.75%→71.25% as open question #6 (the sensing mixture); the cheap wrist-F/T substitute remains the filed experiment.

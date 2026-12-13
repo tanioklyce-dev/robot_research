@@ -10,6 +10,10 @@ tags: [backlog, lint, todo, knowledge-gaps]
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
 
+## [2026-12-13] From the soft-sensing and grasp-intention ingest
+- [ ] **Hennig et al. 2020 full text** (doi 10.1109/BioRob49111.2020.9224463): paywalled at IEEE; the [page](sources/hennig-sensor-glove-grasp-intention.md) is abstract-only. Check the ETH Research Collection by hand (it refuses automated access). Wanted: sensor type and placement, trial counts, the pilot user's results, whether release is detected.
+- [ ] **EPFL soft bioelectronics lab (Lacour)** now appears on three source pages with no entity page; file one if more of its work is ingested.
+
 ## [2026-12-13] From the Coconut / LatentMAS / Universal Neuralese ingest
 - [ ] **LatentCommBench** (cited by Universal Neuralese §5: on average no latent method beats text or single-model baselines) and **Cheng et al., "A causal audit of relayed KV caches in multi-agent LLMs"** (arXiv 2608.04893). These are the controls the latent-communication claims need.
 - [ ] **Cache-to-Cache (C2C)** (arXiv 2510.03215), the translator design Universal Neuralese builds on, and **Plato's Key** / the **Platonic Representation Hypothesis** (the cross-family alignment premise).

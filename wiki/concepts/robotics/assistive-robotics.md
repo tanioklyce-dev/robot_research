@@ -2,8 +2,8 @@
 title: Assistive Robotics
 type: concept
 created: 2026-05-09
-updated: 2026-12-10
-sources: 75
+updated: 2026-12-13
+sources: 77
 tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot, accessibility]
 ---
 
@@ -17,10 +17,23 @@ tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot
 - The concept of **"assistive autonomy"** — user directs the robot via a GUI + camera view, rather than full autonomy — is the practical operating model for current-generation assistive manipulation.
 
 ### Wearable assistive devices
-- **RELab tenoexo** (ETH Zurich) — robotic hand orthosis; <150g hand module; 5N per finger; immediate functional benefit in spinal cord injury adults and children ([RELab tenoexo](../../sources/relab-ethz-tenoexo.md)). Parallel to soft robotics / exoskeleton work at Virginia Tech ([Assistive Robotics Lab](../../sources/virginia-tech-assistive-robotics-lab.md)).
-- **[Carbonhand](../../entities/carbonhand.md)** (Bioservo) — a commercial tendon-driven soft glove, up to 20 N per finger on three fingers, about 700 g with a waist-worn unit. Like the tenoexo it keeps motors off the hand and assists closing only. A six-week home trial in 63 people found a 1.9 kg gain in bare-hand grip and reported nothing measured with the glove on ([Kottink et al.](../../sources/kottink-carbonhand-home-use-therapy-effect.md)).
+- **RELab tenoexo** (ETH Zurich) — robotic hand orthosis; <150g hand module; 5N per finger; motors drive both closing and opening. The project page claims an "immediate functional benefit" in adults with spinal cord injury and in children; the adult study behind it scored five people, and the mean gain was not significant ([RELab tenoexo](../../sources/relab-ethz-tenoexo.md); [Dittli et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10693050)). Parallel to soft robotics / exoskeleton work at Virginia Tech ([Assistive Robotics Lab](../../sources/virginia-tech-assistive-robotics-lab.md)).
+- **[Carbonhand](../../entities/carbonhand.md)** (Bioservo) — a commercial tendon-driven soft glove, up to 20 N per finger on three fingers, about 700 g with a waist-worn unit. Like the tenoexo it keeps motors off the hand; unlike the tenoexo, which also drives the fingers open, it assists closing only. A six-week home trial in 63 people found a 1.9 kg gain in bare-hand grip and reported nothing measured with the glove on ([Kottink et al.](../../sources/kottink-carbonhand-home-use-therapy-effect.md)).
 - **[MyoPro](../../entities/myopro.md)** (Myomo) — a commercial rigid arm brace driven by the wearer's own muscle signals: powered elbow (about 7 N·m) and a three-finger grasp (about 11 N pinch), 1.4 to 1.8 kg on the arm, around $33k to $66k under Medicare's 2024 fee schedule. Where Carbonhand strengthens a grip the wearer can form, MyoPro moves an arm that barely moves. A maker-funded home study in 18 stroke survivors found tasks were completed far more often with it on ([Chang et al.](../../sources/chang-myopro-3-month-home-use.md)); a ten-person randomised pilot in spinal cord injury did not separate it from conventional therapy on the trained arm ([Androwis et al.](../../sources/androwis-myopro-sci-pilot-rct.md)). Specifications are from the [maker's pages](../../sources/myomo-myopro-product-pages.md). An earlier elbow-only brace added nothing to task practice in a 31-person stroke trial ([Page et al.](../../sources/page-myoelectric-bracing-stroke-rct.md)).
 - **With-device evidence for powered gloves is thin and mixed.** The Harvard fabric glove raised a hand-function score from 54% to 87% in nine people with spinal cord injury, with a 5 kg control box and a researcher pressing the buttons ([Cappello et al.](../../sources/cappello-fabric-soft-robotic-glove-sci.md)). An earlier glove built on Bioservo's technology made every daily task slower in 28 older adults ([Radder et al.](../../sources/radder-ironhand-feasibility-assistive-function.md)). Carbonhand's own manual gives about 8 hours of battery and warns that one carrying strap contains magnets ([Bioservo](../../sources/bioservo-carbonhand-manual-and-product-page.md)).
+
+#### How a worn hand robot knows what its wearer wants
+
+A powered glove or brace needs a command at the moment of grasp. The wiki's sources show four ways:
+
+| Signal | Example | Needs from the wearer |
+|---|---|---|
+| Buttons or a control box | NeoMano's remote ([reseller listing](../../sources/neomano-reseller-listing-and-neofect-blog.md)); the Harvard fabric glove, its control box operated by a researcher ([Cappello et al.](../../sources/cappello-fabric-soft-robotic-glove-sci.md)) | a free hand or a helper |
+| Muscle signals | [MyoPro](../../entities/myopro.md) | a usable signal in the weak arm |
+| Fingertip force | [Carbonhand](../../entities/carbonhand.md) | a grip already started |
+| Contact with the object | sensor glove for the tenoexo ([Hennig et al. 2020](../../sources/hennig-sensor-glove-grasp-intention.md)) | reaching and touching the object |
+
+The contact glove detected grasps with a 93.1% true positive and 97.6% true negative rate in **three able-bodied people**. One person with spinal cord injury tried it, and the abstract gives no figures for them. Only the abstract was read. Thin strain sensors on the finger joints are another possible input, shown so far only for hand tracking in one volunteer ([Dejace et al. 2019](../../sources/dejace-gallium-thin-film-motion-sensors.md)). The "needs" column is the wiki's reading.
 
 ### Social and educational assistive robots
 - **Furhat**, **Social Robot Haru**, **QT Robot**, **Buddy** — robots supporting older adults' social connection, children's educational tasks, and emotional wellbeing ([ITU AI for Good, 2023](../../sources/itu-aiforgood-assistive-robots.md)).
@@ -117,12 +130,13 @@ Dated, scoreable predictions through 2030 (homes with an assistive mobile manipu
 
 ## Mentioned in
 
-> [!note] Curated list — **55** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **77** source pages link here; the ones below are those that shaped this page.
 
 - [Hello Robot NIA Phase IIB grant](../../sources/hello-robot-nia-phase-iib-grant.md) — a federally funded three-year study of a mobile manipulator for cognitive, not mobility, impairment.
 - [IEEE Spectrum — Stretch assistive robot](../../sources/ieee-spectrum-stretch-assistive.md)
 - [ITU AI for Good — assistive robots](../../sources/itu-aiforgood-assistive-robots.md)
 - [RELab tenoexo](../../sources/relab-ethz-tenoexo.md)
+- [Sensor glove for grasp intention (Hennig et al. 2020)](../../sources/hennig-sensor-glove-grasp-intention.md) — contact with the object as the command for the tenoexo; abstract only
 - [Virginia Tech Assistive Robotics Lab](../../sources/virginia-tech-assistive-robotics-lab.md)
 - [Stanford HAI — AI Index Report 2026](../../sources/stanford-hai-ai-index-2026.md)
 - [HCR Lab Publications](../../sources/hcrlab-publications.md)

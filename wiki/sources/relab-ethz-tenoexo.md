@@ -22,15 +22,19 @@ Project page for the tenoexo, RELab ETH Zurich's wearable robotic hand orthosis 
 - Fabrication: 3D-printed + laser cutting
 - Actuation: remote with 3-layered compliant sliding spring mechanism
 - Thumb: actuated for opposition and lateral grasping
+- Direction of assistance: active finger flexion **and** extension, with opening force deliberately limited to avoid overstretching ([Dittli et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10693050); not stated on the project page)
 
 ## Research directions
 - Unsupervised home-based therapy via mobile apps
-- Intention detection for user control
+- Intention detection for user control. A 2020 conference paper from the lab describes a contact-sensing glove built for the tenoexo ([Hennig et al.](hennig-sensor-glove-grasp-intention.md), abstract only)
 - Pediatric optimization (PEXO variant)
 - Multi-population clinical evaluation
 
 ## Results
 "Immediate functional benefit in adults after spinal cord injury" and children with severe hand impairment.
+
+> [!note] The adult study is weaker than the project page's wording *(added 2026-12-13)*
+> [Dittli et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10693050) scored five people with spinal cord injury on the Action Research Arm Test with and without the device. The mean change was +5.8 points (p = 0.28). Four improved; pinch subscores fell for most. Donning averaged 295 s and usability was 60.6 out of 100. One participant left the study after their passive tenodesis grasp loosened for almost two weeks, with later pain. The paper gives 120 g on the hand and 492 g in the back module, lighter than the project page's figures. Consulted for these points only; not ingested as its own source.
 
 ## Team
 - Prof. Roger Gassert, Prof. Olivier Lambercy (leadership)
