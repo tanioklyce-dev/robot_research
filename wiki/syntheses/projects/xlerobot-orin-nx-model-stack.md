@@ -2,7 +2,7 @@
 title: XLeRobot on Jetson Orin NX 16 GB — model stack for speech, reasoning, navigation and manipulation
 type: synthesis
 created: 2026-09-28
-updated: 2026-11-29
+updated: 2026-12-16
 tags: [xlerobot, orin-nx, dgx-spark, model-selection, speech, asr, tts, wake-word, gemma4, molmo2-er, nav2, rtab-map, act, smolvla, groot, off-board-inference, graceful-degradation, memory-budget, projects]
 ---
 
@@ -112,7 +112,7 @@ Nav2 + RTAB-Map in localization-only mode + D435i + STS3215 wheel-encoder odomet
 | | **Orin NX 16 GB + Spark** (this page) | **Thor, all onboard** ([page](xlerobot-thor-model-stack.md)) |
 |---|---|---|
 | Binding constraint | **Memory** (16 GB unified) + network | **GPU time** at the 70 W mode |
-| Where the VLA runs | Spark (~6–9 Hz GR00T est. on Wi-Fi) | Onboard (~6–7 Hz GR00T est. at 70 W; 10.9 Hz at 120 W) |
+| Where the VLA runs | Spark (~6–9 Hz GR00T est. on Wi-Fi) | Onboard (GR00T N1.7: 25.1 Hz at MAXN, ~15 Hz est. at 70 W) |
 | Planner | E2B/E4B onboard, escalates to 31B | E4B/12B onboard |
 | Spatial grounding | Spark | Onboard |
 | Works with no network | Speech, stop, small planner, nav, **ACT skills** | Everything |

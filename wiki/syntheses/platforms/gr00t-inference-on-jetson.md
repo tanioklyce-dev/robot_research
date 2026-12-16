@@ -74,7 +74,7 @@ Two operational constraints from that source, both hard: **engines are strictly 
 
 ## Related
 - [XLeRobot on AGX Orin 64 GB — model stack](../projects/xlerobot-agx-orin-model-stack.md) — the 5.8 Hz AGX Orin figure in use: hybrid onboard/Spark GR00T routing, the 50 W power-mode argument (memory clock holds at 3200 MHz while GPU clock drops 37%).
-- [XLeRobot on Thor — model stack](../projects/xlerobot-thor-model-stack.md) — GR00T N1.7 as step 3 of the manipulation ladder; extrapolates ~6–7 Hz at the 70 W battery mode (unmeasured).
+- [XLeRobot on Thor — model stack](../projects/xlerobot-thor-model-stack.md) — GR00T N1.7 as step 3 of the manipulation ladder; extrapolates ~15 Hz for N1.7 at the 70 W battery mode (unmeasured).
 - [Control-rate ladder](control-rate-ladder.md) — where GR00T's 5.8 / 10.9 / 22–24 Hz sit relative to every other rate in the wiki, from LLM planners at 0.2–0.4 Hz to servo loops at 1 kHz.
 
 - [Isaac GR00T docs — TensorRT optimization](../../sources/isaac-gr00t-tensorrt-deployment-docs.md) — the official benchmark table (N1.6).

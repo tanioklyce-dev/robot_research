@@ -2,7 +2,7 @@
 title: XLeRobot on Jetson AGX Orin 64 GB — model stack for speech, reasoning, navigation and manipulation
 type: synthesis
 created: 2026-09-28
-updated: 2026-11-29
+updated: 2026-12-16
 tags: [xlerobot, agx-orin, dgx-spark, model-selection, speech, asr, tts, wake-word, gemma4, molmo2-er, nav2, rtab-map, act, smolvla, groot, molmoact2, hybrid-inference, memory-budget, power-modes, projects]
 ---
 
@@ -142,7 +142,7 @@ As on every tier, the wiki names the speech tools (sherpa-onnx, Whisper, Parler-
 |---|---|---|---|
 | Binding constraint | **Memory** + network | **GPU throughput** at battery modes | GPU time at the 70 W mode |
 | Spark's role | **Required** beyond ACT | **Optional accelerator** | Training only |
-| GR00T N1.7 rate | ~6–9 Hz (Spark, Wi-Fi est.) | **5.8 Hz** measured (mode unstated); ~3.5–5 Hz at 50 W est.; Spark when faster | 10.9 Hz official, 22–24 Hz community; ~6–7 Hz at 70 W est. |
+| GR00T N1.7 rate | ~6–9 Hz (Spark, Wi-Fi est.) | **5.8 Hz** measured (mode unstated); ~3.5–5 Hz at 50 W est.; Spark when faster | 25.1 Hz at MAXN with mixed NVFP4 ([tutorial](../../sources/jetson-ai-lab-groot-n17-on-thor.md)); ~15 Hz at 70 W est. |
 | Planner onboard | E2B/E4B | **E4B / 12B** | E4B / 12B |
 | Pointing (Molmo2-ER) | Spark | **Onboard** | Onboard |
 | Works with no network | Speech, stop, small planner, nav, ACT | **Everything, slower** | Everything |

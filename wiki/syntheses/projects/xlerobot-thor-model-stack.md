@@ -36,7 +36,7 @@ Which models should an [XLeRobot](../../entities/xlerobot.md) run onboard a [Jet
 | **Planner** | **[Gemma 4](../../entities/gemma4.md) E4B** or **12B**. These are the sizes with **native audio input**. Emits tool calls to the [ROS 2↔MCP server](../../sources/ros2-mcp-server-github.md) | Between skills (≪1 Hz) | GPU, bursty | Sized; **no Thor tok/s** |
 | **Spatial grounding** | **[Molmo2-ER-4B](../../entities/molmo2-er.md)** as a planner tool (`point_at`, `where_to_stand`) | On demand | GPU, bursty | Benchmarked, **not on Jetson** |
 | **Navigation** | **[Nav2](../../entities/nav2.md) + [RTAB-Map](../../entities/rtab-map.md) (localization mode) + D435i + wheel odometry** | 10–20 Hz | Mostly CPU | **Measured on a weaker board** |
-| **Manipulation** | **[ACT](../../entities/act.md) → [SmolVLA](../../entities/smolvla.md) → [GR00T N1.7](../../entities/nvidia-groot.md)**; **[MolmoAct2-SO100_101](../../entities/molmoact2.md)** as an experiment | 10–25 Hz while manipulating | GPU, sustained | GR00T only has **Thor numbers** |
+| **Manipulation** | **[ACT](../../entities/act.md) → [SmolVLA](../../entities/smolvla.md) → [GR00T N1.7](../../entities/nvidia-groot.md)**; **[MolmoAct2-SO100_101](../../entities/molmoact2.md)** as an experiment | 10–25 Hz while manipulating | GPU, sustained | ACT, SmolVLA and GR00T N1.7 have **Thor latency**; none has Thor task success |
 | **Speech out** | sherpa-onnx TTS (or Parler-TTS) | Event-driven | CPU / brief GPU | Named only |
 
 ## 1. Speech I/O
@@ -78,19 +78,32 @@ Read back commands that **move the robot somewhere new or grasp something**. Don
 
 **Language-conditioned navigation is handled by composition, not by a VLN model.** "Go to the kitchen table" becomes a planner call `goto("kitchen table")` against a named-pose map. "Go to the red chair" becomes `point_at("red chair")` → depth → a Nav2 goal. That second path is an open-parts approximation of what [Robostral Navigate](../../sources/robostral-navigate-paper.md) does end to end: pointing at the next waypoint in image space. Robostral itself is **closed**, and its benchmark numbers use a map-based oracle planner, so it isn't an option here. The point → depth → Nav2 composition is **untested**.
 
-## 4. Manipulation — a four-step ladder
+## 4. Manipulation — scripted picking first, then a four-step ladder
+
+### Step 0: a camera-planned scripted pick (no demonstrations)
+
+*Added 2026-12-16 as a design recommendation, not a sourced result.* For simple objects in a known workspace, a pick can be planned instead of learned: detect the object, convert its position to the arm's frame with a calibrated camera, and run a fixed approach, close and lift. The top-down grasps that suit this [5-DoF arm](five-dof-arms-in-robotwin.md) make that geometry simple.
+
+- **What it buys**: no demonstration data, failures that can be traced to detection, calibration or grasp, and a **baseline success rate** that a learned policy has to beat.
+- **Where it stops**: clutter, irregular or deformable objects, contact-rich tasks, and anything that needs correction while moving. [6-DOF grasp generation](../../concepts/robotics/six-dof-grasp-generation.md) extends the modular approach to new shapes; the ladder below replaces it with a policy.
+- **Keep the interface**: expose it as the same `pick(object)` call, so a learned policy can replace the script later without changing the planner.
+
+### The learned ladder
 
 | Step | Policy | Why at this step | Evidence |
 |---|---|---|---|
-| 1 | **[ACT](../../entities/act.md)**, one task, ~50 demos | The only policy measured at control rate on any Jetson | 36 ms / **27.8 Hz** on an Orin Nano ([Cutting the Cord](../../sources/cutting-the-cord-untethered-xlerobot.md)) |
-| 2 | **[SmolVLA](../../entities/smolvla.md)** (450M), multi-task | Trained and validated on the SO-100/101, this exact arm; language-conditioned, so the planner's `pick(object)` maps directly onto it | **78.3%** real multi-task vs ACT 48.3% ([bring-up plan](xlerobot-nav-manip-teleop-bringup.md)); 1.4 Hz on an Orin Nano, **unmeasured on Thor** |
-| 3 | **[GR00T N1.7](../../entities/nvidia-groot.md)** (3B), when SmolVLA stops generalizing | Native LeRobot policy with an SO-101 walkthrough ([GR00T 1.7 in LeRobot](../../sources/nvidia-isaac-teleop-gr00t17-lerobot-blog.md)); **the only 3B-class policy with Thor numbers** | N1.6 on Thor: **10.9 Hz** official TensorRT, **22–24 Hz** community kernels; power mode unstated. **N1.7: 25.1 Hz** at MAXN with mixed NVFP4 and one camera ([GR00T on Jetson](../platforms/gr00t-inference-on-jetson.md)) |
+| 1 | **[ACT](../../entities/act.md)**, one task, ~50 demos | Smallest and fastest; needs only one task's demonstrations | 36 ms / **27.8 Hz** on an Orin Nano ([Cutting the Cord](../../sources/cutting-the-cord-untethered-xlerobot.md)); **3.9 ms per chunk on Thor**, compiled ([PyTorch blog](../../sources/pytorch-executorch-tensorrt-robot-policies.md)) |
+| 2 | **[SmolVLA](../../entities/smolvla.md)** (450M), multi-task | Trained and validated on the SO-100/101, this exact arm; language-conditioned, so the planner's `pick(object)` maps directly onto it | **78.3%** real multi-task vs ACT 48.3% ([bring-up plan](xlerobot-nav-manip-teleop-bringup.md)); 1.4 Hz on an Orin Nano; **29.6 ms per chunk on Thor**, compiled (165.1 ms eager; [PyTorch blog](../../sources/pytorch-executorch-tensorrt-robot-policies.md)) |
+| 3 | **[GR00T N1.7](../../entities/nvidia-groot.md)** (3B), when SmolVLA stops generalizing | Native LeRobot policy with an SO-101 walkthrough ([GR00T 1.7 in LeRobot](../../sources/nvidia-isaac-teleop-gr00t17-lerobot-blog.md)) | N1.6 on Thor: **10.9 Hz** official TensorRT, **22–24 Hz** community kernels; power mode unstated. **N1.7: 25.1 Hz** at MAXN with mixed NVFP4 and one camera; 59.7 ms per chunk via ExecuTorch ([GR00T on Jetson](../platforms/gr00t-inference-on-jetson.md)) |
 | 4 (exp.) | **[MolmoAct2-SO100_101](../../entities/molmoact2.md)** (5B, ~16 GB bf16) | Best open real-world SO-100 result; Thor is the first tier it fits on | **56.7%** zero-shot real SO-100 ([MolmoAct2](../../entities/molmoact2.md)); **no Jetson support or numbers**; the repo expects a FastAPI server, which can run on Thor itself |
 
-> [!note] What 70 W probably does to step 3
-> Taking the official 10.9 Hz and applying the ~40% GPU cut suggests **~6–7 Hz** at Mode 3. That is **an extrapolation, not a measurement**: the official benchmark's power mode is unstated, and the relationship isn't necessarily linear. GR00T emits action chunks (the LeRobot rollout executes 8–16 actions per call), so this is still workable for tabletop picks. What suffers is reactivity. If it isn't enough, the choice is Mode 2 (90 W: same GPU cut, full CPU; no help) or Mode 1 (120 W, full GPU) during manipulation only. `nvpmodel` switches at runtime, so power mode can follow the task phase.
+> [!note] The Thor figures are policy-call times
+> The ACT, SmolVLA, GR00T and π0.5 (80.5 ms) ExecuTorch figures come from one benchmark on an AGX Thor ([PyTorch blog](../../sources/pytorch-executorch-tensorrt-robot-policies.md); method in the [README](../../sources/lerobot-compiled-policies-jetson-benchmark.md)). They exclude cameras and the arm, the power mode is described only as maximum power, and no task success is reported. Each call returns a chunk: 100 actions for ACT, 50 for SmolVLA and π0.5, 16 for GR00T.
 
-**Bimanual caveat.** The public SO-101 checkpoints (SmolVLA base, MolmoAct2-SO100_101) are **single-arm**. XLeRobot's two arms need fine-tuning on your own two-arm demonstrations. Every step above starts with data collection, not a download.
+> [!note] What 70 W probably does to step 3
+> *Revised 2026-12-16.* Applying the ~40% GPU cut to N1.7's 25.1 Hz at MAXN suggests **~15 Hz** at Mode 3; the earlier estimate here, ~6–7 Hz, started from N1.6's 10.9 Hz. Both are **extrapolations, not measurements**, and the relationship isn't necessarily linear. GR00T emits action chunks (the LeRobot rollout executes 8–16 actions per call), so this is still workable for tabletop picks. What suffers is reactivity. If it isn't enough, the choice is Mode 2 (90 W: same GPU cut, full CPU; no help) or Mode 1 (120 W, full GPU) during manipulation only. `nvpmodel` switches at runtime, so power mode can follow the task phase.
+
+**Bimanual caveat.** The public SO-101 checkpoints (SmolVLA base, MolmoAct2-SO100_101) are **single-arm**. XLeRobot's two arms need fine-tuning on your own two-arm demonstrations. Every learned step above starts with data collection, not a download.
 
 ### Considered and set aside
 
@@ -115,7 +128,7 @@ Only one GPU-heavy model is active in any phase. Keep all models **resident** (1
 
 ## 6. What Thor does not fix
 
-1. **Demonstration data.** Every manipulation step above starts with teleoperated demos, and bimanual ones for XLeRobot ([bring-up plan](xlerobot-nav-manip-teleop-bringup.md)).
+1. **Demonstration data.** Every learned step above starts with teleoperated demos, and bimanual ones for XLeRobot ([bring-up plan](xlerobot-nav-manip-teleop-bringup.md)).
 2. **Serial-bus ownership.** A ROS 2 joint-state reader and LeRobot cannot both hold the FeeTech bus. That is the [Rosetta](../../entities/rosetta.md) dependency, and it is unchanged by compute.
 3. **Runtime.** At 70 W the whole robot gets **~1.4–3.0 h** on the 288 Wh pack, down from 10+ h ([power budget](xlerobot-thor-power-budget.md)).
 4. **The Spark's role changes rather than disappears.** It is no longer needed for inference. It stays the training box, and the fleet-level planner under the [fleet framework](fleet-agentic-framework.md).
@@ -124,7 +137,7 @@ Only one GPU-heavy model is active in any phase. Keep all models **resident** (1
 
 Each of these produces a number the wiki does not have:
 
-1. **Camera-to-action latency for SmolVLA and GR00T N1.7 on Thor, at Mode 3 (70 W) vs Mode 1 (120 W).** Four empty cells, and it answers whether 70 W is livable for manipulation.
+1. **Camera-to-action latency for SmolVLA and GR00T N1.7 on Thor, at Mode 3 (70 W) vs Mode 1 (120 W).** Policy-call times at maximum power now exist (§4); camera-to-action latency and both capped modes do not. It answers whether 70 W is livable for manipulation.
 2. **Speech Pipeline A vs B** (§1): word error rate and end-of-speech → first-tool-call latency, on commands recorded *on the robot with the servos and fan running*.
 3. **Gemma-4-E4B / 12B / 26B-A4B tokens/sec on Thor.** No Thor figure exists for any Gemma 4 size.
 4. **MolmoAct2-SO100_101 on Thor**: the first Jetson number for any MolmoAct2 checkpoint.

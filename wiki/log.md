@@ -7237,3 +7237,8 @@ Structure was sound: **0 broken file links, 0 orphans, 0 schema violations, all 
 - Stale claims corrected: d1 was described as API-only, but open weights date from 2026-10-07; the GR00T-on-Jetson page said no N1.7 latency and no NVFP4 path existed.
 - Flagged: "without restrictions" (d1 launch post) against a $10M revenue limit in the d1-2B licence; GR00T task success "on par" with no rates; the 6.4× over llama.cpp compares different precision and serving settings.
 - Found through NVIDIA's "Build Your Next AI Project Using Open Models on NVIDIA Jetson" (2026-12-16), which has no performance figures of its own and was not filed.
+
+## [2026-12-16] correction | XLeRobot on Thor model stack: policy latency on Thor, and a scripted pick before the learned ladder
+- [XLeRobot on Thor model stack](syntheses/projects/xlerobot-thor-model-stack.md) said SmolVLA was unmeasured on Thor and that only GR00T had Thor numbers. The [PyTorch blog](sources/pytorch-executorch-tensorrt-robot-policies.md), ingested 2026-11-29, has ACT 3.9 ms, SmolVLA 29.6 ms, GR00T 1.7 59.7 ms and π0.5 80.5 ms per chunk. Corrected, with the limits of those figures.
+- The 70 W GR00T extrapolation now starts from N1.7's 25.1 Hz (~15 Hz, still unmeasured); same change in the index, [GR00T inference on Jetson](syntheses/platforms/gr00t-inference-on-jetson.md) and the [AGX Orin](syntheses/projects/xlerobot-agx-orin-model-stack.md) and [Orin NX](syntheses/projects/xlerobot-orin-nx-model-stack.md) comparison tables.
+- Added step 0, a camera-planned scripted pick, marked as a design recommendation rather than a sourced result.
