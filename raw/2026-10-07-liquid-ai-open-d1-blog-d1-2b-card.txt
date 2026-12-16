@@ -1,0 +1,659 @@
+Source: https://www.liquid.ai/blog/open-d1
+Retrieved: 2026-12-16 (curl; article text extracted from HTML, tables flattened to | rows; figures and video not captured)
+
+
+
+# Open d1: Edge decision models for text, vision, and audio
+OCT 7, 2026Today, we release d1-3B and d1-omni-600M, two open-weight models in our d1 decision model family. 
+d1-3B scores 48.57 on the Decision Index v0.2.1 (public split), ahead of every model under 10B and on par with Decider 35B-A3B, a decision model 12x its size. It runs the full NVIDIA stack, from DGX in the data center to Jetson at the edge: d1-3B answers a question in 8 ms on an NVIDIA GeForce RTX 4090, 16 ms on a Jetson AGX Thor, and 26 ms on a Jetson AGX Orin. Even the Jetson Orin Nano runs it in 50 ms, fast enough for real-time decisions on the smallest edge hardware.
+d1-omni-600M is our first experimental checkpoint, handling both text and image, as well as text and audio. It scores 15.95 on the same index.
+d1-3B and d1-omni-600M models are available today on Hugging Face. Check out our docs on how to run them locally.
+
+## Architecture and Training
+Unlike our generative Liquid Foundation Models (LFMs), our d1 decision models don’t produce tokens. Instead, they produce an answer in a single forward pass.
+d1-3B and d1-omni-600M are trained from two very different backbones:
+d1-3B is trained from LFM2.5-VL-3B, our latest VLM, which is decoder-only. It accepts text and images as inputs.
+d1-omni-600M is trained from LFM2.5-Encoder-350M, a bidirectional encoder. It adds vision and audio encoders to handle all three modalities. It accepts either text and image, or text and audio as inputs.
+d1-3B. We averaged the weights of LFM2.5-2.6B and the text backbone of LFM2.5-VL-3B to create a better base model. We then fine-tuned checkpoints with different random seeds and data mixtures before merging them again. Training on long inputs, shuffling answer options, and fixing shortcuts in the data made a bigger difference than more advanced techniques.
+Figure 2: d1-3B architecture diagram
+d1-omni-600M. We first fine-tuned LFM2.5-Encoder-350M on decision tasks, then added audio and vision in stages. For audio, we trained a FastConformer encoder with an adapter to connect it to the backbone, then fine-tuned the audio encoder with a frozen text backbone. For vision, we took the encoder from LFM2.5-VL-450M and trained an adapter plus LoRA updates to the backbone. Those updates were active only when the input included images, and the vision encoder stayed frozen. We then fine-tuned the full model, merged the LoRA updates, and averaged the weights with the previous checkpoint to regularize the final model.
+Figure 3: d1-omni-600M architecture diagram.
+
+## Benchmarks
+Text benchmarks. We evaluated d1-3B and d1-omni-600M across seven public benchmarks covering reading comprehension, toxicity detection, intent classification, medical QA, and cross-lingual understanding.
+
+| Benchmark | d1-omni-600M | d1-3B | Decider 2B | Decider 4B |
+
+| SQuAD 2.0 | 74.0 | 85.3 | 67.7 | 76.0 |
+
+| Civil Comments | 95.8 | 93. 0 | 93.6 | 92.8 |
+
+| MASSIVE intent | 86.1 | 87.3 | 81.1 | 88.3 |
+
+| PubMedQA | 61.3 | 66.0 | 65.7 | 63.3 |
+
+| BoolQ | 77.7 | 86.7 | 87.3 | 89.0 |
+
+| XNLI | 74.7 | 85.0 | 85.0 | 88.6 |
+
+| PAWS-X | 79.5 | 76.9 | 59.5 | 69.8 |
+
+| Mean | 78.4 | 82.9 | 77.1 | 81.1 |
+Table 1: Text benchmark comparison
+d1-3B leads with a mean of 82.9, the highest in the table and ahead of Decider 4B (81.1). d1-omni-600M reaches 78.4, outperforming Decider 2B (77.1) at a quarter of the parameters. It also posts the highest score in the table on toxicity detection (Civil Comments: 95.8) and paraphrase identification (PAWS-X: 79.5).
+Vision and audio performance. The Decision Index v0.3 includes a private vision split, which we do not report on in this release. Instead. we validated that d1-3B retains the vision capabilities of its LFM2.5-VL-3B backbone on standard vision benchmarks, and that d1-omni-600M handles all three modalities. Their vision capabilities are shown in our playground demos below. Dedicated audio decision benchmarks are currently an open problem. We look forward to seeing the community develop them as the category of multimodal decision models matures.
+
+## Fast Inference Everywhere
+d1-3B and d1-omni-600M run the full NVIDIA stack — from DGX in the data center, to RTX workstations, to Jetson at the edge —  with day-one support for llama.cpp. 
+Since decision models don’t generate output tokens, we measure end-to-end latency, from input to output. We report inference numbers for d1-3B. d1-omni-600M is an early research release and is under active development.
+Edge inference. We measure latency on an Apple M5 Pro and, in collaboration with NVIDIA, on an NVIDIA Jetson AGX Thor, a Jetson AGX Orin 64 GB, and a Jetson Orin Nano. We measure one request at a time, across a single question, three questions over one state, a 3.4K-token state, and a 384px image.
+
+| | One question | 3 questions | 3.4K-token state | 384px image | 64 states, packed |
+
+| Apple M5 Pro | 30 ms | 41 ms | 640 ms | 62 ms | 78 / s |
+
+| Jetson AGX Thor | 16 ms | 20 ms | 220 ms | 35 ms | 262 / s |
+
+| Jetson AGX Orin 64 GB | 26 ms | 35 ms | 560 ms | 83 ms | 110 / s |
+
+| Jetson Orin Nano | 50 ms | 73 ms | 1,640 ms | 202 ms | 38 / s |
+Table 2: Edge inference
+d1-3B answers a single question in under 50 ms on every measured device. Three questions take only 1.3x the time of one, with the AGX Thor going from 16 ms to 20 ms.
+GPU inference. We measure latency on an NVIDIA RTX 4090 and an AMD MI325X, one request at a time, across a single question, three questions over one state, a 3.4K-token state, and a 384px image.
+
+| | One question | 3 questions | 3.4K-token state | 384px image | 64 states, packed |
+
+| NVIDIA RTX 4090 | 8 ms | 21 ms | 102 ms | 17 ms | 475 / s |
+
+| AMD MI325X | 9 ms | 14 ms | 44 ms | 18 ms | 1,106 / s |
+Table 3: GPU inference
+On GPU, d1-3B answers a question in under 10 ms and processes a 384px image in under 18 ms on both platforms.
+
+## Open d1 in Action
+These results make our small open d1 decision models a strong fit anywhere you need fast, structured decisions, including multimodal inputs. d1-3B delivers the highest decision quality at its size, while d1-omni-600M fits where footprint matters.
+To show what real-time decisions look like in practice, we built ten demos that run our open d1-3 B in a loop over live camera input, from gesture-controlled games to live content moderation, each reading answers from one pass per frame. You can try them out in our Hugging Face space without any setup.
+In collaboration with NVIDIA, we also demonstrate d1-3B navigating an environment in Isaac Sim, with the model served on a Jetson in a hardware-in-the-loop setup.
+
+## Get Started
+Start building today with d1-3B and d1-omni-600M, available on Hugging Face.
+With d1, we're delivering on our vision of AI that runs anywhere. These models are:
+Open-weight — Download, fine-tune, and deploy without restrictions
+Fast from day one — Native support for llama.cpp across Apple, AMD, Qualcomm, and NVIDIA with NVFP4
+A family — Two sizes let you trade accuracy for footprint as your deployment demands.
+We can't wait to see what you build.
+Download d1-3B on Hugging FaceDownload d1-omni-600M on Hugging Face Read the NVIDIA Jetson AI Lab on d1-3B Read the NVIDIA Jetson AI Lab on d1-omni-600M
+
+## Citation
+For citations, please use the following reference or BibTeX:
+Liquid AI, "Open d1: Edge decision models for text, vision, and audio", Liquid AI Blog, Oct 2026.
+@article{liquidAI2026opend1,
+ author = {Liquid AI},
+ title = {Open d1: Edge decision models for text, vision, and audio},
+ journal = {Liquid AI Blog},
+ year = {2026},
+ note = {www.liquid.ai/blog/open-d1},
+}
+Share on social:
+For press inquiries, email us at press@liquid.ai
+
+
+
+=====
+Source: https://huggingface.co/LiquidAI/d1-2B/raw/main/README.md
+Retrieved: 2026-12-16 (model card, repo revision 8d1a2371d74692795ed438fef5c425f2978c80f0; HTML tags and inline images stripped)
+
+---
+library_name: transformers
+license: other
+license_name: lfm1.0
+license_link: LICENSE
+pipeline_tag: image-text-to-text
+base_model: LiquidAI/LFM3-VL-2B
+tags:
+- liquid
+- lfm3
+- edge
+- decision
+- classification
+- extraction
+- calibration
+- system-one
+- multimodal
+- decision-model
+- custom_code
+language:
+- en
+- ar
+- zh
+- fr
+- de
+- it
+- ja
+- ko
+- pt
+- es
+- vi
+- th
+- id
+- hi
+- ru
+- pl
+---
+
+    API
+    Try
+    Docs
+    Blog
+
+# d1-2B
+
+d1-2B is a **decision model for text, pictures, and video**, built on [LFM3-VL-2B](https://huggingface.co/LiquidAI/LFM3-VL-2B). It returns calibrated answers in one forward pass, without generating tokens.
+
+- **Best-in-class:** it leads the open d1 models on average and on our board of over a hundred decision benchmarks, ahead of d1-3B at under two thirds of its size.
+- **Beyond classification:** it also extracts text, numbers, and dates with their span, locates objects in pictures, and estimates quantities with an interval.
+- **Millisecond decisions:** 5.7 ms per decision on an NVIDIA H100 and 3.8 ms on an AMD MI325X, with any number of questions about one state in one call.
+
+Find more information about open d1 in [our release blog post](https://www.liquid.ai/blog/open-d1).
+
+## Model details
+
+The [LFM3 family](https://huggingface.co/collections/LiquidAI/lfm3) includes base, text, vision, audio, omni, and decision models. d1-2B decides over text, pictures, and video, and [d1-Omni-2B](https://huggingface.co/LiquidAI/d1-Omni-2B) adds audio.
+
+Property
+Specification
+
+Checkpoint
+Post-trained decision model, built on LFM3-VL-2B
+
+Parameters
+1.92B
+
+Architecture
+LFM3 backbone, 24 layers: 13 gated short convolutions, 5 sliding-window attention, 6 global attention
+
+Context length
+128K tokens
+
+Vocabulary
+128,000 tokens
+
+Input
+A state (text or JSON), pictures or a video, and any number of named questions
+
+Output
+Typed answers with their probabilities, with no generated tokens
+
+Languages
+English, Arabic, Chinese, French, German, Italian, Japanese, Korean, Portuguese, Spanish, Vietnamese, Thai, Indonesian, Hindi, Russian, Polish
+
+License
+LFM Open License v1.0
+
+d1-2B is designed for any pipeline step that needs a decision: routing and triage, moderation and guardrails, intent and topic classification, extraction from documents and forms, judging and reranking, and visual inspection. It is not a chat model.
+
+Knowledge-heavy questions favor larger models, and answers get less reliable past about 64K tokens of state. Estimates are reliable on counts and scores, less so on free quantities.
+
+## Inference
+
+d1-2B runs in [Transformers](https://docs.liquid.ai/deployment/gpu-inference/transformers) with its own model code. It reads its answers from a single forward pass, so there are no sampling parameters to set.
+
+**Transformers quick start:**
+
+```bash
+pip install "transformers>=5.19" torch torchvision pillow
+```
+
+```python
+import torch
+from transformers import AutoModel
+
+device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+dtype = torch.float32 if device == "cpu" else torch.bfloat16
+model = AutoModel.from_pretrained("LiquidAI/d1-2B", trust_remote_code=True, dtype=dtype).to(device)
+
+# Several named questions over one state, answered in one pass
+questions = {
+    "refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"},  # yes/no: P(yes)
+    "team": {"type": "choice", "instructions": "Which team should handle this?",
+             "criteria": {"billing": "Charges, refunds, invoices", "shipping": "Delivery and parcels",
+                          "technical": "App or site faults"}},
+    "topics": {"type": "choice", "multiple": True, "instructions": "Which topics does the message raise?",
+               "criteria": {"billing": "Payments and charges", "delivery": "Shipping and parcels",
+                            "login": "Signing in to the account"}},
+    "urgency": {"type": "score", "instructions": "How urgent is this ticket?", "criteria": ["low", "medium", "high"]},
+}
+out = model.system_one("I was charged twice and my parcel never arrived. Please refund one charge.", questions)
+a = out["answers"]
+urgency = a["urgency"]["legend"][str(int(a["urgency"]["score"]))]
+print(round(a["refund"]["noul"], 2), a["team"]["choice"], a["topics"]["choices"], urgency)
+# 1.0 billing ['billing', 'delivery'] medium
+```
+
+Values from a document
+
+```python
+invoice = "ACME SA\nInvoice 2026-117\nTotal due: 1 234,50 EUR\nPay before 03/04/2026 (day/month/year)"
+out = model.system_one(invoice, {
+    "payee": {"type": "text", "instructions": "Who issued the invoice?"},
+    "total": {"type": "number", "instructions": "How much is due?"},
+    "due": {"type": "date", "instructions": "By when must it be paid?"},
+    "vat": {"type": "number", "instructions": "How much VAT is charged?"},
+})
+a = out["answers"]
+print(a["payee"]["text"], a["total"]["number"], a["due"]["date"], a["vat"]["number"])
+# ACME SA 1234.5 2026-04-03 None
+```
+
+Pictures and boxes
+
+Count, locate one object, or list every instance (`max` reads at most that many):
+
+```python
+from transformers.image_utils import load_image
+
+image = load_image("http://images.cocodataset.org/val2017/000000039769.jpg")  # two cats on a sofa
+out = model.system_one(None, {
+    "cats": {"type": "number", "instructions": "How many cats are there?", "range": [0, 10], "step": 1},
+    "remote": {"type": "box", "instructions": "Where is the remote control on the left?"},
+    "every_cat": {"type": "boxes", "instructions": "Every cat.", "max": 4},
+}, media=[image])
+a = out["answers"]
+print(a["cats"]["number"], a["every_cat"]["count"], {k: round(v, 2) for k, v in a["remote"]["box"].items()})
+# 2.0 2 {'top': 0.15, 'bottom': 0.24, 'left': 0.06, 'right': 0.28}
+```
+
+Many requests in one call
+
+```python
+tickets = ["Where is my parcel? It was due Monday.", "The app crashes when I open settings."]
+for out in model.system_one_batch([(t, {"team": questions["team"]}) for t in tickets]):
+    print(out["answers"]["team"]["choice"])
+# shipping
+# technical
+```
+
+Calls
+
+Call
+What it does
+
+system_one(state, questions, media=None)
+Named questions over one state, in one pass. media lists pictures (PIL images or {&quot;type&quot;: &quot;image&quot;, &quot;path&quot;: ...}) and videos as their frames ({&quot;type&quot;: &quot;video&quot;, &quot;video&quot;: [PIL images], &quot;fps&quot;: 24}).
+
+system_one_batch([(state, questions[, media]), ...])
+Many requests in one call, batched.
+
+set_size= (either call)
+Questions read together after the state. The default is the model's trained size (16). Larger is faster and costs some accuracy on text.
+
+A state is a string, any JSON value, or `None` when the media are the whole state. Each call returns `{"answers": {name: answer}, "usage": {"input_tokens": n, "output_tokens": 0}}`.
+
+Question types
+
+type
+Question
+Answer
+
+noul
+Yes or no
+noul: P(yes)
+
+choice
+One of the options criteria names ({name: description})
+choice, confidence, probabilities
+
+choice with multiple: true
+Any of the options criteria names
+choices, probabilities (each option's own P(yes))
+
+score
+One of 2 to 10 ordered levels, with criteria listing them lowest first
+score (the median level), confidence, probabilities, legend
+
+text, number, date
+A value to read from the state
+The field of its type (a number with its unit, a date in ISO 8601), span, found
+
+number with range
+An estimate, step apart
+number (the median), interval (p10, p90)
+
+box, boxes
+One object, or every instance (16 at most, or max), in the one picture
+box (top, bottom, left, right as fractions of the picture), found, confidence, or boxes and count
+
+A value or a box is missing when `found` is under 0.5, and it is then `None`. Calibrate any decision threshold on data from your own use.
+
+## Performance
+
+### Benchmarks
+
+d1-2B leads the open d1 models on our decision board, on average, and on most single benchmarks, ahead of d1-3B with under two thirds of its parameters.
+
+Benchmark
+d12B
+d1-omni600M
+d1-Omni2B
+d13B
+
+Decisions
+
+Decision Index public suite (v0.3)
+51.1
+18.3
+49.0
+49.0
+
+DecisionBench (Hanno Labs) v1
+77.1
+58.7
+76.4
+73.1
+
+Decision Bench (decisionbench.ai) v4
+85.2
+57.9
+84.7
+83.6
+
+Fast Decisions
+58.8
+–
+56.8
+59.3
+
+JevBench v1.4.1
+77.9
+58.0
+75.3
+76.2
+
+ImajevBench v2.0-lite
+75.5
+21.7
+72.3
+64.0
+
+WorkflowEvals
+81.6
+48.8
+77.1
+74.4
+
+Typed Decisions
+61.3
+57.5
+63.1
+65.0
+
+Our board (over a hundred public and private benchmarks)
+63.2
+–
+61.8
+58.8
+
+Vision
+
+AI2D
+76.7
+37.1
+71.5
+79.9
+
+BLINK
+66.2
+37.7
+63.5
+59.2
+
+CountQA
+51.4
+26.8
+45.4
+42.6
+
+CV-Bench
+86.1
+40.8
+84.0
+82.1
+
+ERQA
+45.8
+27.3
+42.5
+39.8
+
+HallusionBench
+72.1
+52.6
+67.5
+65.3
+
+MMBench
+87.9
+54.2
+85.2
+84.9
+
+MME
+85.4
+61.0
+83.9
+82.1
+
+MMMU-Pro
+26.4
+11.9
+24.1
+18.5
+
+MMRB2
+54.2
+48.3
+52.6
+49.5
+
+MMStar
+67.5
+31.9
+61.3
+59.9
+
+MMVP
+82.7
+54.0
+81.3
+77.0
+
+NaturalBench
+81.5
+58.8
+80.0
+79.8
+
+POPE
+88.7
+82.7
+89.9
+88.6
+
+V*
+76.4
+35.6
+76.4
+73.8
+
+VisualPuzzles
+29.9
+26.2
+26.9
+29.5
+
+VisualWebBench
+96.2
+14.9
+88.6
+71.4
+
+VL-RewardBench
+69.3
+48.1
+68.8
+65.0
+
+Average70.242.867.765.4
+
+Evaluation details
+
+All four models are scored on the same items with the same scoring, so a few of d1-3B's and d1-omni-600M's numbers differ slightly from their own cards. d1-omni-600M has no Fast Decisions or board score. Average is the unweighted mean of the public benchmarks that all four models have, so it leaves out Fast Decisions and our board. Image benchmarks are read as decisions over each benchmark's options, on at most 1,000 rows each. Three of them are saturated: POPE, MME, and VisualWebBench.
+
+### Speed
+
+Warm calls after `model.compile()` in bf16, median of 20 calls, and best of three runs on the H100 and the M5 Pro. Compiling takes about a minute on the first calls.
+
+Hardware
+One question
+3 questions
+5K-token state
+384 px picture
+Box
+Boxes
+64 states in one call
+
+NVIDIA H100 PCIe
+5.7 ms
+7.6 ms
+52 ms
+12.3 ms
+16.1 ms
+24.4 ms
+1,132 / s
+
+AMD MI325X
+3.8 ms
+5.6 ms
+44 ms
+8.7 ms
+11.2 ms
+16.5 ms
+1,699 / s
+
+Apple M5 Pro (mps)
+18.6 ms
+26.5 ms
+753 ms
+45.2 ms
+53.5 ms
+100 ms
+109 / s
+
+## Citation
+
+```bibtex
+@article{liquidAI2026opend1,
+  author  = {Liquid AI},
+  title   = {Open d1: Edge decision models for text, vision, and audio},
+  journal = {Liquid AI Blog},
+  year    = {2026},
+  note    = {https://www.liquid.ai/blog/open-d1},
+}
+```
+
+```bibtex
+@article{liquidai2026lfm3,
+  title   = {LFM3 Technical Report},
+  author  = {Liquid AI},
+  journal = {arXiv preprint arXiv:2612.00514},
+  year    = {2026}
+}
+```
+
+```bibtex
+@article{liquidAI2026LFM3blog,
+  author  = {Liquid AI},
+  title   = {Introducing LFM3: Every Modality for Specialized Intelligence},
+  journal = {Liquid AI Blog},
+  year    = {2026},
+  note    = {https://www.liquid.ai/blog/lfm3},
+}
+```
+
+For questions and feedback, join [Discord](https://discord.com/invite/liquid-ai). For custom deployment and fine-tuning support, [contact Liquid AI](https://www.liquid.ai/contact).
+
+
+=====
+Source: https://huggingface.co/LiquidAI/d1-2B/raw/main/LICENSE
+Retrieved: 2026-12-16 (verbatim)
+
+LFM Open License v1.0 
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by this document.
+
+"Licensor" shall mean Liquid AI, Inc.
+
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work.
+
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+"Commercial Use" shall mean any use of the Work for direct or indirect commercial advantage or monetary compensation.
+
+"Qualified Non-Profit Organization" shall mean a Legal Entity that is organized and operated exclusively for religious, charitable, scientific, testing for public safety, literary, or educational purposes, and which is exempt from federal income tax under Section 501(c)(3) of the United States Internal Revenue Code of 1986, as amended, or any equivalent non-profit or charitable organization in a foreign jurisdiction.
+
+"Non-Commercial or Research Purposes" shall mean purposes that do not involve any use of the Work or a Derivative Work for Commercial Use.
+
+"Threshold" shall mean annual revenue of 10 million United States dollars ($10,000,000) or more.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+(a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+(b) You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+(c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+(d) If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
+
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Commercial Use Limitation.
+
+(a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal Entity not exceeding the Threshold.
+
+(b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity that exceeds the Threshold is not licensed under this Agreement.
+
+(c) The Threshold shall not apply to a Qualified Non-Profit Organization's use of the Work or a Derivative Work for Non-Commercial or Research Purposes.
+
+6. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+7. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except for the reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+8. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+9. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+10. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+11. Termination. This License will terminate automatically and immediately if You fail to comply with any of its terms and conditions. Upon termination, You must cease all use of the Work and any Derivative Works and delete all copies in Your possession.
+
+END OF TERMS AND CONDITIONS

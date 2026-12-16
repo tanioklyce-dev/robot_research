@@ -2,7 +2,7 @@
 title: XLeRobot on Jetson AGX Thor — model stack for speech, reasoning, navigation and manipulation
 type: synthesis
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-16
 tags: [xlerobot, jetson-thor, model-selection, speech, asr, tts, wake-word, gemma4, molmo2-er, nav2, rtab-map, act, smolvla, groot, molmoact2, so-arm101, power-budget, projects]
 ---
 
@@ -84,7 +84,7 @@ Read back commands that **move the robot somewhere new or grasp something**. Don
 |---|---|---|---|
 | 1 | **[ACT](../../entities/act.md)**, one task, ~50 demos | The only policy measured at control rate on any Jetson | 36 ms / **27.8 Hz** on an Orin Nano ([Cutting the Cord](../../sources/cutting-the-cord-untethered-xlerobot.md)) |
 | 2 | **[SmolVLA](../../entities/smolvla.md)** (450M), multi-task | Trained and validated on the SO-100/101, this exact arm; language-conditioned, so the planner's `pick(object)` maps directly onto it | **78.3%** real multi-task vs ACT 48.3% ([bring-up plan](xlerobot-nav-manip-teleop-bringup.md)); 1.4 Hz on an Orin Nano, **unmeasured on Thor** |
-| 3 | **[GR00T N1.7](../../entities/nvidia-groot.md)** (3B), when SmolVLA stops generalizing | Native LeRobot policy with an SO-101 walkthrough ([GR00T 1.7 in LeRobot](../../sources/nvidia-isaac-teleop-gr00t17-lerobot-blog.md)); **the only 3B-class policy with Thor numbers** | N1.6 on Thor: **10.9 Hz** official TensorRT, **22–24 Hz** community kernels ([GR00T on Jetson](../platforms/gr00t-inference-on-jetson.md)); power mode unstated |
+| 3 | **[GR00T N1.7](../../entities/nvidia-groot.md)** (3B), when SmolVLA stops generalizing | Native LeRobot policy with an SO-101 walkthrough ([GR00T 1.7 in LeRobot](../../sources/nvidia-isaac-teleop-gr00t17-lerobot-blog.md)); **the only 3B-class policy with Thor numbers** | N1.6 on Thor: **10.9 Hz** official TensorRT, **22–24 Hz** community kernels; power mode unstated. **N1.7: 25.1 Hz** at MAXN with mixed NVFP4 and one camera ([GR00T on Jetson](../platforms/gr00t-inference-on-jetson.md)) |
 | 4 (exp.) | **[MolmoAct2-SO100_101](../../entities/molmoact2.md)** (5B, ~16 GB bf16) | Best open real-world SO-100 result; Thor is the first tier it fits on | **56.7%** zero-shot real SO-100 ([MolmoAct2](../../entities/molmoact2.md)); **no Jetson support or numbers**; the repo expects a FastAPI server, which can run on Thor itself |
 
 > [!note] What 70 W probably does to step 3

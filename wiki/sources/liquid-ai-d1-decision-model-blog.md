@@ -66,6 +66,9 @@ The question an agent loop asks most often is not "write a plan" but **"yes or n
 - [LLM-agent architecture](../concepts/agents/llm-agent-architecture.md) — d1 as a cheap sub-call inside the loop.
 
 ## Open questions
+> [!note] Partly answered 2026-12-16
+> Open versions (0.6B to 3B, built on the LFM line) run on Jetson, at 16 ms per text question on an AGX Thor for d1-3B: see [open d1](liquid-ai-open-d1-models.md). The calibration method is described in the [LFM3 report](liquid-ai-lfm3-technical-report.md); calibration error is still unreported there.
+
 - Are the probabilities **calibrated**? Without a reliability diagram, the main advantage over a chat model ("a probability, not a string") is unverified.
 - Architecture and parameter count, and whether it is built on Liquid's LFM line. Can the promised open-weight models run on a Jetson-class device?
 - What is "Jev"?

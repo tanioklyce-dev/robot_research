@@ -2,7 +2,7 @@
 title: The control-rate ladder — LLMs, VLAs, and servo loops on one axis
 type: synthesis
 created: 2026-07-27
-updated: 2026-12-01
+updated: 2026-12-16
 tags: [latency, inference, control-frequency, vla, llm-agent, edge-ai, jetson, action-chunking, control-abstraction-levels, platforms, turbovla, llm-free-vla]
 ---
 
@@ -88,7 +88,7 @@ This page lines them up. The short version: **the full span is about five orders
 >
 > Two things it shows. **(1) Parameter count is a poor latency predictor**: [Evo-1](../../entities/evo-1.md) at 0.8 B (137.2 ms) is *4.4× slower* than TurboVLA at 0.2 B (31.2 ms), and slower than π0.5 at 3.4 B — because it keeps a pretrained multimodal backbone in the loop. What costs time is **what is in the pathway**, not how many weights are in the file. **(2) The 4090 numbers land a full band below where desktop-GPU intuition puts them** — π0.5 on a 4090 runs at 10.7 Hz, essentially the same as GR00T on a Jetson Thor. The "just use a big GPU" escape from Band C is smaller than it looks; changing the architecture moved a policy three times further than changing the silicon.
 
-**Band B — reactive policy, ~10–60 Hz (achievable, barely, at the edge).** [ACT](../../entities/act.md) at 27.8 Hz on an Orin Nano is the wiki's only edge policy comfortably here. Thor gets GR00T to 22–24 Hz with hand-written kernels. **Cosmos 3 Edge is not in this band** — its launch blog's "15 Hz" turned out to be the playback rate of a 32-action chunk that takes **~1.53 s** to generate ([post-training tutorial](../../sources/nvidia-cosmos3-edge-post-training-blog.md), corrected here 2026-09-12); it sits in the open-loop-chunk band at ~0.65 Hz. MolmoAct2's 55.8 Hz belongs to this band only on an **H100** — a caveat the [deployability landscape](vla-deployability-landscape.md) already flags.
+**Band B — reactive policy, ~10–60 Hz (achievable, barely, at the edge).** [ACT](../../entities/act.md) at 27.8 Hz on an Orin Nano is the wiki's only edge policy comfortably here. Thor gets GR00T N1.6 to 22–24 Hz with hand-written kernels, and N1.7 to 25.1 Hz with [NVIDIA's mixed-NVFP4 recipe](../../sources/jetson-ai-lab-groot-n17-on-thor.md). **Cosmos 3 Edge is not in this band** — its launch blog's "15 Hz" turned out to be the playback rate of a 32-action chunk that takes **~1.53 s** to generate ([post-training tutorial](../../sources/nvidia-cosmos3-edge-post-training-blog.md), corrected here 2026-09-12); it sits in the open-loop-chunk band at ~0.65 Hz. MolmoAct2's 55.8 Hz belongs to this band only on an **H100** — a caveat the [deployability landscape](vla-deployability-landscape.md) already flags.
 
 **TurboVLA at 32.1 Hz is the first entry in Band B that is a *general language-conditioned VLA on a single consumer GPU*** — ACT gets there by having no language conditioning, MolmoAct2 by using an H100, GR00T by hand-written Thor kernels. Its 0.9 GB inference footprint also makes it the only VLA in this table that would *fit* an [Orin Nano](../../entities/jetson-orin-nano.md) 8 GB without contortion. **No edge measurement exists**, and a 4090 is not an Orin — the Cutting-the-Cord numbers show edge boards costing roughly an order of magnitude against desktop parts — so the honest expectation is Band C, not Band B, on a Nano. That measurement is the most valuable single experiment this page could acquire. See [LLM-free VLA](../../concepts/learning/llm-free-vla.md).
 

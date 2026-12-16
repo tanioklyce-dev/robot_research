@@ -2,7 +2,7 @@
 title: Where the compute lives — agents on the robot vs on a local AI server
 type: synthesis
 created: 2026-07-04
-updated: 2026-11-17
+updated: 2026-12-16
 tags: [edge-ai, on-device, on-robot, local-server, agents, jetson, dgx-spark, ollama, hermes, nemoclaw, gemma4, vla, deployment-topology]
 ---
 
@@ -58,7 +58,7 @@ What you can run on-robot vs on-server is set by memory, and 2026's small-model 
 The ladder above sizes the **generator**. An agent needs two more pieces, and two October launches price them.
 
 - **Memory: a multimodal retriever.** [EmbeddingGemma 2](../../entities/embeddinggemma-2.md) (740M, Apache 2.0) puts video frames, audio and text in one vector space at **~567 MB** quantised, or **~191 MB** text-only. It shares Gemma 4's tokenizer and audio encoder, so it composes with an E2B generator in well under 2 GB ([EmbeddingGemma 2 blog](../../sources/embeddinggemma-2-blog.md)). That is the component behind "when did I last see the keys?", answered from the robot's own history without the cloud. Google gives RAM figures and **no throughput**: an embedder that costs ~1 s per frame (the RK3588 VLM encode rate above) cannot index a 30 fps stream, so keyframe selection becomes part of the design.
-- **Decisions: probabilities, not prose.** Much of an agent loop is yes/no and routing: success detection, hazard checks, tool choice, context pruning. A [decision model](../../concepts/agents/decision-models.md) answers these in one forward pass with a probability per answer. [Liquid's d1](../../entities/liquid-d1.md) does it in 200–300 ms at 19–200× below frontier chat cost, near frontier quality on simple decisions ([d1 blog](../../sources/liquid-ai-d1-decision-model-blog.md)). It is **cloud-only today**, with open weights promised, which is what would move it onto this page's ladder. Google's MediaPipe Decision Task API is the on-device counterpart, built on embeddings.
+- **Decisions: probabilities, not prose.** Much of an agent loop is yes/no and routing: success detection, hazard checks, tool choice, context pruning. A [decision model](../../concepts/agents/decision-models.md) answers these in one forward pass with a probability per answer. [Liquid's d1](../../entities/liquid-d1.md) does it in 200–300 ms at 19–200× below frontier chat cost, near frontier quality on simple decisions ([d1 blog](../../sources/liquid-ai-d1-decision-model-blog.md)). Those are API figures. **Open-weight versions now run on-device**: d1-3B takes 16 ms per text question on an AGX Thor and 50 ms on an Orin Nano ([open d1](../../sources/liquid-ai-open-d1-models.md)). Google's MediaPipe Decision Task API is the on-device counterpart, built on embeddings.
 
 The resulting on-robot agent has a small generator, a shared-encoder retriever and a classifier head, each sized separately. That is a more realistic shape than one VLM doing everything at 7.6 tok/s.
 

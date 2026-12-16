@@ -3,8 +3,8 @@ title: Qwen
 type: entity
 subtype: product
 created: 2026-05-07
-updated: 2026-12-13
-sources: 23
+updated: 2026-12-16
+sources: 24
 tags: [qwen, llm, alibaba, open-weights]
 status: stub
 ---
@@ -18,6 +18,10 @@ The 27B member is the wiki's best-measured local agent model. NVIDIA claims **13
 More useful, because it is task-level: [Perplexity](../sources/perplexity-local-first-agent-research.md) runs it on a [DGX Spark](dgx-spark.md) as the local model for [Portable Computer](perplexity-portable-computer.md), scoring **82.6%** on their 53-task knowledge-work benchmark and **59.6%** on Terminal Bench 2.1 (rising to 73.0% with a frontier advisor, against 82.4% frontier-only). Their post-trained variant, **PPLX 27B**, reaches 85.4% for ~30% more tokens.
 
 One measurement worth carrying beyond Qwen: they report a **260K advertised context window** but that the model *"begins to struggle beyond 100K tokens."*
+
+## Qwen 3.6 27B on a Jetson Thor (Sept 2026)
+
+On one [AGX Thor](jetson-thor.md), [TensorRT Edge-LLM](tensorrt-edge-llm.md) runs Qwen3.6-27B at **52.33 tokens/s** in MLPerf v6.1 Edge Agentic, with 87.94% on the BFCL v4 function-calling check (reasoning off). The llama.cpp reference took 6.4× longer, under a different 4-bit format ([NVIDIA blog](../sources/nvidia-tensorrt-edge-llm-mlperf-edge-agentic-blog.md)).
 
 ## Versions seen in this wiki
 
@@ -38,6 +42,7 @@ Qwen has become a default open-weights LLM for agentic robotics on edge devices 
 - [LLM-agent architecture](../concepts/agents/llm-agent-architecture.md) — the dominant use pattern.
 
 ## Mentioned in
+- [TensorRT Edge-LLM MLPerf Edge Agentic blog](../sources/nvidia-tensorrt-edge-llm-mlperf-edge-agentic-blog.md) — Qwen3.6-27B in NVFP4 on an AGX Thor.
 - [LatentMAS](../sources/latentmas-latent-collaboration-paper.md) — Qwen3 backbones.
 - [Universal Neuralese](../sources/universal-neuralese-kv-cache-swarms-paper.md) — Qwen2.5-1.5B as the KV receiver.
 - [EO-1 (Seeed deep-dive)](../sources/seeed-paper-reading-eo-1.md) — EO-1: a single Qwen2.5-VL backbone with no separate action expert.

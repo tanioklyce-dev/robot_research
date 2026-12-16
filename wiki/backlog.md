@@ -2,13 +2,18 @@
 title: Wiki Backlog — deferred lint items & knowledge gaps
 type: meta
 created: 2026-07-04
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [backlog, lint, todo, knowledge-gaps]
 ---
 
 # Wiki Backlog
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
+
+## [2026-12-16] From the Jetson Thor inference ingest
+- [ ] **LFM3 report, unread sections** ([page](sources/liquid-ai-lfm3-technical-report.md)): §13.2.1 to §13.2.2 (robot orchestration and navigation) are the most relevant, then Appendix I (training and evaluation details).
+- [ ] **NVIDIA, "Build Your Next AI Project Using Open Models on NVIDIA Jetson"** (2026-12-16): read, not filed. Four demo projects and no performance figures. Check its [VSS with d1 tutorial](https://www.jetson-ai-lab.com/tutorials/vss-with-jetson/) again once the end-to-end Thor run it calls "pending" is published.
+- [ ] **GR00T N1.7 closed-loop success after NVFP4 quantization**: claimed "on par", no rates published.
 
 ## [2026-12-13] From the soft-sensing and grasp-intention ingest
 - [ ] **Hennig et al. 2020 full text** (doi 10.1109/BioRob49111.2020.9224463): paywalled at IEEE; the [page](sources/hennig-sensor-glove-grasp-intention.md) is abstract-only. Check the ETH Research Collection by hand (it refuses automated access). Wanted: sensor type and placement, trial counts, the pilot user's results, whether release is detected.

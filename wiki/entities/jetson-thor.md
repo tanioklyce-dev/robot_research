@@ -3,8 +3,8 @@ title: Jetson Thor
 type: entity
 subtype: product
 created: 2026-05-16
-updated: 2026-12-01
-sources: 62
+updated: 2026-12-16
+sources: 65
 tags: [jetson, thor, nvidia, blackwell, edge-ai, robotics-compute, physical-ai, jetpack-7, nvfp4, mig, t3000, t2000, igx]
 ---
 
@@ -99,6 +99,10 @@ Numbers from the [JetPack 7 software-stack reference](../sources/nvidia-jetpack-
 | DeepSeek R1 70B | 40.29 | — |
 | Llama 3.3 W4A16 | — | **16.19** (2.5× uplift) |
 
+**27B agent model (Sept 2026):** [Qwen](qwen.md)3.6-27B runs at **52.33 tokens/s**, with a 247 ms median time to first token, on MLPerf v6.1 Edge Agentic. That is [TensorRT Edge-LLM](tensorrt-edge-llm.md) at MAXN with NVFP4, speculative decoding and about 96% prompt-cache hits ([NVIDIA blog](../sources/nvidia-tensorrt-edge-llm-mlperf-edge-agentic-blog.md)). Tool-calling text is predictable, so expect less on free-form output.
+
+**Decision model (Oct 2026):** [d1-3B](liquid-d1.md) answers a yes/no text question in **16 ms** and reads a 384 px image in **35 ms** ([open d1](../sources/liquid-ai-open-d1-models.md)).
+
 ## What Thor can and cannot do
 
 > [!warning] No RT cores
@@ -106,7 +110,7 @@ Numbers from the [JetPack 7 software-stack reference](../sources/nvidia-jetpack-
 
 | Workload | On Thor? | Notes |
 |---|---|---|
-| VLA / VLM **inference** (GR00T N1.5/N1.6/N1.7, π0, OpenVLA-class) | ✅ Yes | The headline use case. 128 GB + 2,070 FP4 TFLOPS lets multiple models run concurrently. Measured: GR00T N1.6 **10.9 Hz** official TensorRT, **22–24 Hz** community-optimized — see below. |
+| VLA / VLM **inference** (GR00T N1.5/N1.6/N1.7, π0, OpenVLA-class) | ✅ Yes | The headline use case. 128 GB + 2,070 FP4 TFLOPS lets multiple models run concurrently. Measured: GR00T N1.6 **10.9 Hz** official TensorRT, **22–24 Hz** community-optimized; N1.7 **25.1 Hz** with mixed NVFP4 — see below. |
 | ROS 2 perception, sensor fusion, control loops | ✅ Yes | Isaac ROS 5.0 (Lyrical) on **JetPack 7.2**; 4.6 (Jazzy) also on 7.2. *(The earlier "pin JetPack 7.1" advice applied to 4.0–4.5.)* Known 5.0 Thor issue: H.264 encoder segfault at shutdown with VPI 4.1.4. |
 | **On-device fine-tuning** of small / quantized VLAs | ✅ Possible | 128 GB memory enables it; not the primary design target. |
 | **Isaac Sim** (full or headless) | ❌ No | RT cores required even headless. Train on [DGX Spark](dgx-spark.md) or RTX workstation, deploy here. |
@@ -132,13 +136,14 @@ First real numbers (previously an open question on this page). End-to-end, batch
 | GR00T N1.6-3B | PyTorch eager | 117 ms | 8.6 Hz | [Isaac GR00T TensorRT docs](../sources/isaac-gr00t-tensorrt-deployment-docs.md) |
 | GR00T N1.6-3B | Official TensorRT (DiT head only, BF16) | 92 ms | **10.9 Hz** | [Isaac GR00T TensorRT docs](../sources/isaac-gr00t-tensorrt-deployment-docs.md) |
 | GR00T N1.6 | Community hand-written CUDA kernels | 41–45 ms | **22–24 Hz** | [NVIDIA forums (May 2026)](../sources/nvidia-forum-thor-realtime-vla-inference.md) |
+| **GR00T N1.7** | NVIDIA recipe: full TensorRT pipeline, mixed NVFP4/FP8, MAXN, 1 camera, LIBERO checkpoint | **39.9 ms** (eager ~126 ms) | **25.1 Hz** | [Jetson AI Lab tutorial](../sources/jetson-ai-lab-groot-n17-on-thor.md) |
 | π0.5 | Community hand-written CUDA kernels | 44 ms | 23 Hz | [NVIDIA forums (May 2026)](../sources/nvidia-forum-thor-realtime-vla-inference.md) |
 | **Cosmos 3 Edge (4B) policy** | NVIDIA-reported, AGX Thor T5000, 640×540, **32-action chunk** | **~1.53 s / chunk** | **~0.65 Hz** replanning; 15 Hz is the *playback* rate of the chunk | [Post-training tutorial](../sources/nvidia-cosmos3-edge-post-training-blog.md) (2026-08-19), correcting the reading of the [HF launch blog](../sources/nvidia-cosmos3-edge-hf-blog.md) |
 | Cosmos 3 Edge, SO-101 fine-tune | Independent measurement. AGX Thor at MAXN, 640×960. Eager with stock cuDNN 9.15 → `torch.compile` with cuDNN 9.26 | **4.3 s → ~1.5 s / chunk** (2.1 s synthetic) | ~0.65 Hz replanning after tuning | [so101 Thor HIL repo](../sources/so101-cosmos-edge-thor-hil.md) (2026-09-19) |
 
 **Cosmos 3 Edge does not land above GR00T on this board — corrected 2026-09-12.** The launch blog's "15 Hz" was read here as an inference rate; NVIDIA's own [post-training tutorial](../sources/nvidia-cosmos3-edge-post-training-blog.md) gives **~1.53 s per 32-action chunk**, with 15 Hz being the rate at which the chunk's actions play out (~2.13 s of motion). On the inference axis the Edge policy replans at **~0.65 Hz** — an open-loop-chunk policy like π0's 50-step chunks, not a reactive one. The trade NVIDIA states is explicit: a 4B *world* model fully on-robot (~9 GB BF16) at 22.9% on RoboLab, versus Nano's 36.8% off-robot. Deployment note from the same post: **`TORCHDYNAMO_DISABLE=1` is required on Thor** because stock Triton wheels lack sm_110a kernels — a second Thor software-maturity workaround beside the cuBLASLt patch above. See the [control-rate ladder](../syntheses/platforms/control-rate-ladder.md).
 
-Thor's official TensorRT speedup (1.27×) is the weakest in NVIDIA's own table (desktop GPUs get 1.73–2.14×) and no NVFP4/FP8 GR00T path exists yet — i.e. the official engine is under-tuned for Blackwell-on-Jetson and the community ~23 Hz is the better estimate of Thor's current ceiling. No N1.7-specific numbers published yet (horizon-40 action head may cost more). Cross-platform comparison: [GR00T inference on Jetson](../syntheses/platforms/gr00t-inference-on-jetson.md) (AGX Orin 64 GB manages 5.8 Hz TensorRT; Orin NX 16 GB unbenchmarked and below the 16 GB+ memory floor).
+Thor's official TensorRT speedup (1.27×) is the weakest in NVIDIA's own table (desktop GPUs get 1.73–2.14×) and that path compiles only the action head, which probably explains part of it. *Updated 2026-12-16:* NVIDIA's [N1.7 tutorial](../sources/jetson-ai-lab-groot-n17-on-thor.md) compiles the whole policy in mixed NVFP4/FP8 and reaches **25.1 Hz**, matching the community kernels. It is a downloadable patch to a pinned commit, and it claims unchanged task success without giving rates. Cross-platform comparison: [GR00T inference on Jetson](../syntheses/platforms/gr00t-inference-on-jetson.md) (AGX Orin 64 GB manages 5.8 Hz TensorRT; Orin NX 16 GB unbenchmarked and below the 16 GB+ memory floor).
 
 ## Named adopters
 
@@ -191,18 +196,21 @@ This is the first GR00T **1.7** latency on Thor in the wiki. It is not comparabl
 
 ## Open questions
 - T5000 / T4000 module pricing through distribution.
-- ~~Real measured throughput for GR00T on Thor (latency)~~ — answered 2026-07-08 (N1.6: 10.9 Hz official TRT / 22–24 Hz community; see above). **N1.7** on Thor: 59.7 ms per chunk compiled end to end ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md), 2026-11-24). Still open: concurrent-model count. Power draw during inference was measured for Cosmos 3 Edge in 2026-09: 100–139 W board input while computing ([repo](../sources/so101-cosmos-edge-thor-hil.md)). There is still no GR00T power figure.
+- ~~Real measured throughput for GR00T on Thor (latency)~~ — answered 2026-07-08 (N1.6: 10.9 Hz official TRT / 22–24 Hz community; see above). **N1.7** on Thor: 59.7 ms per chunk compiled end to end ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md), 2026-11-24), or 39.9 ms with mixed NVFP4 ([Jetson AI Lab](../sources/jetson-ai-lab-groot-n17-on-thor.md)). Still open: concurrent-model count. Power draw during inference was measured for Cosmos 3 Edge in 2026-09: 100–139 W board input while computing ([repo](../sources/so101-cosmos-edge-thor-hil.md)). There is still no GR00T power figure.
 - JetPack 7.1 timeline (referenced in NVIDIA developer forums; not yet released).
 - Per-MIG-instance performance envelope — JetPack 7 primary sources publish single-Thor numbers only.
 - Whether subsequent Jetson generations will add RT cores or whether NVIDIA's strategy is permanent: simulate-off-Jetson, deploy-on-Jetson.
 
 ## Mentioned in
+- [Isaac GR00T 1.7 on Jetson Thor (Jetson AI Lab)](../sources/jetson-ai-lab-groot-n17-on-thor.md) — GR00T N1.7 at 25.1 Hz with mixed NVFP4.
+- [TensorRT Edge-LLM MLPerf Edge Agentic blog](../sources/nvidia-tensorrt-edge-llm-mlperf-edge-agentic-blog.md) — Qwen3.6-27B at 52.33 tokens/s.
+- [Open d1](../sources/liquid-ai-open-d1-models.md) — d1-3B latency on Thor, AGX Orin and Orin Nano.
 - [Cosmos3-Edge SO-101 on Thor (HIL repo)](../sources/so101-cosmos-edge-thor-hil.md) — an independent Cosmos 3 Edge measurement: 4.3 s → ~1.5 s per chunk via cuDNN 9.26 and the JetPack `ptxas` for `torch.compile`; 100–139 W board input under load.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — four compiled LeRobot policies on Thor, including GR00T 1.7 at 59.7 ms per chunk; 20 SMs for green contexts.
 - [Compiled LeRobot policies on an NVIDIA Jetson](../sources/lerobot-compiled-policies-jetson-benchmark.md) — benchmark method; Thor is also the board that trained and exported.
 - [A Sim-to-Real VLA Pipeline with Seeed reBot Arm and NVIDIA Isaac](../sources/seeed-nvidia-dli-rebot-sim-to-real-course.md) — Thor + AGX Orin on JetPack 7.2 as GR00T TensorRT targets; USB-port and USB-CAN gotchas; Cosmos3-Nano cuBLASLt patch.
 
-> [!note] Curated list — **56** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **59** source pages link here; the ones below are those that shaped this page.
 
 - [Jetson Thor vs DGX Spark](../syntheses/platforms/jetson-thor-vs-dgx-spark.md)
 - [NVIDIA Jetson Thor product page](../sources/nvidia-jetson-thor-product-page.md)
