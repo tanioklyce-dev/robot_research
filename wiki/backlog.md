@@ -9,6 +9,12 @@ tags: [backlog, lint, todo, knowledge-gaps]
 # Wiki Backlog
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
+
+## [2026-12-22] From the Jetson Agent Skills ingest
+- [ ] **Primary leads named by the [Jetson Agent Skills tutorial](sources/jetson-ai-lab-jetson-agent-skills.md)**, not ingested: `NVIDIA-AI-IOT/jetson-bsp-skills` (13 host-side BSP skills, no wiki page); a re-capture of `NVIDIA-AI-IOT/jetson-device-skills` (the [source page](sources/jetson-device-skills-github.md) dates from 2026-07 and lists 8 skills, the tutorial 14); the `nvidia/skills` catalog and the `skills` npm installer; the Jetson AI Lab "Reachy Mini assistant" tutorial (`/tutorials/reachy-mini-jetson-assistant/`).
+- [ ] **Which modules and JetPack releases do the Jetson video skills and the NemoClaw-sandbox install support?** The tutorial names none.
+- [ ] **AI-assisted development tutorial, untranscribed videos**: the "YOLO + Gemma4" build (youtube uXZI3Y2ASVg) and the two setup and kiosk walkthroughs. They are the only place NVIDIA shows these workflows end to end.
+
 ## [2026-12-22] From the NVIDIA GTC Washington, D.C. robotics round-up
 - [ ] **TÜV Rheinland certificate for the IGX Thor SoC** (IEC 61508 conformity): SIL level, scope (whole SoC or Functional Safety Island), date. Needed before the [Halos](entities/nvidia-halos.md) or [Jetson Thor](entities/jetson-thor.md) pages state it as fact.
 - [ ] **LG primary on CLOiD in the Tennessee factory**: same robot as CES or a variant, count, GR00T version. Resolves the contradiction on [LG CLOiD](entities/lg-cloid.md).

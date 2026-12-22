@@ -55,6 +55,9 @@ Two things matter more than the walkthrough:
 - Deploy Live VLM WebUI with a USB webcam and check GPU acceleration, latency and memory stability for five minutes. The page adds: *"Five minutes is a smoke test, not proof of production reliability."*
 - Boot straight into the fullscreen demo with no host and no internet, reusing upstream kiosk support. Ask before enabling auto-login or rebooting, test a power cycle, and leave rollback instructions.
 - The page closes with *"A working demo still needs product-specific validation before deployment."* It publishes no latency or memory figures.
+- **A second, separate example is video only.** It shows Codex helping build a **"YOLO + Gemma4 demo on Jetson Orin Nano using existing models and tools"** (youtube.com/watch?v=uXZI3Y2ASVg). The page gives no prompts for it and says it *"uses a different application"* from the kiosk; it is *"not a required next step."* The video was not transcribed.
+
+**Re-checked 2026-12-22.** The live page was compared with the 2026-12-01 capture by `check_source_drift.py`: **unchanged by content**. Only the order of the navigation text differed. It is still undated; the HTTP Last-Modified header read 2026-12-22, which is a site build time. The companion page that steps 6 and the "Explore Jetson Agent Skills" links point to is now ingested as [NVIDIA Jetson Agent Skills](jetson-ai-lab-jetson-agent-skills.md). It lists 14 device skills, not the 8 in the 2026-07 repository capture, and adds an OpenClaw install target.
 
 **Guardrails stated on the page**
 - Use a least-privilege account. Verify host identity and investigate changed-key warnings.
@@ -64,7 +67,7 @@ Two things matter more than the walkthrough:
 
 ## Entities mentioned
 - [Jetson Orin Nano](../entities/jetson-orin-nano.md) — the recorded device.
-- [Jetson Device Skills](../entities/jetson-device-skills.md) — step 6.
+- [Jetson Device Skills](../entities/jetson-device-skills.md) — step 6. The full catalog is on the companion [Jetson Agent Skills tutorial](jetson-ai-lab-jetson-agent-skills.md).
 - [JetPack](../entities/jetpack.md) — the L4T R39.2.1 defect.
 - [Gemma 4](../entities/gemma4.md) — E2B as the on-device VLM for the kiosk.
 - Codex / ChatGPT desktop app (OpenAI) — the walked-through agent. No wiki page.

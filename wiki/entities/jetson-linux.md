@@ -2,8 +2,8 @@
 title: Jetson Linux (L4T)
 type: entity
 created: 2026-05-16
-updated: 2026-08-27
-sources: 13
+updated: 2026-12-22
+sources: 14
 tags: [nvidia, jetson, l4t, jetson-linux, bsp, linux, ubuntu, jetson-thor]
 ---
 
@@ -117,6 +117,14 @@ Each platform has a `.conf` basename used with `flash.sh`:
 
 See [Jetson Orin Nano flash howto](../syntheses/projects/jetson-orin-nano-flash-howto.md) for the concrete Orin Nano + NVMe procedure.
 
+**Agent-driven BSP work (December 2026).** NVIDIA's **Jetson BSP Skills** (`NVIDIA-AI-IOT/jetson-bsp-skills`) are [agent skills](../concepts/agents/agent-skills.md) that a coding agent (Cursor, Codex or Claude) runs on a host workstation *"against a Linux_for_Tegra tree."* NVIDIA lists 13 of them. They cover:
+- target profiles and the *"release-matched"* BSP download;
+- carrier-board derivation;
+- pinmux, USB, PCIe, UPHY, camera and nvpmodel customization;
+- source builds, flashing *"a promoted BSP image with the appropriate NVIDIA workflow,"* and post-flash validation.
+
+The page names no Jetson Linux release for them ([Jetson Agent Skills tutorial](../sources/jetson-ai-lab-jetson-agent-skills.md)).
+
 ## Relationship to JetPack
 
 [JetPack](jetpack.md) **bundles Jetson Linux**. JetPack 5.x mapped to R35.x; JetPack 6.x maps to L4T R36.x; **JetPack 7.0/7.1 map to R38.x and JetPack 7.2 to R39.2**. The OS layer can be upgraded by itself via apt; the wider JetPack stack (CUDA, TensorRT, etc.) follows the same release cadence and is installed alongside via `nvidia-jetpack`.
@@ -138,6 +146,7 @@ The Blackwell-generation [Jetson Thor](jetson-thor.md) ships on a separate L4T l
 > The original text here read *"R36.x continues as the Orin line; R38.2 is Thor-only. The two lines are parallel, not sequential."* That was accurate for the JetPack 7.0/7.1 period and **false from R39.2 onward**, which merges both onto one line. The R38 line's remaining significance is that **[Isaac ROS](isaac-ros.md) 4.x targets JetPack 7.1 = R38.4**, not r39.2 — so Thor's supported robotics stack is still on the R38 branch even though R39.2 exists.
 
 ## Mentioned in
+- [NVIDIA Jetson Agent Skills (Jetson AI Lab)](../sources/jetson-ai-lab-jetson-agent-skills.md): host-side BSP skills against a `Linux_for_Tegra` tree.
 - [Jetson Orin Nano](jetson-orin-nano.md)
 - [JetPack](jetpack.md)
 - [Jetson Orin Nano flash howto](../syntheses/projects/jetson-orin-nano-flash-howto.md)

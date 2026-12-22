@@ -3,9 +3,9 @@ title: Jetson Device Skills
 type: entity
 subtype: software
 created: 2026-07-16
-updated: 2026-12-01
-sources: 4
-tags: [nvidia, jetson, agent-skills, claude-code, edge-ai, jetpack, tooling, cursor, codex]
+updated: 2026-12-22
+sources: 5
+tags: [nvidia, jetson, agent-skills, claude-code, edge-ai, jetpack, tooling, cursor, codex, openclaw, jetson-bsp-skills, video-codec-sdk]
 ---
 
 # Jetson Device Skills
@@ -31,6 +31,21 @@ Portable `SKILL.md` files (frontmatter for agent discovery) + helper scripts the
 
 Sibling repo **`jetson-bsp-skills`** covers board-support-package customization *before* flashing.
 
+## The catalog as of December 2026: 14 device skills, plus 13 BSP skills
+
+NVIDIA's [Jetson Agent Skills tutorial](../sources/jetson-ai-lab-jetson-agent-skills.md) (read 2026-12-22) lists **14 device skills**. The eight in the table above are all still there. The six additions are:
+- `jetson-print-device-info`: module model, L4T, kernel, OS and power mode.
+- Five **video** skills built on the **Video Codec SDK / PyNvVideoCodec**: `jetson-video-setup`, `-capability`, `-recipe`, `-benchmark` and `-pipeline` (encode, decode, transcode, segmentation, AV1).
+
+The same page presents **Jetson BSP Skills** as the second catalog, with 13 skills. They run on a **host workstation against a `Linux_for_Tegra` tree** ([Jetson Linux](jetson-linux.md)) and cover target profiles, BSP download, carrier derivation, pinmux, USB, PCIe, UPHY, cameras, nvpmodel, source builds, **flashing** and post-flash validation. They list Cursor, Codex and Claude as agents, but not OpenClaw.
+
+**New install routes on that page:**
+- The **NVIDIA Agent Skills catalog** (`github.com/nvidia/skills`), through `npx skills@latest add nvidia/skills`, which can also install a single skill for a single agent.
+- An `install.sh` target for **[OpenClaw](openclaw.md)**, `--targets nemoclaw --nemoclaw-sandbox jetson-skills`, which goes through a [NemoClaw](nemoclaw.md) sandbox.
+- A per-project Cursor target, `--targets cursor-project --project <path>`.
+
+The page names no JetPack, L4T or board requirement for any skill.
+
 ## License
 
 Dual **CC-BY-4.0** (docs) + **Apache-2.0** (code).
@@ -45,6 +60,7 @@ In NVIDIA's [AI-assisted development tutorial](../sources/jetson-ai-lab-ai-assis
 
 ## Mentioned in
 
+- [NVIDIA Jetson Agent Skills (Jetson AI Lab)](../sources/jetson-ai-lab-jetson-agent-skills.md): the December 2026 catalog of 14 device skills and 13 BSP skills, the `nvidia/skills` install route and the OpenClaw/NemoClaw target.
 - [AI-assisted development on Jetson (Jetson AI Lab)](../sources/jetson-ai-lab-ai-assisted-development.md) — the skills as step 6 of a Codex-on-device setup.
 - [Jetson Device Skills GitHub](../sources/jetson-device-skills-github.md) — the repo + Jetson AI Lab tutorial
 - [AI Coding on Jetson with Claude Code (JetsonHacks)](../sources/jetsonhacks-ai-coding-jetson-claude-code.md) — practitioner demo

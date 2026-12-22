@@ -3,8 +3,8 @@ title: NVIDIA NemoClaw
 type: entity
 subtype: software-framework
 created: 2026-05-28
-updated: 2026-09-29
-sources: 10
+updated: 2026-12-22
+sources: 11
 status: early preview
 tags: [nemoclaw, nvidia, openclaw, nemotron, nvidia-agent-toolkit, nvidia-openshell, guardrails, privacy, dgx-spark, rtx-pro, claw-ecosystem]
 ---
@@ -28,6 +28,8 @@ tags: [nemoclaw, nvidia, openclaw, nemotron, nvidia-agent-toolkit, nvidia-opensh
 - **NVIDIA DGX Station** and **[DGX Spark](dgx-spark.md)** systems.
 
 Same compute matrix as the broader NVIDIA "agent on local hardware" pitch — runs on a single consumer GPU at the low end up to a DGX Spark at the high end.
+
+**Jetson, as a skills install target (December 2026).** NVIDIA's [Jetson Agent Skills tutorial](../sources/jetson-ai-lab-jetson-agent-skills.md) gives an OpenClaw install for [Jetson Device Skills](jetson-device-skills.md) that goes through a NemoClaw sandbox: `./install.sh --targets nemoclaw --nemoclaw-sandbox jetson-skills`, run on the Jetson. This fits [JetPack](jetpack.md) 7.2's *"native support for single-command NemoClaw installation on developer kits"* ([JetPack 7.2 release](../sources/nvidia-jetpack-7-2-release.md)), even though the product page's hardware list above does not include Jetson. The tutorial does not say which Jetson modules or JetPack release the skills target supports.
 
 ## Value-add over plain OpenClaw
 
@@ -73,6 +75,7 @@ The runtime NemoClaw bundles, [OpenShell](nvidia-openshell.md), reached **0.1.0*
 
 ## Mentioned in
 
+- [NVIDIA Jetson Agent Skills (Jetson AI Lab)](../sources/jetson-ai-lab-jetson-agent-skills.md): a NemoClaw sandbox as the OpenClaw install target for Jetson Device Skills.
 - [NVIDIA NemoClaw product page](../sources/nvidia-nemoclaw-page.md) — primary source.
 - [NemoClaw Quickstart with Hermes](../sources/nvidia-nemoclaw-hermes-quickstart.md) — concrete recipe (`nemohermes`, OpenShell sandbox, ports, Nemotron endpoint).
 - [AgenticROS GitHub](../sources/agenticros-github.md) — community ROS 2 bridge with a dedicated sandboxed NemoClaw integration.

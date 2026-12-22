@@ -2,8 +2,8 @@
 title: Agent skills (portable SKILL.md)
 type: concept
 created: 2026-07-16
-updated: 2026-12-01
-sources: 29
+updated: 2026-12-22
+sources: 30
 tags: [agent-skills, claude-code, skill-md, llm-agents, tooling, jetson, halos, frc, deployment]
 ---
 
@@ -19,7 +19,7 @@ Skills differ from raw **tool calls** and from **[MCP](llm-agent-architecture.md
 
 Robotics vendors are shipping skills so that agents give **domain-correct** rather than **generic** advice, and so that **deployment is agent-drivable**:
 
-- **[Jetson Device Skills](../../entities/jetson-device-skills.md)** — 8 skills teaching an agent to inspect/tune a live Jetson (diagnostics, memory audit, LLM-serving, benchmarking). Rationale: without them, agents give "generic Linux or dGPU advice that does not apply to Jetson" ([repo](../../sources/jetson-device-skills-github.md); [JetsonHacks demo](../../sources/jetsonhacks-ai-coding-jetson-claude-code.md)).
+- **[Jetson Device Skills](../../entities/jetson-device-skills.md)** — 8 skills teaching an agent to inspect/tune a live Jetson (diagnostics, memory audit, LLM-serving, benchmarking). Rationale: without them, agents give "generic Linux or dGPU advice that does not apply to Jetson" ([repo](../../sources/jetson-device-skills-github.md); [JetsonHacks demo](../../sources/jetsonhacks-ai-coding-jetson-claude-code.md)). *By December 2026* NVIDIA's [Jetson Agent Skills page](../../sources/jetson-ai-lab-jetson-agent-skills.md) lists **14 device skills**, adding device info and five video-codec skills. It pairs them with **Jetson BSP Skills** (13), which run **on a host against a `Linux_for_Tegra` tree** and go as far as **flashing** an image. This is the first vendor catalog in the wiki split by *where the skill runs* rather than by topic. The page also adds an install target for [OpenClaw](../../entities/openclaw.md) that goes through a [NemoClaw](../../entities/nemoclaw.md) sandbox, and an `npx skills@latest` route through the `nvidia/skills` catalog.
 - **[Isaac ROS](../../entities/isaac-ros.md) 5.0** (Sep 2026) — ships skills in the open Agent Skills format: `isaac-ros-activate`, an early-access **`migrate-node-to-rosidl-buffer`** (an agent to help port code off NITROS, which the same release removes), setup and manipulation skills, a standalone **pick-and-place** skill, and a **FoundationStereo fine-tuning skill** — the first skill in the wiki whose job is *adapting a model* to a user's cameras rather than calling one. More Isaac skills sit in the `nvidia/skills` catalog under "Physical AI," plus "agent-ready documentation" ([5.0 blog](../../sources/nvidia-isaac-ros-5-0-blog.md), [release notes](../../sources/isaac-ros-release-notes-and-platforms.md)).
 - **[NVIDIA Halos](../../entities/nvidia-halos.md)** — ships LLM deploy skills (**`warehouse-deploy`**, **`halos-deploy`**, and the Outside-In blueprint's **Claude Code deploy skill**) that automate prerequisites, NGC downloads, config, and VSS integration for a functional-safety deployment ([Halos blog](../../sources/nvidia-halos-robotics-blog.md), [Outside-In repo](../../sources/halos-outside-in-safety-github.md)).
 - **FRC** — championship teams ship **agent skill files** alongside their codebase so an agent can drive a repo-specific workflow ([Team 4414 HighTide binder](../../sources/team-4414-hightide-2026-binder.md); [Team 254's wpilib-agent-tools](../../sources/team-254-ai-in-frc-presentation.md)).
@@ -70,6 +70,7 @@ The code makes the setup explicit. In an **experimentation phase**, an agent has
 
 ## Mentioned in
 
+- [NVIDIA Jetson Agent Skills (Jetson AI Lab)](../../sources/jetson-ai-lab-jetson-agent-skills.md): device skills vs host-side BSP skills, the `nvidia/skills` catalog, and an OpenClaw/NemoClaw install target.
 - [AI-assisted development on Jetson (Jetson AI Lab)](../../sources/jetson-ai-lab-ai-assisted-development.md) — skills installed on the target device rather than the host; NVIDIA's own line that *"prompt wording is not a security boundary."*
 - [Jetson Device Skills GitHub](../../sources/jetson-device-skills-github.md), [JetsonHacks AI-coding-on-Jetson](../../sources/jetsonhacks-ai-coding-jetson-claude-code.md)
 - [NVIDIA Halos blog](../../sources/nvidia-halos-robotics-blog.md), [Halos Outside-In GitHub](../../sources/halos-outside-in-safety-github.md)

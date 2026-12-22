@@ -3,8 +3,8 @@ title: OpenClaw
 type: entity
 subtype: software-framework
 created: 2026-05-28
-updated: 2026-11-17
-sources: 17
+updated: 2026-12-22
+sources: 18
 tags: [openclaw, personal-ai-assistant, steinberger, molty, claw-ecosystem, multi-platform, local-first, gateway, ClawHub, typescript]
 ---
 
@@ -57,6 +57,8 @@ OpenClaw is the foundation. Sibling and downstream projects:
 - Hiwonder's [`openclaw_controller`](openclaw-controller.md) — vendor-specific; wraps the ROSOrin Pro's ROS 2 services so OpenClaw can call them as skills.
 - **[AgenticROS](agenticros.md)** — a generic community bridge whose **flagship adapter is a native OpenClaw gateway plugin** (config UI + teleop web app), exposing any ROS 2 robot's capability manifest to OpenClaw ([AgenticROS GitHub](../sources/agenticros-github.md)). Supersedes the claim that `openclaw_controller` is the only production path.
 
+**On Jetson (December 2026).** NVIDIA's [Jetson Agent Skills tutorial](../sources/jetson-ai-lab-jetson-agent-skills.md) lists OpenClaw as one of four agents for [Jetson Device Skills](jetson-device-skills.md), alongside Cursor, Codex and Claude. The install goes through a [NemoClaw](nemoclaw.md) sandbox (`--targets nemoclaw --nemoclaw-sandbox jetson-skills`). OpenClaw is not listed for the host-side Jetson BSP Skills.
+
 ## Related
 
 - [Hermes Agent](hermes-agent.md) — sibling / competitor; migration-from-OpenClaw target.
@@ -66,6 +68,7 @@ OpenClaw is the foundation. Sibling and downstream projects:
 - [LLM-agent architecture](../concepts/agents/llm-agent-architecture.md) — concept page.
 
 ## Mentioned in
+- [NVIDIA Jetson Agent Skills (Jetson AI Lab)](../sources/jetson-ai-lab-jetson-agent-skills.md): OpenClaw as a Jetson Device Skills target, through a NemoClaw sandbox.
 - [Nemotron 3.5 Super VL launch post](../sources/nvidia-nemotron-3-5-super-vl-blog.md) — OpenClaw listed among the harnesses the model was evaluated in and supported by.
 
 - [OpenClaw GitHub README](../sources/openclaw-github.md) — primary source.
