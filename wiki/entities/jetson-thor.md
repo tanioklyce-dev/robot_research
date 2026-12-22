@@ -4,7 +4,7 @@ type: entity
 subtype: product
 created: 2026-05-16
 updated: 2026-12-22
-sources: 67
+sources: 68
 tags: [jetson, thor, nvidia, blackwell, edge-ai, robotics-compute, physical-ai, jetpack-7, nvfp4, mig, t3000, t2000, igx]
 ---
 
@@ -208,6 +208,7 @@ NVIDIA's [models catalogue](../sources/jetson-ai-lab-models-catalogue.md) ticks 
 - Whether subsequent Jetson generations will add RT cores or whether NVIDIA's strategy is permanent: simulate-off-Jetson, deploy-on-Jetson.
 
 ## Mentioned in
+- [LG to unveil its next-gen humanoid, built on Isaac GR00T (LG Corp., 2026-08-14)](../sources/lg-nvidia-mou-bipedal-humanoid-groot.md) — Thor as onboard compute of LG's planned bipedal humanoid (bipedal CLOiD).
 - [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — IGX Thor SoC IEC 61508 conformity certificate (TÜV Rheinland, no SIL stated); Caterpillar adopting Thor.
 - [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — 55 of 58 catalogue models ticked for T5000; vendor tok/s on AGX Thor; Praxis-1 at ~1.4 s per call.
 - [Isaac GR00T 1.7 on Jetson Thor (Jetson AI Lab)](../sources/jetson-ai-lab-groot-n17-on-thor.md) — GR00T N1.7 at 25.1 Hz with mixed NVFP4.

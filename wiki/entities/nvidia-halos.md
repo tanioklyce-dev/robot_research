@@ -4,7 +4,7 @@ type: entity
 subtype: product
 created: 2026-07-15
 updated: 2026-12-22
-sources: 15
+sources: 16
 tags: [nvidia-halos, functional-safety, riccardo-mariani, iso-iec-ts-22440, iso-iec-tr-5469, robot-safety, igx, jetson-thor, physical-ai, qnx, holoscan, certification, anab, tuv, outside-in, metropolis]
 ---
 
@@ -66,6 +66,10 @@ Integrating Halos: **Agile Robots, Agility, Dexory, FORT Robotics, KION** (wareh
 
 Agility's [S-1/A](../sources/agility-robotics-s-1a-2026-11-16.md) (2026-11-16) is more careful than the release. It calls Digit 5 "the inaugural humanoid launch partner" for Halos for Robotics, claims **no Digit 5 certification**, records that Digit v4 passed NRTL field evaluations, and lists the unfinished humanoid standards (ANSI/A3 TR R15.108, ISO 25785-1) as a risk. The FORT arrangement is a memorandum of understanding terminable on short notice. NVIDIA is also an Agility shareholder, so Halos' flagship humanoid is a portfolio company.
 
+## LG's bipedal humanoid (planned, 2026-08)
+
+LG Corp. says its next-generation bipedal humanoid, which LG later named as a bipedal [CLOiD](lg-cloid.md) for 2027-01-05, is being built with Jetson Thor, Isaac GR00T and "NVIDIA Halos for Robotics" ([LG Corp.](../sources/lg-nvidia-mou-bipedal-humanoid-groot.md)). A plan, with no safety function or certification named.
+
 ## IGX Thor SoC certified for IEC 61508 conformity (2026-12-01)
 
 At GTC Washington, D.C. NVIDIA wrote that "the NVIDIA IGX Thor system-on-a-chip has been certified for IEC 61508 conformity by TÜV Rheinland," and called Halos "the only full-stack safety platform for physical AI" ([NVIDIA blog](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). Earlier sources had only a "SIL 3-capable" Functional Safety Island. The post gives no SIL level, scope or certificate, so this is NVIDIA's claim until TÜV Rheinland's certificate is read. The same post says Agility is integrating Halos and IGX Thor into **Digit 5's human-detection safety system**, that [Boston Dynamics](boston-dynamics.md) "has integrated Halos into its robots" for warehouse work (no robot named), and that XRlabs uses IGX Thor with Holoscan in surgical equipment. A certified platform is not a certified robot: Agility's S-1/A still claims no Digit 5 certification.
@@ -78,6 +82,8 @@ At GTC Washington, D.C. NVIDIA wrote that "the NVIDIA IGX Thor system-on-a-chip 
 - [NVIDIA's two safety stacks](../syntheses/agents/nvidia-two-safety-stacks-halos-vs-agent-safety.md): Halos vs the Open Agent Safety Platform, and the bridge neither specifies
 
 ## Mentioned in
+
+- [LG to unveil its next-gen humanoid, built on Isaac GR00T (LG Corp., 2026-08-14)](../sources/lg-nvidia-mou-bipedal-humanoid-groot.md) — Halos planned for LG's bipedal humanoid.
 
 - [NVIDIA Halos for Robotics](../sources/nvidia-halos-robotics.md) — AI Trust Center product page (primary).
 - [Inside NVIDIA Halos for Robotics (developer blog)](../sources/nvidia-halos-robotics-blog.md) — the technical deep-dive: IGX Thor safety specs, Halos OS configs, full Outside-In pipeline (SIPP/SAIM/SEI/SDM), ANAB lab, standards leadership.

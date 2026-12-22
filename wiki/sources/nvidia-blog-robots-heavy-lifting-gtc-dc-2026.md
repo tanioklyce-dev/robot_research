@@ -60,7 +60,7 @@ All claims below are NVIDIA's, made in this post; "reports" marks where the post
 - **"The only full-stack safety platform"** is a positioning claim with no comparison given.
 - **Nearly every number is a partner's own** ("reports"), relayed by a supplier: 100,000+ totes, 10,000 weeds/minute, "up to 80%", 800+ robots in 17 countries. The tote figure matches Agility's own [listing release](agility-nasdaq-aglt-listing-press-release.md), so it is one origin, not two.
 - **"Uses" is doing a lot of work.** Most items say only that a component is used, not for what share of the work or with what result.
-- **CLOiD changes category here.** The wiki knows CLOiD as a wheeled two-arm home robot shown at CES 2026 ([LG press release](lg-cloid-ces-2026.md)). This post calls it a humanoid deployed in a factory, built on GR00T. Whether this is the same robot in a new role or a variant is not stated.
+- **CLOiD changes category here, and LG's own words narrow it.** The wiki knew CLOiD as a wheeled two-arm home robot ([LG press release](lg-cloid-ces-2026.md)); this post calls it a humanoid deployed in a factory. *Resolved 2026-12-22 from LG primaries*: the factory robot is the "wheel-based" CLOiD sent to the Tennessee line "for validation" ([LG Corp., 2026-08-14](lg-nvidia-mou-bipedal-humanoid-groot.md)), and LG calls what happened there an "initial proof of concept" with a VLA built on GR00T 1.7 ([LG, 2026-12-14](lg-ul-3115-certification-vla.md)). NVIDIA's "deployed … for handling and assembling parts" overstates that. See [LG CLOiD](../entities/lg-cloid.md).
 - **Alpamayo now spans robots.** The wiki has Alpamayo as an autonomous-vehicle VLA family; here "Alpamayo 2 Edge" is the navigation model for quadrupeds (Windmill AI) and for construction equipment (Caterpillar).
 
 ## Entities mentioned
@@ -75,10 +75,10 @@ All claims below are NVIDIA's, made in this post; "reports" marks where the post
 ## Leads to primaries (not ingested)
 - TÜV Rheinland's certificate or announcement for the IGX Thor SoC (SIL level and scope).
 - NVIDIA newsroom release linked from the post: "NVIDIA and partners expand US manufacturing, create jobs and invest in American workers" (nvidianews.nvidia.com), and the GTC Washington, D.C. 2026 news index.
-- Partner announcements: Agility on Digit 5's human-detection system with Halos; LG on the CLOiD factory deployment; Bedrock Robotics on the excavator deployments; XRlabs / Lenox Hill on the first-in-human use; Carbon Robotics on the 80% figure; Burro on fleet size.
+- Partner announcements: Agility on Digit 5's human-detection system with Halos; LG on the CLOiD factory deployment (*done 2026-12-22*: [MOU](lg-nvidia-mou-bipedal-humanoid-groot.md), [UL 3115](lg-ul-3115-certification-vla.md)); Bedrock Robotics on the excavator deployments; XRlabs / Lenox Hill on the first-in-human use; Carbon Robotics on the 80% figure; Burro on fleet size.
 - The "Alpamayo 2 Edge for Robotics" model card (already in the [backlog](../backlog.md) from the FAR-1 ingest).
 
 ## Open questions
 - What exactly did TÜV Rheinland certify: which SIL, the whole SoC or the Functional Safety Island, and on what date?
-- Is the factory CLOiD the CES home robot, and what part of its control runs on GR00T?
+- ~~Is the factory CLOiD the CES home robot?~~ Yes, the wheel-based robot, per LG (see [LG CLOiD](../entities/lg-cloid.md)). Still open: robot count and results of the Tennessee proof of concept.
 - Does Boston Dynamics' Halos integration cover Stretch, Spot, Atlas, or only warehouse products?

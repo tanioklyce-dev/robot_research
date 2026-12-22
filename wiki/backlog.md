@@ -15,9 +15,16 @@ Deferred maintenance items and knowledge gaps surfaced during lint passes but no
 - [ ] **Which modules and JetPack releases do the Jetson video skills and the NemoClaw-sandbox install support?** The tutorial names none.
 - [ ] **AI-assisted development tutorial, untranscribed videos**: the "YOLO + Gemma4" build (youtube uXZI3Y2ASVg) and the two setup and kiosk walkthroughs. They are the only place NVIDIA shows these workflows end to end.
 
+## [2026-12-22] From the LG CLOiD research
+- [ ] **Bipedal CLOiD reveal, 2027-01-05** (LG World Premiere): ingest LG's release after the event for specs, compute, model and market. Check whether EXAONE is named (only secondary reports, unread, say so).
+- [ ] **Tennessee proof-of-concept numbers**: robot count, dates, tasks in LG's words, success and intervention rates. Press reports disagree on tasks (Korea Times: transporting top panels, aligning and loading drain pumps; Herald: hanging 4 kg top panels).
+- [ ] **UL 3115 text or summary from UL**, and the certificate's scope and validity; how re-certification works after model updates.
+- [ ] **LG and KIRIA safety pilot certification** (November 2026, Humanoids Daily only): find the LG or KIRIA primary.
+- [ ] **AXIUM**: does CLOiD use LG's AXIUM actuators? Any spec sheet.
+
 ## [2026-12-22] From the NVIDIA GTC Washington, D.C. robotics round-up
 - [ ] **TÜV Rheinland certificate for the IGX Thor SoC** (IEC 61508 conformity): SIL level, scope (whole SoC or Functional Safety Island), date. Needed before the [Halos](entities/nvidia-halos.md) or [Jetson Thor](entities/jetson-thor.md) pages state it as fact.
-- [ ] **LG primary on CLOiD in the Tennessee factory**: same robot as CES or a variant, count, GR00T version. Resolves the contradiction on [LG CLOiD](entities/lg-cloid.md).
+- [x] ~~**LG primary on CLOiD in the Tennessee factory**~~ — done 2026-12-22: LG's MOU and UL 3115 releases ingested; the factory robot is the wheel-based CLOiD in a proof of concept, VLA on GR00T 1.7. Contradiction resolved on [LG CLOiD](entities/lg-cloid.md).
 - [ ] **NVIDIA newsroom release** linked from the post ("NVIDIA and partners expand US manufacturing, create jobs and invest in American workers") and the GTC Washington, D.C. 2026 news index.
 - [ ] **Partner primaries** if any becomes decision-relevant: Agility on Digit 5 human detection with Halos; Bedrock Robotics excavator deployments; XRlabs / Lenox Hill first-in-human use; Carbon Robotics' "up to 80%"; Burro's 800+ robots; Boston Dynamics on which robots carry Halos.
 

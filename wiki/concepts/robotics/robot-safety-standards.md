@@ -3,7 +3,7 @@ title: Robot safety standards (ISO 13482 and the machinery-safety framework)
 type: concept
 created: 2026-07-08
 updated: 2026-12-22
-sources: 32
+sources: 35
 tags: [iso-13482, iso-10218, ts-15066, iso-iec-tr-5469, iso-iec-ts-22440, iso-pas-8800, iec-62998, safety-standards, certification, ce-marking, service-robots, personal-care-robots, assistive, regulation, functional-safety, nvidia-halos]
 ---
 
@@ -52,6 +52,8 @@ The framework above governs machines. A second, much newer line governs **AI ins
 | **IEC 62998** | safety-related sensors; cited for the **failure rates** that make pure real-world validation impractical to demonstrate | published |
 | **IEC 61508** · **ISO 13849** | the classical bases the AI-adjacent runtime monitors are still designed against | published |
 
+**Certifier outlines alongside the standards (2026-12).** [UL Solutions](../../entities/ul-solutions.md)' **UL 3115**, an *Outline of Investigation* for the safety of AI-based products (October 2025), evaluates the AI and the process around it (reliability, risk management, human oversight, transparency, lifecycle management). Its first robot certificate went to [LG](../../entities/lg-cloid.md)'s VLA for manufacturing robots (built on GR00T 1.7); UL states it "covers its AI-related functions, not the robot's mechanical or electrical systems, which require separate safety evaluations", naming **UL 1740** for those ([UL](../../sources/ul-solutions-ul-3115-lg-robot-ai.md), [LG](../../sources/lg-ul-3115-certification-vla.md)). **UL 3300** covers consumer-facing robots as products (secondary only: [Humanoids Daily](../../sources/humanoids-daily-lg-ul-3115.md)). UL 3115 is a horizontal AI-process evaluation, not a functional-safety standard for AI in a safety function like TS 22440, and it certifies no machine.
+
 Owned by **ISO/IEC JTC 1/SC 42/JWG 4**, a joint AI/functional-safety working group launched by IEC and ISO; the industry has been at it *"about four years."*
 
 > [!note] Why this changes the shape of the page's central question
@@ -95,6 +97,9 @@ That is the wiki's **first ingested instance of a learned policy held to a machi
 ISO 13482 remains the only game in town for non-industrial robot safety certification, but uptake is a trickle and the 2025 service-robot reframe is its bid for relevance in the delivery/commercial wave. No ingested source yet documents a learned-policy robot achieving certification. Watch items: final publication of the revision; EU Machinery Regulation application (2027-01); any VLA-era certification precedent.
 
 ## Mentioned in
+- [UL Solutions: first AI safety certification for robot software](../../sources/ul-solutions-ul-3115-lg-robot-ai.md) — UL 3115 applied to robot AI software; machine safety (UL 1740) evaluated separately.
+- [LG UL 3115 certification](../../sources/lg-ul-3115-certification-vla.md) — what LG says was certified and what was not.
+- [Humanoids Daily on LG's UL 3115 certificate](../../sources/humanoids-daily-lg-ul-3115.md) — UL 3115 as an outline; UL 3300 (secondary).
 - [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — IGX Thor SoC IEC 61508 conformity certificate (TÜV Rheinland), as NVIDIA states it.
 
 - [Fosch-Villaronga et al. — ISO 13482 and robotic exoskeletons](../../sources/fosch-villaronga-iso13482-exoskeletons.md) — **primary source for the documented-gaps section**.

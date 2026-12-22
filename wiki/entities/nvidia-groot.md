@@ -4,7 +4,7 @@ type: entity
 subtype: product
 created: 2026-05-06
 updated: 2026-12-22
-sources: 71
+sources: 75
 tags: [groot, vla, nvidia, foundation-model, humanoid]
 ---
 
@@ -84,9 +84,9 @@ First measured latency numbers, from the [official TensorRT deployment docs](../
 
 NVIDIA's later [Jetson AI Lab recipe](../sources/jetson-ai-lab-groot-n17-on-thor.md) compiles all of N1.7 with TensorRT in mixed NVFP4/FP8 and reports **39.9 ms (25.1 Hz) on Thor**, from about 126 ms eager, with one camera on a LIBERO checkpoint. It says task success is on par with PyTorch but gives no rates, and the bundled policy server cannot yet serve the compiled engines.
 
-## A claimed factory deployment (2026-12-01)
+## LG CLOiD: a factory proof of concept on GR00T 1.7 (2026)
 
-NVIDIA wrote that LG "deployed its humanoid CLOiD, built on the NVIDIA Isaac GR00T open model, for handling and assembling parts at its Tennessee washing-machine factory" ([NVIDIA blog](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). It gives no GR00T version, no task rates and no robot count, and no LG document is ingested. See [LG CLOiD](lg-cloid.md).
+NVIDIA wrote that LG "deployed its humanoid CLOiD, built on the NVIDIA Isaac GR00T open model, for handling and assembling parts at its Tennessee washing-machine factory" ([NVIDIA blog](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). LG's own account is narrower: its VLA is "built on NVIDIA Isaac GR00T 1.7", works alongside LG's perception, motion planning and navigation, and was tested in an "initial proof of concept" with the wheel-based CLOiD on the Tennessee line; that VLA software received a UL 3115 AI-safety certificate ([LG](../sources/lg-ul-3115-certification-vla.md), [UL](../sources/ul-solutions-ul-3115-lg-robot-ai.md)). In June NVIDIA had LG only "exploring" GR00T ([NVIDIA](../sources/nvidia-lg-group-ai-factory-blog.md)); LG's bipedal CLOiD, to be shown 2027-01-05, is also "built using" GR00T ([LG Corp.](../sources/lg-nvidia-mou-bipedal-humanoid-groot.md)). No task rates, robot count or duration are published. This is the first GR00T-based policy in the wiki with any third-party certificate, and the certificate covers the software and LG's process, not a robot. See [LG CLOiD](lg-cloid.md).
 
 ## Related
 - [NVIDIA GEAR](nvidia-gear.md) — research lab; co-leads ([Jim Fan](jim-fan.md) + [Yuke Zhu](yuke-zhu.md)) own the GR00T program.

@@ -2,7 +2,7 @@
 title: Household robots compared — for research and for the home today
 type: synthesis
 created: 2026-05-08
-updated: 2026-11-08
+updated: 2026-12-22
 tags: [household-robot, comparison, consumer, research-platform, recommendation, stretch, unitree-g1, 1x-neo, nori-a3, weave-robotics, sunday-robotics, roborock, tau-robotics, grocery, yor, tidybot-plus-plus, amazon-astro, labrador-systems, starship-technologies]
 ---
 
@@ -65,7 +65,7 @@ Prices are vendor-listed on 2026-11-08 unless marked.
 | **[Sunday Memo](../../entities/sunday-robotics.md)** | Wheeled, two 7-DOF arms | Not set | Beta "late 2026," not for sale ([site](../../sources/sunday-memo-site.md)) | None yet | **Not yet**: best dishes demo |
 | **[Tuesday Labs Voxel Series-1](../../entities/tuesday-labs.md)** | Legged, two 7-DOF arms | Estimated **$20,000**; $200 refundable reservation ([terms](../../sources/tuesday-labs-voxel-series-1.md)) | Concept prototype; deliveries expected 2028 or later | None | **Not yet** |
 | **[Figure 03](../../entities/figure-03.md)** | Biped | Not for sale | No home deployment announced | None | **Not yet** |
-| **[LG CLOiD](../../entities/lg-cloid.md)** | Wheeled, two 7-DOF arms | Not announced | CES demonstration ([LG](../../sources/lg-cloid-ces-2026.md)) | None | **Not yet** |
+| **[LG CLOiD](../../entities/lg-cloid.md)** | Wheeled, two 7-DOF arms (a bipedal version is announced for 2027-01-05) | Not announced | CES demonstration ([LG](../../sources/lg-cloid-ces-2026.md)); 2026 factory proof of concept, not a home product ([LG](../../sources/lg-ul-3115-certification-vla.md)) | None | **Not yet** |
 
 ## Lens 1: as a research platform
 
