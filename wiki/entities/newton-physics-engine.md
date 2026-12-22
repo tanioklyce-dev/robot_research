@@ -3,8 +3,8 @@ title: Newton physics engine
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-12-13
-sources: 18
+updated: 2026-12-22
+sources: 19
 tags: [physics-engine, gpu, openusd, usdphysics, warp, linux-foundation]
 ---
 
@@ -48,6 +48,10 @@ Newton is used for sensing as well as dynamics in NVIDIA's Microduck obstacle-av
 
 [Flexion](flexion.md) says it "fully adopted Newton" for its skill pipeline, customizing it "down to the kernel level" and co-designing environment physics with the model and compute; it reports training **1.7 to 4.8 times faster than on Isaac Lab with PhysX**, depending on the skill (company-reported; the figure also shows Isaac Lab with its Newton backend, values not captured) ([FUSE](../sources/flexion-fuse-post-training-blog.md)). Flexion puts its total throughput at about 300 simulated robot-years a day.
 
+## Named industrial users (GTC D.C., 2026-12-01)
+
+NVIDIA names GrayMatter Robotics (Newton with Isaac Sim and Isaac Lab in its manufacturing-automation platform) and [Skild AI](skild-ai.md) (Isaac Lab with Newton for precision tasks such as GPU rack assembly) ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). Uses only; no results.
+
 ## Related
 - [MuJoCo Warp](mujoco-warp.md) — a component of Newton, jointly maintained by [Google DeepMind](google-deepmind.md) and NVIDIA.
 - [OpenUSD](openusd.md) — the scene/physics substrate Newton consumes and extends.
@@ -56,6 +60,7 @@ Newton is used for sensing as well as dynamics in NVIDIA's Microduck obstacle-av
 - [NVIDIA](nvidia.md), [Google DeepMind](google-deepmind.md) — co-developers.
 
 ## Mentioned in
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — GrayMatter and Skild named as Newton users.
 - [FUSE (Flexion)](../sources/flexion-fuse-post-training-blog.md) — Newton as Flexion's simulator; 1.7-4.8× faster than Isaac Lab with PhysX (its own stack vs the baseline).
 - [Microduck Obstacle Avoidance (NVIDIA on HF, 2026-11-24)](../sources/hf-nvidia-microduck-obstacle-avoidance.md) — Newton's raycast camera used to emulate an 8×8 ToF sensor for a navigation policy.
 - [SOMA Retargeter post](../sources/nvidia-soma-retargeter-blog.md) — Newton's inverse-kinematics solver, on Warp, is the retargeting solver.

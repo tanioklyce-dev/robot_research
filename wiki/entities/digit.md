@@ -3,8 +3,8 @@ title: Digit
 type: entity
 subtype: robot
 created: 2026-05-08
-updated: 2026-11-29
-sources: 9
+updated: 2026-12-22
+sources: 10
 tags: [digit, agility-robotics, humanoid, bipedal, logistics, gxo, amazon, functional-safety, nvidia-halos]
 ---
 
@@ -43,6 +43,8 @@ Unveiled 2026-09-15. Figures are Agility's, from its [S-1/A](../sources/agility-
 
 "Nearly three years" in the field, **65,000+ operating hours**, **100,000+ totes** moved at GXO's Georgia site; operating at GXO, Schaeffler and Toyota Motor Manufacturing Canada ([listing release](../sources/agility-nasdaq-aglt-listing-press-release.md)). The [S-1/A](../sources/agility-robotics-s-1a-2026-11-16.md) adds Mercado Libre and says v4 is "deployed or committed for deployment across nine customer facilities"; it gives no robot count. The cumulative hours are equivalent to about 2.5 robots running continuously for three years, and the tote count to roughly 100–150 a day at one site. This is a real deployment record and a small one.
 
+NVIDIA's GTC D.C. post names the Georgia site as **GXO's SPANX facility**, repeats "more than 100,000 totes moved" as GXO's report, and says Agility trains and validates Digit behaviours in Isaac Lab and Isaac Sim ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). The tote figure is the same origin as the listing release, not a second one.
+
 ## Position vs other humanoids
 - **Furthest along in commercial deployment.** GXO and Amazon trials are real production environments, not pilots — distinguishes Digit from research-tier or industrial-pilot-only humanoids.
 - **Narrow task focus.** Package totes / shelf-stocking / sortation — explicitly *not* general-purpose. Different design philosophy than Atlas / Figure / Optimus, which target generalist behavior.
@@ -51,6 +53,8 @@ Unveiled 2026-09-15. Figures are Agility's, from its [S-1/A](../sources/agility-
 ## Functional safety — inaugural NVIDIA Halos partner
 Digit is the **inaugural humanoid partner** for **[NVIDIA Halos](nvidia-halos.md)** ([Halos for Robotics](../sources/nvidia-halos-robotics.md)): it ships with **Halos OS** and demonstrates the **Inside-Out** safety mode — onboard **IGX [Thor](jetson-thor.md) + Halos Core** managing the robot's immediate safety envelope. Notable that the wiki's furthest-deployed-at-scale humanoid is also the first to adopt a certified functional-safety stack — consistent with its warehouse-production focus.
 
+As of 2026-12-01 NVIDIA says Agility "is also integrating Halos and IGX Thor into Digit 5's human-detection safety system," and that the IGX Thor SoC is certified for IEC 61508 conformity by TÜV Rheinland, SIL not stated ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). That certifies the platform, not the robot; no Digit 5 certification is claimed anywhere in the wiki's sources.
+
 ## Related
 - [Agility Robotics](agility-robotics.md) — manufacturer (Salem, Oregon); public since 2026-11-05 (Nasdaq: AGLT).
 - [NVIDIA Halos](nvidia-halos.md) — functional-safety stack; Digit is its flagship Inside-Out humanoid.
@@ -58,6 +62,7 @@ Digit is the **inaugural humanoid partner** for **[NVIDIA Halos](nvidia-halos.md
 - [Humanoid platforms survey](../syntheses/platforms/humanoid-platforms-survey.md) — landscape; Digit is the "deployed-at-scale" data point.
 
 ## Mentioned in
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — the SPANX site name; Digit 5 human-detection safety on Halos and IGX Thor.
 - [GXO and Apptronik letter of intent (2026-11-12)](../sources/gxo-apptronik-loi-1000-apollo.md) — GXO, where Digit operates, will also trial Apollo from 2027.
 - [NVIDIA Halos for Robotics](../sources/nvidia-halos-robotics.md) — Digit as inaugural humanoid Halos partner (Inside-Out safety).
 - [Agility begins trading on Nasdaq as AGLT](../sources/agility-nasdaq-aglt-listing-press-release.md) — the first Agility primary: Digit 5, the deployment record, the order backlog.

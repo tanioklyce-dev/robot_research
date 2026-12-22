@@ -3,8 +3,8 @@ title: NVIDIA OpenShell
 type: entity
 subtype: software-framework
 created: 2026-08-23
-updated: 2026-11-07
-sources: 8
+updated: 2026-12-22
+sources: 9
 tags: [nvidia, openshell, open-agent-safety-platform, formal-verification, opa-rego, mcp, secure-runtime, sandbox, policy-enforcement, guardrails, agentic-ai, nemoclaw, hermes-agent, least-privilege, audit]
 ---
 
@@ -55,6 +55,8 @@ From the [technical walkthrough](../sources/nvidia-openshell-runtime-controls-bl
 
 OpenShell is the closest thing in this wiki to the **enforcement layer** that [guardrails for robot agents](../syntheses/agents/guardrails-for-robot-agents.md) says ships empty and [the home-AI platform analysis](../syntheses/agents/home-ai-platform-trust-and-authority.md) calls "mostly aspirational." Its boundary is drawn around **processes, files, networks and credentials** — the right shape for a robot's *planning* layer, and the wrong shape for its *control* layer, where the effects are continuous joint commands at [rates](../syntheses/platforms/control-rate-ladder.md) no policy engine is going to evaluate per item. Nothing published says where the line falls for an embodied agent. The 2026-09 launch names robot companies as adopters and still doesn't say.
 
+**A robotics-testing user (2026-12).** NVIDIA says SafeWorld, which uses Isaac Sim and Isaac Lab for robotics testing and public benchmarking, is "integrating its safety harness with OpenShell to evaluate risks in simulation and control AI agents' file and network access" ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). That puts OpenShell around the agent in a simulation-testing setup, its designed role; it still says nothing about a robot's control path.
+
 **MCP inspection is the new handle.** The fleet's [ROS 2 ↔ MCP server](ros2-mcp-server.md) enforces its `policy.py` inside a process the agent calls, which makes it behavioral by the August test. OpenShell's supervisor can inspect MCP traffic from outside the sandbox. If its rules can match tool *arguments* and not only method names (not stated), the fleet's predicates could move below the boundary unchanged. Whether the sandbox's kernel controls work on a JetPack L4T kernel is untested; aarch64 builds exist. See [the walkthrough's analysis](../sources/nvidia-openshell-runtime-controls-blog.md).
 
 ## Related
@@ -66,6 +68,8 @@ OpenShell is the closest thing in this wiki to the **enforcement layer** that [g
 - [NVIDIA's two safety stacks](../syntheses/agents/nvidia-two-safety-stacks-halos-vs-agent-safety.md): how OpenShell relates to Halos on a robot
 
 ## Mentioned in
+
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — SafeWorld integrating its safety harness with OpenShell.
 
 - [Where Security Fits in an AI Agent Stack](../sources/nvidia-where-security-fits-agent-stack.md)
 - [NemoClaw Quickstart with Hermes](../sources/nvidia-nemoclaw-hermes-quickstart.md)

@@ -3,8 +3,8 @@ title: Skild AI
 type: entity
 subtype: company
 created: 2026-08-29
-updated: 2026-12-10
-sources: 10
+updated: 2026-12-22
+sources: 11
 tags: [skild-ai, s1, robot-foundation-model, in-context-learning, cmu, pittsburgh, physical-ai, omni-bodied, vendor-source]
 ---
 
@@ -56,6 +56,8 @@ Three application areas on the company site, none with published performance:
 
 Low-level skills — grasping, handover, navigation — are *"abstracted away using an API call, allowing users to build applications without worrying about details of the unstructured, messy real world."* The API framing is notable: it positions Skild as **infrastructure sold to integrators**, not as a robot vendor.
 
+NVIDIA says Skild uses Isaac Lab and [Cosmos](nvidia-cosmos.md) to train its single "robot brain" and Isaac Lab with [Newton](newton-physics-engine.md) for "precision tasks such as GPU rack assembly" ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). No result is given for the rack task.
+
 ## Funding and standing
 
 > [!note] `[live-web]` — none of this is an ingested source
@@ -85,6 +87,8 @@ Named alongside [Figure](figure.md) and Gecko Robotics as *"building with [OpenS
 - [The Robot AI industry](../syntheses/society/robot-ai-industry-map.md) — where Skild sits structurally.
 
 ## Mentioned in
+
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — training stack (Isaac Lab, Cosmos, Newton) and a GPU-rack-assembly task, per NVIDIA.
 
 - [Introducing S1: In-Context Learning for Robotics](../sources/skild-s1-blog.md) — the flagship manipulation model.
 - [LocoFormer: Generalist Locomotion via Long-context Adaptation](../sources/locoformer-paper.md) — CoRL 2025; the company's locomotion line and its strongest published evidence.

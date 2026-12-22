@@ -3,8 +3,8 @@ title: Figure
 type: entity
 subtype: robot
 created: 2026-05-08
-updated: 2026-09-29
-sources: 16
+updated: 2026-12-22
+sources: 17
 tags: [figure, humanoid, bipedal, helix, openai, bmw, vla, system-1-system-2, botq, figure-03]
 status: partial
 ---
@@ -110,7 +110,10 @@ Figure 02 at BMW plant (South Carolina), 2025:
 
 ([Stanford HAI — AI Index Report 2026](../sources/stanford-hai-ai-index-2026.md))
 
+NVIDIA wrote on 2026-12-01 that Figure "has active deployments across enterprise customers in the U.S. and is advancing robotics for the home," with no customers or counts ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)).
+
 ## Mentioned in
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — U.S. enterprise deployments, unquantified.
 - [Stanford HAI — AI Index Report 2026](../sources/stanford-hai-ai-index-2026.md)
 - [Helix (Figure AI blog)](../sources/helix-blog.md)
 - [Introducing Index (Figure AI)](../sources/figure-index-announcement.md) — the crowdsourced-data programme; no results published.

@@ -3,8 +3,8 @@ title: NVIDIA Holoscan
 type: entity
 subtype: software-framework
 created: 2026-11-16
-updated: 2026-11-16
-sources: 8
+updated: 2026-12-22
+sources: 9
 tags: [holoscan, gxf, holomq, iceoryx2, cuda-13, jetpack-7, hsdk, holoscan-5, holoscan-sensor-bridge, nvidia, real-time, sensor-processing, robot-control, edge-ai, isaac-os, jetson, igx, medical-devices]
 ---
 
@@ -40,6 +40,7 @@ Measured on a 400 Hz three-operator loop: **7.1 µs p50 / 17.2 µs p99.99** (C++
 - **[NVIDIA Halos](nvidia-halos.md)** OS includes Holoscan SensorBridge in its safety stack ([Halos for Robotics](../sources/nvidia-halos-robotics.md)).
 - **Isaac OS**, announced at GTC Berlin (2026-10-21), is *"an open source runtime framework built on NVIDIA Holoscan"* for *"deterministic, real-time performance"* ([release](../sources/nvidia-isaac-platform-gtc-berlin-2026.md)). Holoscan 5's control path (partitions, clocked contracts, core pinning) is presumably the "deterministic, real-time" substrate meant. No source yet confirms the layering.
 - [Isaac ROS](isaac-ros.md) *"provides reusable Holoscan operators and reference applications such as GR00T inference"* ([tutorial](../sources/nvidia-holoscan-5-rebot-gravity-compensation.md)). This is the first wiki source to state that Isaac ROS ships Holoscan operators.
+- **Surgical use (claimed).** XRlabs combines Holoscan and IGX Thor to merge scope video, navigation and imaging on existing surgical equipment; NVIDIA reports a first-in-human cranial neurosurgery use at Lenox Hill Hospital ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). No XRlabs or hospital source is ingested.
 
 ## Assessment
 
@@ -57,6 +58,8 @@ Measured on a 400 Hz three-operator loop: **7.1 µs p50 / 17.2 µs p99.99** (C++
 - [NVIDIA robot AI stack](../syntheses/platforms/nvidia-robot-ai-stack.md)
 
 ## Mentioned in
+
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — XRlabs surgical use with IGX Thor.
 
 - [Introducing Holoscan 5](../sources/nvidia-holoscan-5-launch.md) — the launch: platform components, the 4.x → 5.0 change table, partitions, GXF → HoloMQ, the agent-oriented design
 - [Holoscan SDK 5.0 release notes and platform requirements](../sources/holoscan-sdk-5-0-release-notes.md) — **compatibility primary**: CUDA 13, JetPack 7.2.1, no JetPack 6, stability tiers, breaking changes

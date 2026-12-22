@@ -3,8 +3,8 @@ title: NVIDIA Halos (for Robotics)
 type: entity
 subtype: product
 created: 2026-07-15
-updated: 2026-11-22
-sources: 14
+updated: 2026-12-22
+sources: 15
 tags: [nvidia-halos, functional-safety, riccardo-mariani, iso-iec-ts-22440, iso-iec-tr-5469, robot-safety, igx, jetson-thor, physical-ai, qnx, holoscan, certification, anab, tuv, outside-in, metropolis]
 ---
 
@@ -66,6 +66,10 @@ Integrating Halos: **Agile Robots, Agility, Dexory, FORT Robotics, KION** (wareh
 
 Agility's [S-1/A](../sources/agility-robotics-s-1a-2026-11-16.md) (2026-11-16) is more careful than the release. It calls Digit 5 "the inaugural humanoid launch partner" for Halos for Robotics, claims **no Digit 5 certification**, records that Digit v4 passed NRTL field evaluations, and lists the unfinished humanoid standards (ANSI/A3 TR R15.108, ISO 25785-1) as a risk. The FORT arrangement is a memorandum of understanding terminable on short notice. NVIDIA is also an Agility shareholder, so Halos' flagship humanoid is a portfolio company.
 
+## IGX Thor SoC certified for IEC 61508 conformity (2026-12-01)
+
+At GTC Washington, D.C. NVIDIA wrote that "the NVIDIA IGX Thor system-on-a-chip has been certified for IEC 61508 conformity by TÜV Rheinland," and called Halos "the only full-stack safety platform for physical AI" ([NVIDIA blog](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). Earlier sources had only a "SIL 3-capable" Functional Safety Island. The post gives no SIL level, scope or certificate, so this is NVIDIA's claim until TÜV Rheinland's certificate is read. The same post says Agility is integrating Halos and IGX Thor into **Digit 5's human-detection safety system**, that [Boston Dynamics](boston-dynamics.md) "has integrated Halos into its robots" for warehouse work (no robot named), and that XRlabs uses IGX Thor with Holoscan in surgical equipment. A certified platform is not a certified robot: Agility's S-1/A still claims no Digit 5 certification.
+
 ## Related
 
 - [Jetson Thor](jetson-thor.md) — IGX (T3000) is the Thor-based safety module Halos runs on.
@@ -84,11 +88,13 @@ Agility's [S-1/A](../sources/agility-robotics-s-1a-2026-11-16.md) (2026-11-16) i
 - [Agile Robots launches Agile ONE SN (2026-10-21)](../sources/agile-robots-agile-one-sn-launch.md)
 - [Agility begins trading on Nasdaq as AGLT](../sources/agility-nasdaq-aglt-listing-press-release.md) — Digit 5 standardises on IGX Thor and expands Halos integration
 - [Agility Form S-1/A](../sources/agility-robotics-s-1a-2026-11-16.md) — no Digit 5 certification yet; standards named as risk factors; NVIDIA as investor
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — IGX Thor SoC certified for IEC 61508 conformity by TÜV Rheinland (no SIL stated); Boston Dynamics and Digit 5 integrations
 
 ## Open questions
 
 - ~~Exact ISO/IEC standards targeted~~ — **answered** by the [blog](../sources/nvidia-halos-robotics-blog.md): IEC 61508 (primary), ISO 26262, ISO 13849, ISO/IEC TR 5469, ISO 25785-1. (ISO 13482/10218 service/industrial still not explicitly named.)
 - Whether the learned policy itself is certified, or only the deterministic FSI-resident safety layer around it. **Sharpened 2026-09-07**: NVIDIA now offers [Alpamayo](alpamayo.md), an open reasoning VLA, as a *safety* component — so the question is no longer only "is the policy certified" but "does a learned model sit **inside** the certified envelope or advise it from outside," and the interview does not say.
 - **Does the ANAB inspection ever fail anyone?** A vendor-internal accredited inspection feeding an external notified body is only as informative as its rejection rate. No source states one.
+- **What did TÜV Rheinland certify on IGX Thor (2026-12)?** SIL level, whole SoC or FSI only, certificate date. The [GTC D.C. post](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) does not say.
 - **The CVPR tech brief on the Halos safety evaluation framework** is named by Mariani and not located.
 - The Outside-In deploy skill is named `hoisa-deploy-profile` (Trust Center page) vs. `warehouse-deploy` / `halos-deploy` (blog) — reconcile on next update. See [agent skills](../concepts/agents/agent-skills.md).

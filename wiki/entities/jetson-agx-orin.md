@@ -3,8 +3,8 @@ title: NVIDIA Jetson AGX Orin
 type: entity
 subtype: hardware
 created: 2026-08-29
-updated: 2026-09-28
-sources: 12
+updated: 2026-12-22
+sources: 13
 tags: [jetson, jetson-agx-orin, nvidia, edge-ai, onboard-compute, ampere, dla, pva, nvpmodel, super-mode, robotics, vla]
 ---
 
@@ -129,6 +129,7 @@ JetPack 7.2 (Jetson Linux r39.2, 2026-06-02) extended JetPack 7 to the whole Ori
 - [Onboard compute for XLeRobot](../syntheses/platforms/jetson-onboard-compute-xlerobot.md) — where AGX Orin is judged "usually more than needed" for a tabletop bimanual robot.
 
 ## Mentioned in
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — Rovex hospital-stretcher robots run on AGX Orin (NVIDIA's claim).
 
 - [NVIDIA Jetson Orin module datasheets (DS-10662 / DS-10712)](../sources/nvidia-jetson-orin-module-datasheets.md) — the RT-core / TPC architecture, and the dense-INT8 totals.
 - [Jetson Linux Developer Guide — Platform Power and Performance (Orin)](../sources/nvidia-jetson-platform-power-performance-orin.md) — nvpmodel tables.

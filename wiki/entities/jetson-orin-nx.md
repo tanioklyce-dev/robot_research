@@ -3,8 +3,8 @@ title: NVIDIA Jetson Orin NX
 type: entity
 subtype: hardware
 created: 2026-08-28
-updated: 2026-11-16
-sources: 14
+updated: 2026-12-22
+sources: 15
 tags: [jetson, jetson-orin-nx, nvidia, edge-ai, onboard-compute, ampere, dla, super-mode, nvpmodel, robotics, xlerobot]
 ---
 
@@ -147,6 +147,7 @@ Carrier details from the [Seeed Jetson selection guide](../sources/seeed-jetson-
 HSDK 5.0 requires JetPack 7 and lists **AGX Orin and Orin Nano on JetPack 7.2.1** as tested. **Orin NX is absent** ([release notes](../sources/holoscan-sdk-5-0-release-notes.md)). JetPack 7.2's Yocto image list also omits it ([JetPack 7.2](../sources/nvidia-jetpack-7-2-release.md)). It will most likely work, since it is the same Ampere iGPU and JetPack line, but it is untested. Check this before choosing Holoscan as the control runtime on an Orin NX robot such as [XLeRobot](xlerobot.md).
 
 ## Mentioned in
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — Aigen's solar-powered Element weeding robots run on Orin NX (NVIDIA's claim).
 
 - [Holoscan SDK 5.0 release notes and platform requirements](../sources/holoscan-sdk-5-0-release-notes.md) — Orin NX absent from the HSDK 5.0 tested-platform list.
 - [NVIDIA Jetson Orin module datasheets (DS-10662 / DS-10712)](../sources/nvidia-jetson-orin-module-datasheets.md) — the RT-core / TPC architecture, and the dense-INT8 totals.

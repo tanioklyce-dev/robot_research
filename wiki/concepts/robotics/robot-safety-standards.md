@@ -2,8 +2,8 @@
 title: Robot safety standards (ISO 13482 and the machinery-safety framework)
 type: concept
 created: 2026-07-08
-updated: 2026-09-07
-sources: 31
+updated: 2026-12-22
+sources: 32
 tags: [iso-13482, iso-10218, ts-15066, iso-iec-tr-5469, iso-iec-ts-22440, iso-pas-8800, iec-62998, safety-standards, certification, ce-marking, service-robots, personal-care-robots, assistive, regulation, functional-safety, nvidia-halos]
 ---
 
@@ -34,6 +34,7 @@ CE marking is the commercial lever: **EN ISO 13482 is harmonized** under the EU 
 - **Panasonic Resyone** (bed↔wheelchair) — first against the published 2014 standard; **Panasonic HOSPI** (hospital delivery) followed ([Panasonic newsroom](https://news.panasonic.com/global/topics/5001)).
 - **Yujin GoCart** — Korea's first, 2021.
 - A decade in: **dozens of certified robots, not thousands**.
+- **Compute platforms, not robots (2026-12).** NVIDIA says its IGX Thor system-on-a-chip "has been certified for IEC 61508 conformity by TÜV Rheinland," with no SIL level or scope stated ([NVIDIA blog](../../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). A certified safety-capable SoC is a component a robot maker can build a certified safety function on; it does not certify any robot that uses it.
 
 ## The documented gaps (Fosch-Villaronga et al., 2023)
 
@@ -94,6 +95,7 @@ That is the wiki's **first ingested instance of a learned policy held to a machi
 ISO 13482 remains the only game in town for non-industrial robot safety certification, but uptake is a trickle and the 2025 service-robot reframe is its bid for relevance in the delivery/commercial wave. No ingested source yet documents a learned-policy robot achieving certification. Watch items: final publication of the revision; EU Machinery Regulation application (2027-01); any VLA-era certification precedent.
 
 ## Mentioned in
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — IGX Thor SoC IEC 61508 conformity certificate (TÜV Rheinland), as NVIDIA states it.
 
 - [Fosch-Villaronga et al. — ISO 13482 and robotic exoskeletons](../../sources/fosch-villaronga-iso13482-exoskeletons.md) — **primary source for the documented-gaps section**.
 - [NVIDIA Halos for Robotics](../../sources/nvidia-halos-robotics.md) — the productized functional-safety layer ([NVIDIA Halos](../../entities/nvidia-halos.md)) + ANAB/TÜV certification pathway.

@@ -3,8 +3,8 @@ title: Jetson Thor
 type: entity
 subtype: product
 created: 2026-05-16
-updated: 2026-12-16
-sources: 65
+updated: 2026-12-22
+sources: 66
 tags: [jetson, thor, nvidia, blackwell, edge-ai, robotics-compute, physical-ai, jetpack-7, nvfp4, mig, t3000, t2000, igx]
 ---
 
@@ -155,6 +155,8 @@ As of the July 2026 NVIDIA↔HF partnership, Thor is also the announced VLA-depl
 
 As of GTC Berlin (2026-10-21), Thor is the onboard compute of NVIDIA's reference humanoid, **[Agile ONE SN](agile-one-sn.md)**, paired with an Intel i3 N305 base module. Humanoid (UK) pairs Thor with Holoscan Sensor Bridge, Halos and the new Isaac OS. NVIDIA's release quotes *"2,070 FP4 teraflops"* **without the "sparse" qualifier** ([release](../sources/nvidia-isaac-platform-gtc-berlin-2026.md)).
 
+At GTC Washington, D.C. (2026-12-01) NVIDIA said the **IGX Thor SoC "has been certified for IEC 61508 conformity by TÜV Rheinland"** (no SIL level or scope given), that **Caterpillar "is adopting" Jetson Thor** for operator assistance and construction-equipment autonomy, and that XRlabs uses IGX Thor with Holoscan in surgical equipment ([NVIDIA blog](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). All three are NVIDIA's claims; no partner document is ingested.
+
 **GR00T 2 Turbo on the G1 (2026-11-09).** A 124 ms prediction on the robot's Thor, planning 1.6 s of whole-body tokens about once a second, with SONIC on an Orin NX at 50 Hz. Vendor-reported ([whitepaper](../sources/gr00t-2-whitepaper.md)). No weights were public at ingest.
 
 What the 124 ms includes (App. I.1, Tab. 27): Thor in its **120 W** mode, TensorRT with CUDA graphs, **FP8** on selected layers, and **fewer denoising steps** (1 video + 2 action, down from 2 + 4). VAE image encoding is included. The unoptimized BF16 baseline on the same Thor was **720 ms**. The 5.8× speedup therefore partly comes from changing the model's sampling, and only the authors' task tests show that output quality held.
@@ -202,6 +204,7 @@ This is the first GR00T **1.7** latency on Thor in the wiki. It is not comparabl
 - Whether subsequent Jetson generations will add RT cores or whether NVIDIA's strategy is permanent: simulate-off-Jetson, deploy-on-Jetson.
 
 ## Mentioned in
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — IGX Thor SoC IEC 61508 conformity certificate (TÜV Rheinland, no SIL stated); Caterpillar adopting Thor.
 - [Isaac GR00T 1.7 on Jetson Thor (Jetson AI Lab)](../sources/jetson-ai-lab-groot-n17-on-thor.md) — GR00T N1.7 at 25.1 Hz with mixed NVFP4.
 - [TensorRT Edge-LLM MLPerf Edge Agentic blog](../sources/nvidia-tensorrt-edge-llm-mlperf-edge-agentic-blog.md) — Qwen3.6-27B at 52.33 tokens/s.
 - [Open d1](../sources/liquid-ai-open-d1-models.md) — d1-3B latency on Thor, AGX Orin and Orin Nano.

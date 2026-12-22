@@ -2,13 +2,18 @@
 title: Wiki Backlog — deferred lint items & knowledge gaps
 type: meta
 created: 2026-07-04
-updated: 2026-12-16
+updated: 2026-12-22
 tags: [backlog, lint, todo, knowledge-gaps]
 ---
 
 # Wiki Backlog
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
+## [2026-12-22] From the NVIDIA GTC Washington, D.C. robotics round-up
+- [ ] **TÜV Rheinland certificate for the IGX Thor SoC** (IEC 61508 conformity): SIL level, scope (whole SoC or Functional Safety Island), date. Needed before the [Halos](entities/nvidia-halos.md) or [Jetson Thor](entities/jetson-thor.md) pages state it as fact.
+- [ ] **LG primary on CLOiD in the Tennessee factory**: same robot as CES or a variant, count, GR00T version. Resolves the contradiction on [LG CLOiD](entities/lg-cloid.md).
+- [ ] **NVIDIA newsroom release** linked from the post ("NVIDIA and partners expand US manufacturing, create jobs and invest in American workers") and the GTC Washington, D.C. 2026 news index.
+- [ ] **Partner primaries** if any becomes decision-relevant: Agility on Digit 5 human detection with Halos; Bedrock Robotics excavator deployments; XRlabs / Lenox Hill first-in-human use; Carbon Robotics' "up to 80%"; Burro's 800+ robots; Boston Dynamics on which robots carry Halos.
 
 ## [2026-12-16] From the Jetson Thor inference ingest
 - [ ] **LFM3 report, unread sections** ([page](sources/liquid-ai-lfm3-technical-report.md)): §13.2.1 to §13.2.2 (robot orchestration and navigation) are the most relevant, then Appendix I (training and evaluation details).

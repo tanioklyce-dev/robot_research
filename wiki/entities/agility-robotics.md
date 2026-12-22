@@ -3,8 +3,8 @@ title: Agility Robotics
 type: entity
 subtype: company
 created: 2026-11-22
-updated: 2026-11-29
-sources: 5
+updated: 2026-12-22
+sources: 6
 tags: [agility-robotics, digit, humanoid, logistics, manufacturing, spac, nasdaq, aglt, robofab, robot-as-a-service, nvidia-halos, amazon, sec-filing, industry, capital]
 ---
 
@@ -98,6 +98,7 @@ Earlier wiki text recorded 2024 Amazon warehouse trials of Digit. The filings si
 - [Merger proxy/prospectus, Form 424B3 (2026-10-13)](../sources/agility-churchill-xi-proxy-prospectus-424b3.md) — unit economics, full-year results, the fairness opinion, related-party terms
 - [Form S-1/A (2026-11-16)](../sources/agility-robotics-s-1a-2026-11-16.md) — financials, capital, holders, the backlog's terms, Digit 5 specs
 - [Agility begins trading on Nasdaq as AGLT](../sources/agility-nasdaq-aglt-listing-press-release.md) — the listing, Digit 5 timing, partners, footprint
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — NVIDIA's account: Isaac Lab/Sim training, the Schaeffler South Carolina and GXO SPANX Georgia sites, Halos and IGX Thor in Digit 5's human detection
 - [Motley Fool on Agility's market debut](../sources/motley-fool-agility-aglt-debut.md) — share price, secondary figures, the Tesla comparison
 
 Earlier sources name Agility only in passing, as a [Halos](nvidia-halos.md) and [Jetson Thor](jetson-thor.md) adopter.

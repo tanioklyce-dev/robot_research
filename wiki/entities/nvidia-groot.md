@@ -3,8 +3,8 @@ title: NVIDIA GR00T
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-12-16
-sources: 70
+updated: 2026-12-22
+sources: 71
 tags: [groot, vla, nvidia, foundation-model, humanoid]
 ---
 
@@ -83,6 +83,10 @@ First measured latency numbers, from the [official TensorRT deployment docs](../
 [ExecuTorch](executorch.md)-TensorRT runs a fine-tuned GR00T N1.7 (via LeRobot) at **215 ms per 16-action chunk on a Jetson Orin Nano 8 GB**, in 5.3 GB, and **59.7 ms on Thor**; eager PyTorch runs out of memory on the Nano and takes 94.3 ms on Thor ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md); [benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). The whole policy is compiled, split into chained programs with the denoising step looped four times. NVIDIA's own [TensorRT docs](../sources/isaac-gr00t-tensorrt-deployment-docs.md) compile only the action head, cover N1.6, and do not mention the Orin Nano. The two sets of numbers are not directly comparable, and neither reports task success.
 
 NVIDIA's later [Jetson AI Lab recipe](../sources/jetson-ai-lab-groot-n17-on-thor.md) compiles all of N1.7 with TensorRT in mixed NVFP4/FP8 and reports **39.9 ms (25.1 Hz) on Thor**, from about 126 ms eager, with one camera on a LIBERO checkpoint. It says task success is on par with PyTorch but gives no rates, and the bundled policy server cannot yet serve the compiled engines.
+
+## A claimed factory deployment (2026-12-01)
+
+NVIDIA wrote that LG "deployed its humanoid CLOiD, built on the NVIDIA Isaac GR00T open model, for handling and assembling parts at its Tennessee washing-machine factory" ([NVIDIA blog](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). It gives no GR00T version, no task rates and no robot count, and no LG document is ingested. See [LG CLOiD](lg-cloid.md).
 
 ## Related
 - [NVIDIA GEAR](nvidia-gear.md) — research lab; co-leads ([Jim Fan](jim-fan.md) + [Yuke Zhu](yuke-zhu.md)) own the GR00T program.

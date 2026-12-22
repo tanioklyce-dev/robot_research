@@ -3,8 +3,8 @@ title: NVIDIA Alpamayo
 type: entity
 subtype: model-family
 created: 2026-09-07
-updated: 2026-09-07
-sources: 4
+updated: 2026-12-22
+sources: 5
 tags: [alpamayo, nvidia, vla, autonomous-vehicles, reasoning, chain-of-thought, explainability, open-models, safety, level-4]
 ---
 
@@ -28,6 +28,10 @@ Openness is presented as part of the safety argument rather than as marketing: f
 >
 > None of that refutes Alpamayo — it is a model trained specifically for the task, and no measurement of *it* is in this wiki. It does mean the wiki should not carry "reasoning VLAs make autonomy auditable" as established, and should want the primary.
 
+## Alpamayo 2 Edge outside cars (2026-12)
+
+NVIDIA's GTC D.C. post names an **"NVIDIA Alpamayo 2 Edge open model"** used beyond driving: Windmill AI uses it to help quadrupeds navigate construction sites, data centres and utilities, and Caterpillar uses it to develop autonomous tasks across its construction-equipment fleet ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). FAR-1 Navigation uses "Alpamayo 2 Edge for Robotics" as an object-navigation baseline ([FAR-1 Navigation](../sources/amazon-far-1-navigation-blog.md)). So the family now reaches robots, not only vehicles. No Alpamayo 2 primary (model card or paper) is ingested; size, inputs and licence are unknown here.
+
 ## Related
 
 - [Riccardo Mariani](riccardo-mariani.md) — cites it as the safety-designed model.
@@ -36,5 +40,8 @@ Openness is presented as part of the safety argument rather than as marketing: f
 - [Semantic safety](../concepts/safety/semantic-safety.md) — what "safety judge" would have to mean, and how it is measured.
 
 ## Mentioned in
+
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — Alpamayo 2 Edge used by Windmill AI (quadrupeds) and Caterpillar (construction equipment).
+- [FAR-1 Navigation (Amazon FAR blog)](../sources/amazon-far-1-navigation-blog.md) — Alpamayo 2 Edge for Robotics as an OVON baseline.
 
 - [Industrial AI Podcast #352 — NVIDIA's safety strategy](../sources/industrial-ai-podcast-nvidia-safety-strategy.md)

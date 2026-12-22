@@ -3,8 +3,8 @@ title: Boston Dynamics
 type: entity
 subtype: company
 created: 2026-05-09
-updated: 2026-08-03
-sources: 10
+updated: 2026-12-22
+sources: 11
 tags: [boston-dynamics, robotics-company, spot, atlas, orbit, hyundai]
 ---
 
@@ -27,6 +27,8 @@ Historically Boston Dynamics built classical model-based control (whole-body MPC
 - **Formal partnership with [Google DeepMind](google-deepmind.md)** — announced separately; characterized as early-stage. Gemini Robotics is the model line being integrated.
 - **Meta** has separately used Spot for AI research on object retrieval ([source](../sources/bostondynamics-spot-gemini-robotics.md)).
 
+- **Halos (2026-12).** NVIDIA says Boston Dynamics "has integrated Halos into its robots to support warehouse operations alongside workers and other autonomous machines," naming no robot ([NVIDIA blog, GTC D.C. 2026](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md)). Earlier NVIDIA sources listed it only as a Halos ecosystem member ([Halos](nvidia-halos.md)).
+
 ## Position in the landscape
 
 - **Capability bar but academic-access black hole.** Atlas demos define the public perception of "humanoid capability" but Boston Dynamics neither sells Atlas nor publishes much of its control stack. Compare to [Unitree H1](unitree-h1.md) / [Unitree G1](unitree-g1.md) (Chinese affordable hardware) and [Apptronik Apollo](apptronik-apollo.md) (NVIDIA-aligned, more open ecosystem).
@@ -39,6 +41,8 @@ Historically Boston Dynamics built classical model-based control (whole-body MPC
 - **Issac Ross, Nikhil Devraj** — Spot team engineers; authors of the Spot + Gemini Robotics blog ([source](../sources/bostondynamics-spot-gemini-robotics.md)).
 
 ## Mentioned in
+
+- [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — Halos integrated for warehouse operations (NVIDIA's claim).
 
 - [Tools for Your To Do List with Spot and Gemini Robotics (Boston Dynamics blog)](../sources/bostondynamics-spot-gemini-robotics.md)
 - [DeepMind Gemini Robotics model page](../sources/deepmind-gemini-robotics-model-page.md) — named partner for the Gemini Robotics 2 generation, extending the [Spot × ER 1.5/1.6](../sources/bostondynamics-spot-gemini-robotics.md) line.
