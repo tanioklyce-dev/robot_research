@@ -3,8 +3,8 @@ title: Gemma3
 type: entity
 subtype: model
 created: 2026-05-25
-updated: 2026-11-14
-sources: 5
+updated: 2026-12-22
+sources: 6
 tags: [gemma3, vlm, google, vision-language-model, vla-backbone]
 status: stub
 ---
@@ -19,6 +19,7 @@ status: stub
 - **Architecture**: VLM with **built-in 400M-parameter vision encoder** (vs PaliGemma's separate SigLIP encoder).
 - **Variants**: 1B, 4B, 12B, 27B (the 4B is used in π0.7).
 - **128K-token context** — enabling MEM-style video history encoding in π0.7.
+- **On Jetson (vendor catalogue, 2026-12-22)**: the [Jetson AI Lab catalogue](../sources/jetson-ai-lab-models-catalogue.md) lists Gemma 3 270M, 1B, 4B, 12B and 27B plus **FunctionGemma** (270M, llama.cpp). The 4B/12B/27B use W4A16 weights for vLLM, and the 270M/1B are FP16. Each also has a one-shot `ollama run gemma3:<size>` command. The pages give the 4B/12B/27B as text and image input with a 128K context, and the 270M/1B as text only with a 32K context. Every size is ticked for every board down to the Orin Nano 8GB, because the same Ollama command is offered for all five modules. The catalogue states no memory figure.
 - **The backbone for [π0.7](pi07.md)** ([paper](../sources/pi07-paper.md)) — Gemma3 4B + 860 M flow-matching action expert + MEM video-history encoder = 5 B total params. The vision encoder is also initialized from Gemma3 and follows the **MEM video history encoder design** (temporal + spatial compression).
 
 ## Why it matters in this wiki
@@ -47,6 +48,7 @@ status: stub
 
 ## Mentioned in
 
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — five Gemma 3 sizes plus FunctionGemma, with serve and Ollama commands.
 - [Bringing AI Closer to the Edge and On-Device with Gemma 4 (NVIDIA blog)](../sources/nvidia-gemma-4-edge-blog.md)
 - [Taking Flight with Dialogue: Natural Language Control for PX4-based Drone Agent (Lim et al. 2025)](../sources/taking-flight-with-dialogue-px4-drone-agent.md)
 - [π*0.6: a VLA That Learns From Experience (Physical Intelligence, 2025)](../sources/pistar06-paper.md)

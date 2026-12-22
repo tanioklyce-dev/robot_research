@@ -2,7 +2,7 @@
 title: Where the compute lives — agents on the robot vs on a local AI server
 type: synthesis
 created: 2026-07-04
-updated: 2026-12-16
+updated: 2026-12-22
 tags: [edge-ai, on-device, on-robot, local-server, agents, jetson, dgx-spark, ollama, hermes, nemoclaw, gemma4, vla, deployment-topology]
 ---
 
@@ -52,6 +52,7 @@ What you can run on-robot vs on-server is set by memory, and 2026's small-model 
 > **Speech on the same NPU** ([model zoo](../../sources/rknn-model-zoo-github.md), one RK3588 core, FP16): Whisper-base at **RTF 0.215**, streaming Zipformer ASR at **0.065**, MMS-TTS at **0.069**, YAMNet at 0.004. The agent's ears and voice fit on the accelerator beside the LLM — sharing its LPDDR, not its cores.
 
 - **Runtimes** are the enabling layer: **[LiteRT](../../entities/litert.md)** / LiteRT-LM for mobile + embedded (the source of every measured figure above), [Ollama](../../entities/ollama.md) / llama.cpp for the edge + workstation, vLLM / NIM for the server, all of which [Gemma 4](../../entities/gemma4.md) and Nemotron support.
+- **NVIDIA's own Jetson menu** (added 2026-12-22). The [Jetson AI Lab models catalogue](../../sources/jetson-ai-lab-models-catalogue.md) offers 58 models with copy-paste serve commands. Most run on vLLM (52) and llama.cpp (16); Ollama appears mainly on older entries. Its Orin Nano speeds are llama.cpp only. For Gemma 4 E2B it gives **21.3 output tok/s** (2K in / 128 out), close to the LiteRT GPU decode figure of 24.2 above, though the runtime and workload differ. It also gives 43.4 tok/s with MTP drafting. The catalogue's board ticks are not memory-fit claims, so use its stated memory figures for placing a model on a rung.
 
 ## The other two on-device components: memory and decisions (added 2026-10-13)
 

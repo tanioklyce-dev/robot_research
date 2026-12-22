@@ -2,8 +2,8 @@
 title: Jetson Orin Nano
 type: entity
 created: 2026-05-16
-updated: 2026-12-01
-sources: 46
+updated: 2026-12-22
+sources: 47
 tags: [jetson, nvidia, edge-ai, hardware, robotics-compute]
 ---
 
@@ -58,6 +58,7 @@ Mode persists across reboots and SC7. **Mode IDs are not portable across module 
 - **Containerized LeRobot path:** NVIDIA's archived [Jetson AI Lab LeRobot tutorial](../sources/nvidia-jetson-ai-lab-lerobot.md) lists Orin Nano **8 GB** as a supported (but caveated) target for running the full LeRobot teleop→train→eval loop via the `dustynv/lerobot` [jetson-containers](jetson-containers.md) image — the 8 GB tier is the tight one for onboard ACT training.
 - **Compiled policies (2026-11):** with [ExecuTorch](executorch.md)-TensorRT on JetPack 7.2.1, the policy call takes **ACT 26 ms, SmolVLA 120 ms, GR00T 1.7 215 ms, π0.5 467 ms** per action chunk, in 0.4 / 1.1 / 5.3 / 5.5 GB. Eager PyTorch takes 48 ms and 765 ms for the first two and runs out of memory on the last two ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md); method in the [benchmark README](../sources/lerobot-compiled-policies-jetson-benchmark.md)). So SmolVLA's ~1.4 Hz above is an eager-mode figure, not a limit of the board: compiled, the same model returns a 50-action chunk about 8 times a second. These are policy-call times, not the camera-to-action times of Cutting the Cord, and no task-success rate accompanies them.
 - **GPU partitioning:** the Orin Nano has **8 streaming multiprocessors**, so CUDA green contexts can split it only a few ways ([PyTorch blog](../sources/pytorch-executorch-tensorrt-robot-policies.md)).
+- **NVIDIA's model catalogue (vendor, 2026-12-22):** the [Jetson AI Lab catalogue](../sources/jetson-ai-lab-models-catalogue.md) ticks Orin Nano 8GB for **25 of 58 models**. Twelve of those ticks come from one-shot `ollama run` commands that are the same for every board, including Llama 3.1 70B and Gemma 3 27B, so a tick is not a fit claim. The vendor's Orin Nano speeds are **llama.cpp only**, in output tok/s at 2K in / 128 out with one request: **Gemma 4 E2B 21.3**, Nemotron3 Nano 4B 12.7, Qwen3 4B 12.4, Qwen3.5 4B 10.2, Gemma 4 E4B 9.5, Qwen3 8B 7.3, Nemotron Nano 9B v2 3.7 and Qwen3.5 9B 3.5. With MTP speculative decoding on SPEED-Bench, E2B reaches 43.4, E4B 25.7 and Qwen3.5 4B 21.6. No power mode is given. Stated memory for small models is 4–8 GB (for example Gemma 4 E2B "8GB RAM" and Nemotron 3.5 Bolt E4B ~4 GB), without context length. Cosmos Reason 2 pages call llama.cpp *"Recommended for Orin Nano"*.
 
 ## Software stack
 
@@ -94,8 +95,9 @@ In-place updates use apt against NVIDIA's L4T Debian repository: `apt update && 
 
 ## Mentioned in
 
-> [!note] Curated list — **43** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **48** source pages link here; the ones below are those that shaped this page.
 
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — 25 models ticked for Orin Nano 8GB, many via identical Ollama snippets; vendor llama.cpp tok/s for eight small models.
 - [jetson-usb-network-recovery (GitHub)](../sources/jetson-usb-network-recovery-github.md) — the R39.2.1 USB-networking defect: hardcoded `usb0`, NCM left out of `l4tbr0`; workaround validated on one dev kit.
 - [AI-assisted development on Jetson (Jetson AI Lab)](../sources/jetson-ai-lab-ai-assisted-development.md) — NVIDIA's Codex-on-Orin-Nano walkthrough: seven setup prompts and a Gemma 4 E2B boot-to-kiosk VLM demo.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — compiled ACT / SmolVLA / π0.5 / GR00T 1.7 on this board; π0.5 and GR00T fit in 8 GB; needs JetPack 7.2 and a side-installed TensorRT 11.4.

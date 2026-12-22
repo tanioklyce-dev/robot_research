@@ -4,7 +4,7 @@ type: entity
 subtype: product
 created: 2026-05-16
 updated: 2026-12-22
-sources: 66
+sources: 67
 tags: [jetson, thor, nvidia, blackwell, edge-ai, robotics-compute, physical-ai, jetpack-7, nvfp4, mig, t3000, t2000, igx]
 ---
 
@@ -188,6 +188,10 @@ With [ExecuTorch](executorch.md)-TensorRT, the policy call per action chunk on a
 
 This is the first GR00T **1.7** latency on Thor in the wiki. It is not comparable one-to-one with the N1.6 docs figure above (92 ms with only the action head compiled): the model version, the checkpoint (fine-tuned on SO-101, 16-action chunks) and the measurement boundary all differ. Thor has **20 streaming multiprocessors**, which bounds how many policies can get a dedicated share of the GPU.
 
+## The Jetson AI Lab model catalogue on Thor (2026-12-22)
+
+NVIDIA's [models catalogue](../sources/jetson-ai-lab-models-catalogue.md) ticks the **T5000 for 55 of its 58 models** and the **T4000 (64 GB) for 50**. Its serve recipes are written for the AGX Thor (T5000) only. On Thor, vLLM runs from the upstream `vllm/vllm-openai` image, and llama.cpp from `ghcr.io/nvidia-ai-iot/llama_cpp:latest-jetson-thor`. Models offered on the **T5000 only**: Nemotron 3 Super 120B-A12B (NVFP4 *"~60 GB of weights plus KV cache require the 128 GB SKU"*), MiniMax M2.7 (229B / 10B active, GGUF), Qwen3.8 Flash Next (125B MoE), and **Praxis-1**. Praxis-1 is *"about 1.4 s per call"* (about 900 ms at video guidance 1.0) with JetPack 7.2.1. FLUX 3 Action also has a Thor guide through LeRobot, with no latency. Vendor output tok/s on AGX Thor (vLLM, 2K in / 128 out, one request) range from 8.1 (Qwen3.5 27B) to 110 (Qwen3.5 0.8B). No power mode or JetPack version is given for them.
+
 ## Related
 - [JetPack SDK](jetpack.md), [Jetson Linux](jetson-linux.md) — software stack.
 - [Jetson Orin Nano](jetson-orin-nano.md) — the wiki's prior-generation Jetson reference.
@@ -205,6 +209,7 @@ This is the first GR00T **1.7** latency on Thor in the wiki. It is not comparabl
 
 ## Mentioned in
 - [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — IGX Thor SoC IEC 61508 conformity certificate (TÜV Rheinland, no SIL stated); Caterpillar adopting Thor.
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — 55 of 58 catalogue models ticked for T5000; vendor tok/s on AGX Thor; Praxis-1 at ~1.4 s per call.
 - [Isaac GR00T 1.7 on Jetson Thor (Jetson AI Lab)](../sources/jetson-ai-lab-groot-n17-on-thor.md) — GR00T N1.7 at 25.1 Hz with mixed NVFP4.
 - [TensorRT Edge-LLM MLPerf Edge Agentic blog](../sources/nvidia-tensorrt-edge-llm-mlperf-edge-agentic-blog.md) — Qwen3.6-27B at 52.33 tokens/s.
 - [Open d1](../sources/liquid-ai-open-d1-models.md) — d1-3B latency on Thor, AGX Orin and Orin Nano.

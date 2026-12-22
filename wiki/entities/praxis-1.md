@@ -3,8 +3,8 @@ title: Praxis-1
 type: entity
 subtype: model
 created: 2026-11-12
-updated: 2026-12-06
-sources: 6
+updated: 2026-12-22
+sources: 7
 tags: [praxis-1, runway, world-action-model, open-weights, apache-2, mixture-of-experts, diffusion-transformer, video-pretraining, robolab, droid, yam, so-101, nvfp4]
 ---
 
@@ -42,6 +42,8 @@ tags: [praxis-1, runway, world-action-model, open-weights, apache-2, mixture-of-
 
 Weights and code are released under Apache 2.0, for commercial use. Distribution is via Hugging Face (`runwayml/praxis-1-*`) with LeRobot support, GitHub `runwayml/praxis-1-oss`, vLLM-Omni, NeMo Automodel tutorials, and hosted inference. The quick start needs **an 80 GB GPU**. The NVFP4 checkpoints (about 23.5 GB with encoders) target Blackwell and [Jetson Thor](jetson-thor.md). RTX 5090 fit is *"not measured yet"* ([README](../sources/praxis-1-oss-github.md)).
 
+**First Thor latency (vendor, 2026-12-22).** NVIDIA's [Jetson AI Lab catalogue page](../sources/jetson-ai-lab-models-catalogue.md) runs Praxis-1 on an **AGX Thor Developer Kit (T5000, 128 GB) with JetPack 7.2.1**. It uses `runwayml/praxis-1-droid-nvfp4`, which is stored in BF16 and packed to NVFP4 at load into a cache. The setup needs about **100 GB of free NVMe**. The repository's built-in benchmark, with synthetic frames and a fixed instruction, gives *"about **1.4 s per call** with the default video guidance (4.0), and about **900 ms** with `--set sampler.cfg_video_scale=1.0`"*. MAXN is listed as optional, and the page does not say which mode produced the figure. One call returns a 24-row chunk (1.6 s at 15 Hz, per the report above). At these figures, inference takes about as long as the chunk it produces. The catalogue ticks the T5000 only.
+
 ## In LeRobot (`main`, docs last changed 2026-11-16)
 
 A `praxis` policy is in LeRobot `main`, vendored from Runway's repository and **bitwise equal** to it on identical inputs ([LeRobot docs](../sources/lerobot-main-praxis-docs.md)).
@@ -61,6 +63,7 @@ A `praxis` policy is in LeRobot `main`, vendored from Runway's repository and **
 - [World-action model](../concepts/world-models/world-action-model.md) · [Mixture of experts](../concepts/learning/mixture-of-experts.md) · [Cross-embodiment](../concepts/learning/cross-embodiment.md)
 
 ## Mentioned in
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — the first Thor latency: ~1.4 s per call (~900 ms at video guidance 1.0) on T5000 with JetPack 7.2.1, NVFP4.
 - [FLUX 3 Action (Seeed deep-dive)](../sources/seeed-paper-reading-flux-3.md) — BFL reports 28/30 for FLUX 3 Action on the Franka tasks where Runway measured it at 80/100.
 
 - [Praxis-1 Is Now Available (launch)](../sources/runway-praxis-1-launch.md)

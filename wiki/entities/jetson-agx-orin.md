@@ -4,7 +4,7 @@ type: entity
 subtype: hardware
 created: 2026-08-29
 updated: 2026-12-22
-sources: 13
+sources: 14
 tags: [jetson, jetson-agx-orin, nvidia, edge-ai, onboard-compute, ampere, dla, pva, nvpmodel, super-mode, robotics, vla]
 ---
 
@@ -119,6 +119,8 @@ This is the wiki's **only measured VLA latency on any Orin module** — NVIDIA's
 
 JetPack 7.2 (Jetson Linux r39.2, 2026-06-02) extended JetPack 7 to the whole Orin family on Ubuntu 24.04 / kernel 6.8 / CUDA 13.2.1 / TensorRT 10.16.2, unifying the toolchain with Thor; 7.2.1 followed 2026-08-12.
 
+**In NVIDIA's model catalogue (2026-12-22).** The [Jetson AI Lab catalogue](../sources/jetson-ai-lab-models-catalogue.md) ticks AGX Orin 64GB for **46 of 58 models** and writes recipes for it. vLLM runs from `ghcr.io/nvidia-ai-iot/vllm:latest-jetson-orin` or the upstream image, and llama.cpp from `…/llama_cpp:latest-jetson-orin`. Vendor output tok/s on AGX Orin (vLLM, 2K in / 128 out, one request) range from 5.7 (Gemma 4 31B) to 83.5 (Qwen3.5 0.8B), with no power mode stated. The catalogue lists Qwen4 35B-A3B for AGX Orin with **NVFP4** weights, at about 24 GiB, and does not say how FP4 weights run on Orin. The 32 GB AGX Orin is not a catalogue column.
+
 ## Related
 
 - [Jetson Orin NX](jetson-orin-nx.md) — the tier below; the battery-robot pick.
@@ -129,6 +131,8 @@ JetPack 7.2 (Jetson Linux r39.2, 2026-06-02) extended JetPack 7 to the whole Ori
 - [Onboard compute for XLeRobot](../syntheses/platforms/jetson-onboard-compute-xlerobot.md) — where AGX Orin is judged "usually more than needed" for a tabletop bimanual robot.
 
 ## Mentioned in
+
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — 46 of 58 models ticked for AGX Orin 64GB; vendor tok/s; serve images.
 - [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — Rovex hospital-stretcher robots run on AGX Orin (NVIDIA's claim).
 
 - [NVIDIA Jetson Orin module datasheets (DS-10662 / DS-10712)](../sources/nvidia-jetson-orin-module-datasheets.md) — the RT-core / TPC architecture, and the dense-INT8 totals.

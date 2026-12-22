@@ -3,8 +3,8 @@ title: FLUX 3
 type: entity
 subtype: model
 created: 2026-09-07
-updated: 2026-12-06
-sources: 7
+updated: 2026-12-22
+sources: 8
 tags: [flux-3, black-forest-labs, multimodal, flow-matching, self-flow, video-generation, audio, action-prediction, world-model, video-action-model, open-weights]
 ---
 
@@ -64,6 +64,10 @@ Stated next goal: *"unify perceptual, action and language prediction in the same
 
 These also confirm that FLUX 3 Action exists as a runnable model outside the mimic partnership. That suggests the staged rollout under *Availability* has moved, but no BFL primary confirmed it at the time. *Update 2026-12-06:* [Seeed's deep-dive](../sources/seeed-paper-reading-flux-3.md) reads a BFL **FLUX 3 Action report** (`bfl.ai/models/flux-3-action`) and a BFL SO-101 checkpoint in LeRobot. That report is not ingested. Per Seeed it describes about 7B parameters with **joint video-action denoising in a shared trunk and action mid-training**, a different design from the frozen-backbone FLUX-mimic on this page, and RoboLab-120 between 36.5% and 42.9% depending on checkpoint and guidance.
 
+## On Jetson Thor (Jetson AI Lab catalogue, 2026-12-22)
+
+NVIDIA's [models catalogue](../sources/jetson-ai-lab-models-catalogue.md) has a **FLUX 3 Action** page. It describes a **7B** BF16 world-action model that takes text, images and robot state and returns an action trajectory and video. A VAE encodes the cameras, a text encoder reads the instruction, and a diffusion transformer combines them with robot state through robot-specific input and output heads. The guide runs it on **Jetson Thor with JetPack 7.2 through [LeRobot](lerobot.md)**, natively or in `nvidia/cuda:13.0.3-devel-ubuntu24.04`. It loads `black-forest-labs/flux-3-action-droid` and checks only that a GPU prediction of shape **(1, 32, 8)** is produced: 32 commands of 7 joints plus a gripper. **No latency is given**, and the catalogue does not tick any board for it. BFL's three starting checkpoints are named **Base, SO-101 and DROID**. For an [SO-101](so-arm101.md) or a compatible Franka, the page recommends LoRA task adaptation from the matching checkpoint; for other robots, full fine-tuning of the base first.
+
 ## Related
 
 - [Black Forest Labs](black-forest-labs.md) · [mimic robotics](mimic-robotics.md)
@@ -73,6 +77,7 @@ These also confirm that FLUX 3 Action exists as a runnable model outside the mim
 - [Flow matching](../concepts/learning/flow-matching.md) — the generative framework.
 
 ## Mentioned in
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — FLUX 3 Action (7B, BF16) on Jetson Thor via LeRobot; GPU smoke test only, no latency.
 - [FLUX 3 Action (Seeed deep-dive)](../sources/seeed-paper-reading-flux-3.md) — the BFL FLUX 3 Action report: joint denoising, RoboLab by checkpoint, SO-101 checkpoint.
 
 - [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — FLUX 3 Action as a LeRobot policy: base, SO-101 and DROID checkpoints; inference and LoRA only.

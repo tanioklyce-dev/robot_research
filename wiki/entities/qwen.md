@@ -3,8 +3,8 @@ title: Qwen
 type: entity
 subtype: product
 created: 2026-05-07
-updated: 2026-12-16
-sources: 24
+updated: 2026-12-22
+sources: 25
 tags: [qwen, llm, alibaba, open-weights]
 status: stub
 ---
@@ -22,6 +22,15 @@ One measurement worth carrying beyond Qwen: they report a **260K advertised cont
 ## Qwen 3.6 27B on a Jetson Thor (Sept 2026)
 
 On one [AGX Thor](jetson-thor.md), [TensorRT Edge-LLM](tensorrt-edge-llm.md) runs Qwen3.6-27B at **52.33 tokens/s** in MLPerf v6.1 Edge Agentic, with 87.94% on the BFCL v4 function-calling check (reasoning off). The llama.cpp reference took 6.4× longer, under a different 4-bit format ([NVIDIA blog](../sources/nvidia-tensorrt-edge-llm-mlperf-edge-agentic-blog.md)).
+
+## Qwen on the Jetson AI Lab catalogue (snapshot 2026-12-22)
+
+NVIDIA's [models catalogue](../sources/jetson-ai-lab-models-catalogue.md) lists **16 Qwen models**. Its featured entry is **Qwen4 35B-A3B**, a multimodal MoE with 3B active, a 20B n-gram embedding table and a 1M native context. The catalogue calls it "day-0" on Jetson and says it uses *"about 24 GiB of memory"* (42.5 GiB on disk) on AGX Thor or AGX Orin 64 GB. The other entries are Qwen3 (4B, 8B, 30B-A3B, 32B, VL 4B, VL 8B), Qwen3.5 (0.8B, 4B, 9B, 27B, 35B-A3B), Qwen3.6 (27B, 35B-A3B) and Qwen3.8 (27B, Flash Next, which is 125B MoE with 6B active). All are served with vLLM; Qwen3.8 27B can also use llama.cpp.
+
+The catalogue's vendor chart gives **Qwen3.6 27B 10.8 output tok/s on AGX Thor** (vLLM, 2K in / 128 out, one request, no speculative decoding). With MTP on SPEED-Bench the figure is 28.8 tok/s. No power mode is stated.
+
+> [!note] Not comparable with the 52.33 tok/s above
+> The 52.33 tok/s figure is TensorRT Edge-LLM on MLPerf Edge Agentic at MAXN. The catalogue figure is vLLM with NVFP4 weights on its own throughput benchmark, with unstated settings. The two differ in runtime, workload and conditions.
 
 ## Versions seen in this wiki
 
@@ -42,6 +51,7 @@ Qwen has become a default open-weights LLM for agentic robotics on edge devices 
 - [LLM-agent architecture](../concepts/agents/llm-agent-architecture.md) — the dominant use pattern.
 
 ## Mentioned in
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — 16 Qwen entries with serve commands per board; Qwen4 35B-A3B featured; vendor tok/s on Thor and AGX Orin.
 - [TensorRT Edge-LLM MLPerf Edge Agentic blog](../sources/nvidia-tensorrt-edge-llm-mlperf-edge-agentic-blog.md) — Qwen3.6-27B in NVFP4 on an AGX Thor.
 - [LatentMAS](../sources/latentmas-latent-collaboration-paper.md) — Qwen3 backbones.
 - [Universal Neuralese](../sources/universal-neuralese-kv-cache-swarms-paper.md) — Qwen2.5-1.5B as the KV receiver.

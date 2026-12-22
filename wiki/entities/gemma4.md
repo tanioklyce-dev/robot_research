@@ -3,8 +3,8 @@ title: Gemma 4
 type: entity
 subtype: model
 created: 2026-07-04
-updated: 2026-12-01
-sources: 12
+updated: 2026-12-22
+sources: 13
 tags: [gemma4, vlm, google, multimodal, moe, edge-ai, on-device, vla-backbone-candidate]
 ---
 
@@ -42,6 +42,12 @@ Model size 2583 MB. Quantization is a QAT mix of **2/4/8-bit** weights — text-
 
 The gap between the CPU and GPU rows on the *same* Orin Nano — ~10× prefill, ~9× TTFT — is the number to carry into any edge-agent sizing. And a Pi 5 has no GPU row: its 7.6 tok/s decode means a 45-token spoken reply takes ~6 s.
 
+## On the Jetson AI Lab catalogue (vendor, snapshot 2026-12-22)
+
+NVIDIA's [models catalogue](../sources/jetson-ai-lab-models-catalogue.md) lists all five sizes plus **DiffusionGemma 26B-A4B**, a text-only diffusion LM with an 8K context, served with vLLM. Weights are W4A16 QAT for vLLM and Q4_0 (QAT) GGUF for llama.cpp; 26B-A4B also has NVFP4 and AWQ-4bit. Memory from the page's family table: **E2B 8 GB, E4B 8 GB, 12B 16 GB, 26B-A4B 24 GB, 31B 32 GB**. E2B and E4B are ticked for all five boards down to the Orin Nano 8GB. 12B, 26B-A4B and 31B are ticked for Thor and AGX Orin 64GB only.
+
+Vendor output tok/s, vLLM, 2K in / 128 out, one request, no speculative decoding: **E2B 69.4 on AGX Thor / 51 on AGX Orin**, E4B 42.7 / 28.6, 12B 20.4 / 13.2, 26B-A4B 43.2 / 25.7, 31B 8.8 / 5.7. On the Orin Nano with llama.cpp: E2B 21.3, E4B 9.5. With MTP drafting from Google's `-it-assistant` drafter models on SPEED-Bench, E2B reaches 182 on Thor and 43.4 on the Orin Nano. No power mode or JetPack is stated.
+
 ## Why it matters in this wiki
 - **On-robot System-2 candidate**: the multimodal E2B/E4B variants + native function-calling fit the edge-agent-brain slot the wiki tracks ([Taking Flight drone](../sources/taking-flight-with-dialogue-px4-drone-agent.md) on [Ollama](ollama.md); [ROSOrin offline curriculum](../sources/hiwonder-rosorin-docs.md)). See the [on-device/on-robot agents synthesis](../syntheses/agents/on-device-and-on-robot-agents.md).
 - **Retrieval companion**: [EmbeddingGemma 2](embeddinggemma-2.md) (740M, Apache 2.0) is built on the Gemma 4 architecture and **shares its text tokenizer and audio encoder**. Google pitches the pair for on-device multimodal RAG at a lower combined footprint ([EmbeddingGemma 2 blog](../sources/embeddinggemma-2-blog.md)). E2B text weights (~0.8 GB) plus the full embedder (~567 MB) is under 1.5 GB; that sum is our arithmetic.
@@ -54,6 +60,7 @@ The gap between the CPU and GPU rows on the *same* Orin Nano — ~10× prefill, 
 - [LiteRT](litert.md) — the runtime behind every on-device figure above.
 
 ## Mentioned in
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — all five sizes plus DiffusionGemma 26B-A4B; memory per size; vendor tok/s on Thor, AGX Orin and Orin Nano.
 - [AI-assisted development on Jetson (Jetson AI Lab)](../sources/jetson-ai-lab-ai-assisted-development.md) — E2B as the on-device VLM in a boot-to-kiosk Live VLM WebUI demo on an Orin Nano; no latency or memory figures published.
 - [ExecuTorch-TensorRT (PyTorch blog, 2026-11-24)](../sources/pytorch-executorch-tensorrt-robot-policies.md) — a 26B Gemma 4 with 4-bit weights split across TensorRT and the ExecuTorch CUDA backend on an A100, with token-identical output.
 - [Gemma 4 edge blog (NVIDIA)](../sources/nvidia-gemma-4-edge-blog.md) — primary source (edge/on-device angle).
@@ -66,5 +73,5 @@ The gap between the CPU and GPU rows on the *same* Orin Nano — ~10× prefill, 
 
 ## Open questions
 - ~~**Primary Google Gemma 4 release/paper not ingested**~~ — **done**: the [HF model card](../sources/gemma-4-e2b-model-card.md) is ingested and confirms the NVIDIA-sourced sizes, adds the **12B Unified** variant this page was missing, and settles that audio is E2B/E4B/**12B**. The tech report (**arXiv 2607.02770**) is still not ingested.
-- ~~No tokens/sec benchmarks per Jetson/Spark tier.~~ **Partly done** — Pi 5 / Orin Nano / Dragonwing figures are above. Still nothing for **Thor**, **DGX Spark**, or the 31B tier.
+- ~~No tokens/sec benchmarks per Jetson/Spark tier.~~ **Partly done** — Pi 5 / Orin Nano / Dragonwing figures are above. *2026-12-22:* vendor Thor, AGX Orin and 31B figures now exist from the [Jetson AI Lab catalogue](../sources/jetson-ai-lab-models-catalogue.md), with unstated conditions. Still nothing for **DGX Spark**.
 - Whether any VLA adopts a Gemma 4 backbone.

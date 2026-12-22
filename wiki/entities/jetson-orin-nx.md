@@ -4,7 +4,7 @@ type: entity
 subtype: hardware
 created: 2026-08-28
 updated: 2026-12-22
-sources: 15
+sources: 16
 tags: [jetson, jetson-orin-nx, nvidia, edge-ai, onboard-compute, ampere, dla, super-mode, nvpmodel, robotics, xlerobot]
 ---
 
@@ -146,7 +146,13 @@ Carrier details from the [Seeed Jetson selection guide](../sources/seeed-jetson-
 
 HSDK 5.0 requires JetPack 7 and lists **AGX Orin and Orin Nano on JetPack 7.2.1** as tested. **Orin NX is absent** ([release notes](../sources/holoscan-sdk-5-0-release-notes.md)). JetPack 7.2's Yocto image list also omits it ([JetPack 7.2](../sources/nvidia-jetpack-7-2-release.md)). It will most likely work, since it is the same Ampere iGPU and JetPack line, but it is untested. Check this before choosing Holoscan as the control runtime on an Orin NX robot such as [XLeRobot](xlerobot.md).
 
+## In NVIDIA's model catalogue: ticked, but no recipes (2026-12-22)
+
+The [Jetson AI Lab models catalogue](../sources/jetson-ai-lab-models-catalogue.md) ticks Orin NX 16GB for **29 of 58 models**. Its embedded recipe data has **no Orin NX recipes**, only AGX Thor, AGX Orin 64GB and Orin Nano 8GB, and its speed chart has **no Orin NX column**. Twelve of the ticks come from one-shot `ollama run` commands that are identical for every module. They include Llama 3.1 70B and Gemma 3 27B, so a tick is not a fit claim. Of the models with a stated memory figure, those at or under 16 GB that are ticked for Orin NX are Gemma 4 E2B and E4B (8 GB), Cosmos Reason 2 2B (8 GB), Cosmos Reason 1 7B (16 GB), Nemotron3 Nano 4B (4 GB) and Nemotron 3.5 Bolt E4B (~4 GB). For Orin NX this catalogue is a list of candidates, not evidence that they run.
+
 ## Mentioned in
+
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — 29 models ticked for Orin NX 16GB, but no Orin NX recipes or speed figures.
 - [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — Aigen's solar-powered Element weeding robots run on Orin NX (NVIDIA's claim).
 
 - [Holoscan SDK 5.0 release notes and platform requirements](../sources/holoscan-sdk-5-0-release-notes.md) — Orin NX absent from the HSDK 5.0 tested-platform list.

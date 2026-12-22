@@ -3,8 +3,8 @@ title: NVIDIA Cosmos
 type: entity
 subtype: product
 created: 2026-05-06
-updated: 2026-12-06
-sources: 67
+updated: 2026-12-22
+sources: 68
 tags: [cosmos, world-model, omnimodal, mixture-of-transformers, world-action-model, video-generation, nvidia, foundation-model, edge]
 ---
 
@@ -36,6 +36,24 @@ The [Cosmos 3 technical report](../sources/cosmos-3-technical-report.md) says Co
 > [!note] The recipe is documented; the benefit is not
 > That course's own augmented output is self-assessed as *"not the best"* (480p, prompt-quality issues), and it never runs the policy-transfer test that would show whether the augmentation improves real success rate. Treat these parameters as a starting point, not a validated configuration.
 
+## On the Jetson AI Lab catalogue (vendor, snapshot 2026-12-22)
+
+NVIDIA's [models catalogue](../sources/jetson-ai-lab-models-catalogue.md) lists five Cosmos models. Their family table gives memory as follows:
+
+| Model | Parameters (page) | Memory stated | Weights / engine | Boards ticked |
+|---|---|---|---|---|
+| Cosmos3 Edge | 4B (2.4B reasoner + generator) | 32 GB | BF16; vLLM (text) on Thor and AGX Orin; vLLM-Omni (`vllm/vllm-omni:cosmos3`) on Thor for video and action | T5000, T4000, AGX Orin 64 |
+| Cosmos3 Nano | 16B | 16 GB | NVFP4 from NGC; vLLM, Thor only | T5000, T4000 |
+| Cosmos Reason 2 2B | 2B | 8 GB | FP8 from NGC (vLLM); Q8_0 GGUF (llama.cpp, recommended for Orin Nano) | all five |
+| Cosmos Reason 2 8B | 8B | 18 GB | FP8 from NGC (vLLM); Q4_K_M GGUF (llama.cpp, "recommended for Orin Nano") | all five |
+| Cosmos Reason 1 7B | 7B | 16 GB | FP16; vLLM | all five |
+
+- Vendor output tok/s (vLLM, 2K in / 128 out, one request): **Cosmos3 Edge 57.6 on AGX Thor and 38.9 on AGX Orin; Cosmos3 Nano 15.1 and 9.6.** These measure the text reasoner, not action chunks.
+- The Edge page licenses it **OpenMDW 1.1**, which settles the "Edge license unstated" note above, on the vendor's word. It also says Edge is *"validated down to the 8GB Orin Nano with Hugging Face Transformers (BF16)"*, although the catalogue does not tick the Orin Nano for it.
+
+> [!warning] Memory figures disagree
+> The DLI course above gives **Cosmos3-Nano ≈ 24 GB**. The catalogue gives **16 GB**, for the NVFP4 checkpoint on Thor. Neither states precision against context or mode, so these may be different configurations rather than an error. The catalogue's **4B** for Edge also differs from the **4.6B** in the LeRobot v0.7.0 release.
+
 ## Capabilities (pre-Cosmos-3 line)
 - Generates physically-plausible video rollouts of dynamic scenes.
 - Variants released as "Cosmos-Predict" series — e.g. Cosmos-Predict2-2B-Video2World powers [GE-Sim2](genie-envisioner.md); **Cosmos-Predict2.5** is the backbone of [DreamDojo](dreamdojo.md) ([paper](../sources/dreamdojo-paper.md); NVIDIA GEAR, ICML 2026 Spotlight) — a latent video diffusion model with DiT blocks + WAN2.2 tokenizer + flow-matching training, the architectural substrate for generative-video world models.
@@ -64,6 +82,7 @@ Cosmos is the underlying generative video model that's enabling the rise of [Wor
 - [NVIDIA Isaac Sim](nvidia-isaac-sim.md) / [NVIDIA Isaac Lab](nvidia-isaac-lab.md) — adjacent stack components for synthetic data.
 
 ## Mentioned in
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — five Cosmos models with memory, weights, boards and vendor tok/s; Edge licensed OpenMDW 1.1.
 - [Cosmos3-Edge SO-101 on Thor (HIL repo)](../sources/so101-cosmos-edge-thor-hil.md) — first independent Cosmos 3 Edge fine-tune: 5.1% in simulation on SO-101, ~1.5 s per chunk on Thor after tuning.
 
 - [LeRobot v0.7.0 release](../sources/lerobot-v0-7-0-release.md) — Cosmos 3 Nano (16.5B) and Edge (4.6B) as LeRobot policies; 97.90% / 97.95% on LIBERO per the blog.

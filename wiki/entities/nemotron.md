@@ -3,8 +3,8 @@ title: Nemotron
 type: entity
 subtype: model
 created: 2026-08-28
-updated: 2026-11-17
-sources: 7
+updated: 2026-12-22
+sources: 8
 tags: [nemotron, nvidia, open-weights, moe, vlm, edge-agents, dgx-spark, jetson, asr, nvfp4, mamba, speculative-decoding]
 ---
 
@@ -23,6 +23,19 @@ tags: [nemotron, nvidia, open-weights, moe, vlm, edge-agents, dgx-spark, jetson,
 | **Nemotron 3.5 Super VL** | **120B, 12B active** | specialised multimodal agent work | Super VL post |
 | Nemotron 3 Super | not stated | predecessor of Super VL | Super VL post |
 | Nemotron 3 Ultra | not stated | "frontier"; "complex planning and orchestration"; Super VL's distillation teacher | Super VL post |
+
+*Added 2026-12-22 from the [Jetson AI Lab catalogue](../sources/jetson-ai-lab-models-catalogue.md).* The catalogue gives sizes for three rows above (Nano Omni, Lightning, 3 Super). It adds a second Bolt model and four members not listed above. "Thor" here means both T5000 and T4000 are ticked.
+
+| Model | Size (catalogue) | Memory stated | Boards ticked |
+|---|---|---|---|
+| Nemotron 3 Nano Omni | 30B total / 3B active; text, image, audio, video in | 64 GB | Thor, AGX Orin 64GB |
+| Nemotron 3.5 Lightning | 30B total / 3B active; 1M context | — | Thor, AGX Orin 64GB; the catalogue's only TensorRT Edge-LLM recipe |
+| **Nemotron 3.5 Bolt E4B 4GB** | 8B total / 4B effective; 64K context | ~4 GB (Q4_K_M) | all five, down to Orin Nano 8GB |
+| Nemotron 3 Super 120B-A12B | 120B total / 12B active; NVFP4 ~60 GB | 128 GB | Thor T5000 only |
+| Nemotron3 Nano 4B | 4B | 4 GB | all five |
+| Nemotron3 Nano 30B-A3B | 30B total / 3B active | 32 GB | all five (one-shot `ollama run nemotron-3-nano`) |
+| Nemotron Nano 9B v2 | 9B, NVFP4 | — | Thor only |
+| Nemotron Nano 12B VL | 12B, NVFP4-QAD | — | Thor only |
 
 ## Nemotron 3.5 Super VL (2026-10-15)
 
@@ -51,6 +64,8 @@ Independent corroboration of its class, from a third party: Perplexity's researc
 
 Named in NVIDIA's [Microduck tutorial](../sources/nvidia-microduck-ai-agents-sim-blog.md) as the local planning model behind [Hermes Agent](hermes-agent.md) on [RTX Spark](nvidia-rtx-spark.md). The linked checkpoint is **`nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB`**. Read from the name, that is a **74B-total / 9B-active MoE packaged to fit 24 GB**. No model card has been ingested, so treat the parameter reading as inferred from the repo name.
 
+*2026-12-22:* the "Bolt" name also covers a much smaller release. The [Jetson AI Lab catalogue](../sources/jetson-ai-lab-models-catalogue.md) lists **`nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB`**, an 8B-total / 4B-effective text model. Its Q4_K_M GGUF *"targets an approximately 4 GB model memory footprint"*, and it is ticked for every board down to the Orin Nano 8GB. The vendor gives 22.5 output tok/s on AGX Thor with vLLM (one request, no speculative decoding) and 73.1 with DFlash. "Bolt" is therefore a line, not one model, and the 74B-A9B-24GB checkpoint above is a different member.
+
 ## Nemotron 3.5 ASR
 
 A speech-recognition model in the same family. Runs **[Portable Computer](perplexity-portable-computer.md)'s local dictation** — *"the transcription and actions on files all stay on the machine… without the audio touching the cloud"* ([Perplexity](../sources/perplexity-portable-computer.md)). The wiki's only instance of an on-device ASR model named in an agent stack.
@@ -70,6 +85,7 @@ A speech-recognition model in the same family. Runs **[Portable Computer](perple
 
 ## Mentioned in
 
+- [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — eight Nemotron entries with sizes, memory and boards; Bolt E4B 4GB; Super 120B-A12B on Thor.
 - [NVIDIA Local AI blog series, Aug 2026](../sources/nvidia-local-ai-blog-series-2026-08.md) — the 3.5 Lightning launch and its deployment matrix.
 - [Nemotron 3.5 Super VL launch post](../sources/nvidia-nemotron-3-5-super-vl-blog.md) — the 120B-A12B multimodal model, its speed and accuracy charts, post-training results and inference engineering.
 - [A Local-First Agent for Private and Cost-Effective Knowledge Work](../sources/perplexity-local-first-agent-research.md) — third-party placement of Lightning in the capable-small-model class.
@@ -81,6 +97,6 @@ A speech-recognition model in the same family. Runs **[Portable Computer](perple
 
 - **No model card or technical report ingested.** Lightning's 4× / 30% claims have no named baseline. Super VL's have named comparators and no trial counts; the linked Nemotron 3.5 technical report is the primary to ingest.
 - **How Bolt (74B-A9B) relates to Super VL (120B-A12B)**: neither post mentions the other.
-- **Does anything above Lightning run on Jetson?** The Super VL post lists DGX Spark as its smallest target.
+- **Does anything above Lightning run on Jetson?** The Super VL post lists DGX Spark as its smallest target. *2026-12-22:* the [Jetson AI Lab catalogue](../sources/jetson-ai-lab-models-catalogue.md) serves **Nemotron 3 Super 120B-A12B** (NVFP4, ~60 GB) on Thor T5000 only. Super VL is not listed.
 - **Nemotron 3 vs 3.5 vs earlier generations** are not disentangled here; this page covers only what the August 2026 sources state.
 - **Is Nemotron 3.5 ASR open-weights** like Lightning, or NVIDIA-hosted? Unstated.
