@@ -375,7 +375,7 @@ NYU 2024 ([entity](entities/ok-robot.md)); zero-shot pick-and-drop in 10 NYC hom
 Open-weights VLA used as a baseline in many 2024–2026 papers. *(Module 9.)*
 
 ### OSC
-**Operational Space Control** — Khatib 1987; control the robot in task space (end-effector pose/force) rather than joint space, mapping the task objective through the Jacobian and inertia to joint torques, with a **null space** left over for secondary objectives on a redundant arm. Modern form: a **QP per control tick** with task objectives as costs and position/velocity/torque limits as hard constraints — 200 Hz in the [Diffusion Policy](sources/diffusion-policy-paper.md) haptic-teleop stack. See [concept page](concepts/robotics/operational-space-control.md). *(Classical-robotics branch.)*
+**Operational Space Control** — [Khatib 1987](sources/khatib-1987-operational-space-formulation.md); control the robot in task space (end-effector pose/force) rather than joint space, mapping the task objective through the Jacobian and inertia to joint torques, with a **null space** left over for secondary objectives on a redundant arm. Modern form: a **QP per control tick** with task objectives as costs and position/velocity/torque limits as hard constraints — 200 Hz in the [Diffusion Policy](sources/diffusion-policy-paper.md) haptic-teleop stack. See [concept page](concepts/robotics/operational-space-control.md). *(Classical-robotics branch.)*
 
 ### OVMM
 **Open Vocabulary Mobile Manipulation** — HomeRobot benchmark for Stretch. *(Module 13.)*

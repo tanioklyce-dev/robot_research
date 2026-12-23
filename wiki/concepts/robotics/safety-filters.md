@@ -2,8 +2,8 @@
 title: Safety filters for learned policies
 type: concept
 created: 2026-08-16
-updated: 2026-11-29
-sources: 20
+updated: 2026-12-22
+sources: 21
 tags: [safety-filter, control-barrier-functions, reachability-analysis, path-consistency, out-of-distribution, diffusion-policy, constraint-enforcement, iso-ts-15066, runtime-safety, human-robot-interaction, contact-rich]
 ---
 
@@ -149,3 +149,4 @@ Two structural properties make that safe rather than reckless:
 - [SafeVLA](../../sources/safevla-paper.md) — the alternative to filtering: constrained training, no runtime intervention, and therefore no path-consistency problem.
 - [Towards Safe Robot Foundation Models](../../sources/towards-safe-robot-foundation-models-paper.md) — ATACOM behind Octo; violations grow with BC fine-tuning, zero with the filter.
 - [FEARL — Verifiable Foundation Models for Robot Safety](../../sources/fearl-verifiable-foundation-models-robot-safety-paper.md) — the fifth instance: verify a small safety module for all contexts, shield only the uncertified remainder; VLA-compatible; navigation only.
+- [Khatib 1987 — the operational space formulation](../../sources/khatib-1987-operational-space-formulation.md) — the formulation the filters are built on; it has no constraints of its own, only potential-field forces.

@@ -2,8 +2,8 @@
 title: Impedance and admittance control
 type: concept
 created: 2026-09-07
-updated: 2026-11-16
-sources: 9
+updated: 2026-12-22
+sources: 10
 tags: [impedance-control, admittance-control, variable-impedance, compliance, passivity, energy-tanks, force-control, contact-rich, action-space, safe-execution]
 ---
 
@@ -67,7 +67,7 @@ NVIDIA's [Holoscan 5 tutorial](../../sources/nvidia-holoscan-5-rebot-gravity-com
 - [Contact-rich manipulation](contact-rich-manipulation.md) — the task class this controller family exists for.
 - [Safety certificates](safety-certificates.md) — passivity as a Lyapunov-family guarantee; barriers as the hard-constraint complement.
 - [Safe reinforcement learning](../learning/safe-reinforcement-learning.md) — how the gains get learned.
-- [Operational space control](operational-space-control.md) — the task-space formulation these controllers are usually written in; Khatib's framework is the shared ancestor.
+- [Operational space control](operational-space-control.md) — the task-space formulation these controllers are usually written in; Khatib's framework is the shared ancestor. The [1987 paper](../../sources/khatib-1987-operational-space-formulation.md) lists Hogan's impedance control among the prior force-control methods, and takes a different route: it regulates contact **force** directly in selected directions, where impedance control regulates the relation between force and motion.
 - [Safety filters for learned policies](safety-filters.md) — the layer above, which projects whatever the policy emits onto the admissible set.
 - [Control abstraction levels](control-abstraction-levels.md) — impedance references as an action space, and what that buys.
 - [Whole-body control](whole-body-control.md) — the same compliance idea at humanoid scale.
@@ -86,3 +86,4 @@ The frontier the survey bets on is **a VLM setting the gains** — its own group
 - [FACTR 2](../../sources/factr-2-paper.md) — supplies the input impedance control needs on arms without sensors: an external-torque estimate from motor current; used here for force-feedback teleoperation and policy conditioning, not for a compliance controller.
 - [FACTR](../../sources/factr-paper.md) — the leader arm's control law: external-torque playback with damping, null-space posture regulation, RNEA gravity compensation, friction compensation and joint-limit potentials on cheap servos.
 - [NVIDIA — The Machines that Make the Machines (GB300)](../../sources/nvidia-r2d2-gb300-tester-tray-assembly-blog.md) — a tuned impedance controller in an industrial assembly stack.
+- [Khatib 1987 — the operational space formulation](../../sources/khatib-1987-operational-space-formulation.md) — cites impedance control (Hogan 1981) as prior work; unified motion and force control with explicit force regulation and an impact-transition damping stage.

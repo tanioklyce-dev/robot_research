@@ -2,8 +2,8 @@
 title: Motion planning (classical)
 type: concept
 created: 2026-07-04
-updated: 2026-09-12
-sources: 14
+updated: 2026-12-22
+sources: 15
 tags: [motion-planning, sampling-based, rrt, prm, trajectory-optimization, search, ompl, explicit-model, graphs-of-convex-sets, convex-optimization]
 ---
 
@@ -68,3 +68,4 @@ Two structural differences behind that, both worth keeping:
 - [Planning with Graphs of Convex Sets (in the age of foundation models)](../../sources/tedrake-gcs-foundation-models-talk.md) — GCS displacing PRM in production; automatic region generation; the roadmap-as-design-complaint framing.
 - [Kober, Bagnell & Peters 2013](../../sources/kober-rl-robotics-survey-2013.md) — hierarchical decomposition and operational-space reductions as dimensionality-curse mitigations.
 - [Think Fast and Far — ROP-RAS3](../../sources/think-fast-and-far-rop-ras3-paper.md) — **VAMP** (Thomason, Kingston & Kavraki 2024), SIMD-vectorised sampling-based planning at *"kilohertz rates — tens of thousands of plans per second,"* used not as the planner but as an online macro-action generator inside a POMDP solver; robot-specific vector code compiled from a URDF.
+- [Khatib 1987 — the operational space formulation](../../sources/khatib-1987-operational-space-formulation.md) — names artificial potential fields as the collision-avoidance companion of the task-space controller; the potential-field paper itself is not ingested.

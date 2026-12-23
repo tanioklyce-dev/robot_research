@@ -2,16 +2,28 @@
 title: Operational space control (and the constrained-QP safety layer under learned policies)
 type: concept
 created: 2026-08-16
-updated: 2026-08-16
-sources: 7
+updated: 2026-12-22
+sources: 8
 tags: [operational-space-control, osc, khatib, control-barrier-functions, cbf, task-consistency, differential-inverse-kinematics, quadratic-program, null-space, joint-impedance, safety, constraint-enforcement, mid-level-controller, franka, tri, drake, diffusion-policy, lbm]
 ---
 
-**Operational space control (OSC)** — Khatib (1987): control the robot in the **task ("operational") space** the job is defined in — end-effector position, orientation, force — rather than in joint space, by mapping the task-space objective through the robot's Jacobian and inertia into joint torques. For a redundant arm the map has a null space, so a **secondary objective** (posture, joint centering, obstacle clearance) can be pursued *without disturbing the primary task*.
+**Operational space control (OSC)** — [Khatib (1987)](../../sources/khatib-1987-operational-space-formulation.md): control the robot in the **task ("operational") space** the job is defined in — end-effector position, orientation, force — rather than in joint space, by mapping the task-space objective through the robot's Jacobian and inertia into joint torques. For a redundant arm the map has a null space, so a **secondary objective** (posture, joint centering, obstacle clearance) can be pursued *without disturbing the primary task*.
 
 Modern implementations pose it as a **quadratic program solved every control tick**: task objectives as **costs**, physical and safety limits as **hard constraints**.
 
 That split — *objectives are negotiable, constraints are not* — is why this page exists in a wiki mostly about learned policies.
+
+## What the 1987 paper says, and what was added later
+
+The [primary source](../../sources/khatib-1987-operational-space-formulation.md) was ingested on 2026-12-22, after this page had cited it for four months. Read against the rest of this page, three things stand out.
+
+**It is a dynamics result first.** The end-effector gets its own equations of motion, `Λ(x) ẍ + μ(x, ẋ) + p(x) = F`, with the task-space inertia `Λ = J⁻ᵀ A J⁻¹` (for a redundant arm, `Λ_r = [J A⁻¹ Jᵀ]⁻¹`). The controller multiplies a desired task-space acceleration by `Λ`, adds the Coriolis, centrifugal and gravity terms, and maps the result to joint torques with `Γ = Jᵀ F`. With a good model the end-effector behaves as a unit mass in every task direction.
+
+**The null space is defined by the dynamics, not only by the kinematics.** Joint torques decompose as `Γ = Jᵀ F + [I − Jᵀ J̄ᵀ] Γ₀`, and the second term produces no end-effector acceleration only when `J̄ = A⁻¹ Jᵀ Λ_r`, the inertia-weighted generalized inverse. The paper proves this choice is unique. A plain pseudo-inverse gives a projector that leaks into the task at the torque level. This is the condition behind the phrase *"without disturbing the primary task"* in the first paragraph above.
+
+**There is no QP and there are no hard constraints.** The 1987 controller is a closed-form torque law. Joint limits and obstacles appear in one sentence, as things that *"can be naturally integrated"* through artificial potential fields, which are forces added to the command. In the terms used below, that makes them costs. The property this page treats as the safety mechanism, limits as constraints that cannot be traded against tracking, belongs to the later QP formulations and not to the original. The wiki has no source for where that step was taken.
+
+Also from the paper: its unified motion and force law generalizes hybrid position/force control by selecting motion and force directions with task specification matrices; a task-space damping law leaves a redundant arm free to drift in its null space until joint damping is added there; and its hardware numbers are a PUMA 560 at a 200 Hz servo rate with model terms refreshed at 100 Hz.
 
 ## Why this matters here: it is the layer that makes policy rollouts safe
 
@@ -96,7 +108,7 @@ And one gap is common to both: **obstacles are given, not perceived.** Sphere de
 - [Diffusion Policy paper](../../sources/diffusion-policy-paper.md) Appendix D.1 — **the primary source on this page**: both mid-level controllers, their constraints, and the "safeguarding the learned policy" claim. 10 Hz policy, ~1 kHz controller, 200 Hz haptic OSC QP.
 - [TRI LBM paper](../../sources/tri-lbm-paper.md) — the same architecture two years later at program scale: joint impedance + diff IK with collision avoidance, policies at 10 Hz.
 - *Robotic Manipulation* (Tedrake), [Ch. 3 "Basic Pick and Place"](https://manipulation.csail.mit.edu/pick.html) — differential IK as a QP: least-squares baseline, then joint-position/velocity/acceleration limits as linear constraints, *"we can easily add more constraints to our QP, without significantly increasing the complexity, as long as they are linear."* Live-web reference, not an ingested source.
-- Khatib, *A unified approach for motion and force control of robot manipulators: the operational space formulation* (1987) — the origin, cited by the Diffusion Policy appendix. Not ingested.
+- [Khatib 1987 — *A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation*](../../sources/khatib-1987-operational-space-formulation.md) — **the origin, ingested 2026-12-22.** End-effector dynamics in task space, unified motion and force control, the inertia-weighted generalized inverse, singularities as local redundancy. No QP and no inequality constraints.
 - [**OSCBF** — Safe, Task-Consistent Manipulation with Operational Space Control Barrier Functions](../../sources/oscbf-paper.md) — Morton & [Pavone](../../entities/marco-pavone.md), IROS 2025. **Ingested**: the CBF version of this envelope, plus the task-consistency argument, 168 constraints at ~3 kHz, and **CBFpy** (JAX) as open-source implementation.
 
 ## Mentioned in
@@ -105,3 +117,4 @@ And one gap is common to both: **obstacles are given, not perceived.** Sphere de
 - [TRI LBM paper](../../sources/tri-lbm-paper.md) — hardware controller stack.
 - [OSCBF paper](../../sources/oscbf-paper.md) — the CBF formulation, task consistency, and the scaling numbers.
 - [PACS paper](../../sources/pacs-paper.md) — what a filter costs a learned policy, and why path consistency is the axis that matters.
+- [Khatib 1987](../../sources/khatib-1987-operational-space-formulation.md) — the primary source for the formulation itself; see the section on what it says and what was added later.

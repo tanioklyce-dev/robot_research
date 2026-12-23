@@ -107,7 +107,8 @@ The distinction is not academic, and §V-D is the paper's sharpest empirical poi
 - [Franka Panda](../entities/franka-panda.md) — the 7-DoF platform for every experiment, simulation and hardware.
 - [Diffusion Policy](../entities/diffusion-policy.md) — cited as reference [1], the motivating example of a capable policy without safety guarantees.
 - [DROID](../entities/droid.md), [Open X-Embodiment](../entities/open-x-embodiment.md) — cited for the claim that teleoperated demonstration data is collected as **end-effector** motion, which is why the operational-space layer is the right place to intervene.
-- Without pages: **JAX** / XLA (the implementation substrate), Oussama Khatib (OSC 1987, APFs 1986), Aaron Ames (CBF line), Yoshikawa (manipulability index).
+- [Oussama Khatib](../entities/oussama-khatib.md) — OSC ([1987 paper](khatib-1987-operational-space-formulation.md), ingested 2026-12-22) and artificial potential fields (1986).
+- Without pages: **JAX** / XLA (the implementation substrate), Aaron Ames (CBF line), Yoshikawa (manipulability index).
 
 ## Concepts touched
 

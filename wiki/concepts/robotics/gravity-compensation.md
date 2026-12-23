@@ -2,8 +2,8 @@
 title: Gravity compensation
 type: concept
 created: 2026-11-16
-updated: 2026-11-16
-sources: 8
+updated: 2026-12-22
+sources: 9
 tags: [gravity-compensation, inverse-dynamics, rnea, torque-control, feedforward, quasi-direct-drive, backdrivability, hand-guiding, kinesthetic-teaching, model-identification, mit-mode]
 ---
 
@@ -55,3 +55,4 @@ Textbook control, solved on research arms. It is newly reachable at the hobby-to
 - [Make a Robot Arm Feel Weightless with NVIDIA Holoscan 5](../../sources/nvidia-holoscan-5-rebot-gravity-compensation.md)
 - [DM-J4340P-2EC datasheet](../../sources/damiao-dm-j4340p-2ec-datasheet.md), [DM-J4310-2EC datasheet](../../sources/damiao-dm-j4310-2ec-datasheet.md) — the gear ratios behind the reBot demo; the MIT frame
 - [Open-source bionic leg (Azocar et al. 2020)](../../sources/open-source-bionic-leg-paper.md) — drone motors at low belt-drive ratios, torque estimated from current, in a powered prosthesis
+- [Khatib 1987 — the operational space formulation](../../sources/khatib-1987-operational-space-formulation.md) — `g(q)` added in joint space in every command vector; its task-space image is `p(x) = J⁻ᵀ g(q)`.

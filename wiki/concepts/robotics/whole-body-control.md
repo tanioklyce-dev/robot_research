@@ -2,8 +2,8 @@
 title: Whole-Body Control (WBC)
 type: concept
 created: 2026-07-15
-updated: 2026-11-17
-sources: 37
+updated: 2026-12-22
+sources: 38
 tags: [whole-body-control, wbc, humanoid, motion-tracking, loco-manipulation, unitree-g1, booster-t1, rl, sim-to-real, amass, agile, code, system-0, helix, figure-03]
 ---
 
@@ -25,7 +25,7 @@ Training **one** policy on the full, diverse motion corpus is hard because diffe
 The dominant real-world-adaptation trick in this cluster is **delta-action modeling** (from **[ASAP](../../sources/asap-paper.md)**, now ingested): fit a residual `π_Δ(s,a)` from real rollouts, reshape the simulator `s' = f_sim(s, a+π_Δ)`, and fine-tune the tracking policy in the corrected sim — iterated. [BumbleBee](../../sources/bumblebee-experts-to-generalist-wbc.md) shows per-cluster delta-models beat one global delta-model (cluster-consistent dynamics fit better) — which is a direct, if polite, correction to ASAP's claim that its single global model is "not overfitted" and that iterating lifts real-robot success and foot stability. Foot placement is repeatedly the hardest residual gap ([SONIC](../../sources/sonic-paper.md): 53.7 vs 29.0 mm sim).
 
 > [!note] The classical ancestor, and what the learned version gives up
-> Model-based WBC is largely [operational space control](operational-space-control.md) (Khatib 1987) plus null-space prioritization on a floating base: a QP per tick with task objectives as **costs** and joint/torque/contact limits as **hard constraints**. The learned WBC policies on this page replace that QP with a network — buying robustness and contact-richness, and **giving up the hard-constraint property**, which is why the manipulation stacks in this wiki still keep a constrained QP between policy and hardware.
+> Model-based WBC is largely [operational space control](operational-space-control.md) ([Khatib 1987](../../sources/khatib-1987-operational-space-formulation.md)) plus null-space prioritization on a floating base: a QP per tick with task objectives as **costs** and joint/torque/contact limits as **hard constraints**. The learned WBC policies on this page replace that QP with a network — buying robustness and contact-richness, and **giving up the hard-constraint property**, which is why the manipulation stacks in this wiki still keep a constrained QP between policy and hardware.
 
 ## Key references
 
@@ -79,7 +79,7 @@ Added 2026-08-28. Everything above is academic or open-source. [Helix 02](../../
 
 ## Mentioned in
 
-> [!note] Curated list — 35 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 36 source pages link here; the ones below are those that shaped this page.
 
 - [Helix 2.5 (Figure AI)](../../sources/figure-helix-2-5.md) — whole-body loco-manipulation (tidying, towel folding, bed making) evaluated zero-shot in 30 homes, with whole-body self-correction (stepping back, repositioning, walking around the bed).
 

@@ -2,8 +2,8 @@
 title: Contact-rich manipulation
 type: concept
 created: 2026-09-07
-updated: 2026-11-17
-sources: 18
+updated: 2026-12-22
+sources: 19
 tags: [contact-rich, manipulation, force-control, assembly, insertion, surface-interaction, physical-hri, deformable-objects, task-taxonomy]
 ---
 
@@ -152,3 +152,4 @@ Well-developed as a *control* problem and thin as a *learning* problem. Force/to
 - [OpenArm documentation](../../sources/openarm-docs.md) — a $6,500 bimanual QDD arm positioned for *"deployment in contact-rich environments"* that records joint torque by default and ships bilateral teleop; no contact-rich results published on it yet.
 - [NVIDIA — The Machines that Make the Machines (GB300)](../../sources/nvidia-r2d2-gb300-tester-tray-assembly-blog.md) — classical-first GB300 assembly; behaviour cloning fails where data cannot scale.
 - [R²D²: robotic assembly](../../sources/nvidia-r2d2-robotic-assembly-blog.md) — Factory, IndustReal, AutoMate, MatchMaker, SRSA, TacSL, FORGE in one table.
+- [Khatib 1987 — the operational space formulation](../../sources/khatib-1987-operational-space-formulation.md) — contact, slide, insertion and compliance operations on a PUMA 560 in 1987; impact transition control by pure damping, bounce-free at up to 4.0 in/s normal velocity.

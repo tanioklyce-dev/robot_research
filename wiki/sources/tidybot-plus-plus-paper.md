@@ -28,6 +28,7 @@ tags: [tidybot-plus-plus, mobile-manipulation, holonomic, open-source, imitation
 
 - [TidyBot++](../entities/tidybot-plus-plus.md)
 - [Jeannette Bohg](../entities/jeannette-bohg.md)
+- [Oussama Khatib](../entities/oussama-khatib.md) — co-author
 - [Kinova](../entities/kinova.md)
 - [Diffusion Policy](../entities/diffusion-policy.md)
 
