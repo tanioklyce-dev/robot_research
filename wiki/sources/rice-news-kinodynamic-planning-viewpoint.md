@@ -17,10 +17,10 @@ tags: [motion-planning, kinodynamic-planning, differential-flatness, press-relea
 
 ## Summary
 
-A Rice University press release about a **Viewpoint** (a perspective article, not a results paper) in *Science Robotics*' 10th anniversary special issue: Thai Duong and [Lydia Kavraki](../entities/lydia-kavraki.md), "Efficient sampling-based kinodynamic planning: Emerging opportunities for robotics". It argues that differential flatness plus CPU parallelism removes the long-standing slowness of planning under dynamics, and says the article outlines **seven research frontiers**. The method and measurements are in the group's earlier paper, [FLASK](flask-kinodynamic-planning-paper.md); cite that for any number.
+A Rice University press release about a **Viewpoint** (a perspective article, not a results paper) in *Science Robotics*' 10th anniversary special issue: Thai Duong and [Lydia Kavraki](../entities/lydia-kavraki.md), "Efficient sampling-based kinodynamic planning: Emerging opportunities for robotics". It argues that differential flatness plus CPU parallelism removes the long-standing slowness of planning under dynamics, and says the article outlines **seven research frontiers** ([listed here](kinodynamic-planning-viewpoint-science-robotics.md)). The method and measurements are in the group's earlier paper, [FLASK](flask-kinodynamic-planning-paper.md); cite that for any number.
 
-> [!note] The Viewpoint itself was not read
-> The publisher's page refused the fetch (HTTP 403). Crossref gives vol. 11, issue 121, article eael2794, published 2026-12-09, DOI 10.1126/scirobotics.ael2794. Its abstract says the authors "argue that recent advances in the field warrant a revisit of kinodynamic planning techniques and their theoretical guarantees". Everything below is the press release's account.
+> [!note] Superseded by the article
+> The [Viewpoint itself](kinodynamic-planning-viewpoint-science-robotics.md) was ingested later the same day. Use it for the seven opportunities and their caveats; this page records the press account.
 
 ## Key claims (Rice's)
 
@@ -31,7 +31,7 @@ A Rice University press release about a **Viewpoint** (a perspective article, no
 
 ## Directions named
 
-The release says seven but does not number them. Those it describes:
+The release does not number them. Those it describes:
 
 - Turning existing geometric planners into kinodynamic versions, including on edge devices with limited compute.
 - Building roadmaps of feasible motions in advance and reusing them across tasks.
@@ -52,5 +52,4 @@ These are **proposals, not results**. In the [FLASK paper](flask-kinodynamic-pla
 
 ## Open questions
 
-- What are the seven frontiers in the authors' own list?
-- Edge devices are named as an opportunity. Is there any measurement on one?
+- Edge devices are named as an opportunity. Neither the [Viewpoint](kinodynamic-planning-viewpoint-science-robotics.md) nor the [FLASK paper](flask-kinodynamic-planning-paper.md) reports a measurement on one.

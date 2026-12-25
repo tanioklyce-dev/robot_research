@@ -3,7 +3,7 @@ title: Motion planning (classical)
 type: concept
 created: 2026-07-04
 updated: 2026-12-25
-sources: 17
+sources: 18
 tags: [motion-planning, sampling-based, rrt, prm, trajectory-optimization, search, ompl, explicit-model, graphs-of-convex-sets, convex-optimization]
 ---
 
@@ -45,7 +45,7 @@ A geometric path says where to go, not whether the robot can follow it at speed.
 
 Planning with dynamics directly was slow because joining two states means solving a boundary value problem. **FLASK** solves it in closed form for *differentially flat* robots, whose state and controls can be computed from a few outputs and their derivatives. Joint angles serve for a fully actuated arm; position and yaw for a quadrotor. The joining path is a polynomial, which vectorized collision checking handles in batches on a CPU. Franka median **0.24 ms**, mean 3.49 ms, 95th percentile 14.65 ms; about 0.13 ms per plan in one real UR5 scene.
 
-Limits: flat systems only, no contact, and collision checks at sampled points, so thin obstacles can be missed. The paper does not state the actuator limits used on the arms, and does not compare with cuRobo or GCS. The authors' [Science Robotics Viewpoint](../../sources/rice-news-kinodynamic-planning-viewpoint.md) proposes multi-robot, edge-device and learned-dynamics extensions; these are not yet results.
+Limits: flat systems only, no contact, and collision checks at sampled points, so thin obstacles can be missed. The paper does not state the actuator limits used on the arms, and does not compare with cuRobo or GCS. The authors' [Science Robotics Viewpoint](../../sources/kinodynamic-planning-viewpoint-science-robotics.md) adds that the method does not yet handle manifold constraints (a cup kept upright, two arms on one object), that completeness and optimality still need rigorous analysis, and that a broad comparison with other planners is missing. Its GPU, roadmap, edge-device and learned-dynamics directions are proposals, not results.
 
 ## Relation to the learned stack
 
@@ -78,5 +78,6 @@ Limits: flat systems only, no contact, and collision checks at sampled points, s
 - [Kober, Bagnell & Peters 2013](../../sources/kober-rl-robotics-survey-2013.md) — hierarchical decomposition and operational-space reductions as dimensionality-curse mitigations.
 - [Think Fast and Far — ROP-RAS3](../../sources/think-fast-and-far-rop-ras3-paper.md) — **VAMP** (Thomason, Kingston & Kavraki 2024), SIMD-vectorised sampling-based planning at *"kilohertz rates — tens of thousands of plans per second,"* used not as the planner but as an online macro-action generator inside a POMDP solver; robot-specific vector code compiled from a URDF.
 - [FLASK](../../sources/flask-kinodynamic-planning-paper.md) — dynamics added to the VAMP approach; retimed geometric paths collide in a third of benchmark problems.
-- [Rice News on the Science Robotics Viewpoint](../../sources/rice-news-kinodynamic-planning-viewpoint.md) — press account; proposed directions.
+- [Science Robotics Viewpoint (Duong & Kavraki 2026)](../../sources/kinodynamic-planning-viewpoint-science-robotics.md) — seven opportunities, and the gaps they imply.
+- [Rice News on the Science Robotics Viewpoint](../../sources/rice-news-kinodynamic-planning-viewpoint.md) — press account.
 - [Khatib 1987 — the operational space formulation](../../sources/khatib-1987-operational-space-formulation.md) — names artificial potential fields as the collision-avoidance companion of the task-space controller; the potential-field paper itself is not ingested.

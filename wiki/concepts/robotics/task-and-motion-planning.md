@@ -2,8 +2,8 @@
 title: Task and motion planning (TAMP)
 type: concept
 created: 2026-07-04
-updated: 2026-11-10
-sources: 12
+updated: 2026-12-25
+sources: 13
 tags: [tamp, task-planning, long-horizon, plan-skeletons, explicit-model, hybrid-planning]
 ---
 
@@ -60,6 +60,7 @@ An [R²D² digest](../../sources/nvidia-r2d2-perception-guided-tamp-blog.md) col
 
 ## Mentioned in
 
+- [Science Robotics Viewpoint (Duong & Kavraki 2026)](../../sources/kinodynamic-planning-viewpoint-science-robotics.md) — argues that millisecond planning with dynamics could give the task level quick feasibility checks, and let deadlines and multi-robot timing be enforced in the motion plan. A proposal, not a result.
 - [The State of Robot Motion Generation (Bekris et al. 2024)](../../sources/state-of-robot-motion-generation-2024.md)
 - [Planning with Graphs of Convex Sets (in the age of foundation models)](../../sources/tedrake-gcs-foundation-models-talk.md) — the permutohedron instance and the network-flow heuristic.
 - [Think Fast and Far — ROP-RAS3](../../sources/think-fast-and-far-rop-ras3-paper.md) — Shelf-Move (7-DoF arm, four movable obstacles, 35-D, 1,500-step horizon): TAMP under partial observability with no symbolic layer, 70% vs 10% for the best baseline.

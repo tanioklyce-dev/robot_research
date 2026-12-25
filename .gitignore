@@ -56,3 +56,7 @@ raw/2606.02800v4.pdf
 # clone without the file, check_source_drift.py prints one "unresolved
 # local_path" line for each, which is expected.
 raw/2026-10-13-agility-churchill-xi-424b3-proxy-prospectus.htm
+
+# Local-only: copyrighted journal article (publisher reserves rights), so the
+# copy is not redistributed in this public repo. Fingerprinted on its source page.
+raw/scirobotics.ael2794.pdf

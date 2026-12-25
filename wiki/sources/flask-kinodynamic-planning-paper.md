@@ -8,7 +8,7 @@ project_page: https://kavrakilab.org/flask/
 author: "Thai Duong, Clayton W. Ramsey, Zachary Kingston, Wil Thomason, Lydia E. Kavraki (Rice University)"
 published: 2026-03-17
 ingested: 2026-12-25
-venue: "arXiv 2603.16059 (v4, 2026-09-17); accepted at IEEE Transactions on Robotics"
+venue: "arXiv 2603.16059 (v4, 2026-09-17); published in IEEE Transactions on Robotics 42, 4021–4040 (2026)"
 format: pdf
 tags: [motion-planning, kinodynamic-planning, differential-flatness, sampling-based-planning, simd, vamp, rrt-connect, sst, franka-panda, ur5, quadrotor, cpu, rice, kavraki-lab]
 ---
@@ -64,7 +64,7 @@ For iDb-A* and SST*, which keep improving a solution, the time is to the *first*
 - **The mean and the tail tell different stories from the median.** FLASK is slower on average in 2 of 7 environments: *cage* (12.96 vs 5.81 ms) and *bookshelf small* (7.80 vs 4.11 ms). Its 95th percentile there is about 40 ms, and it is worse than the baseline overall. For a replanning loop, the tail is the number to budget for.
 - **90 µs is one real scene**, not a benchmark average.
 - **"Within 10–20% of the shortest length"** does not hold everywhere: on the unicycle wall problem Table I gives 4.82 m against 3.89 m, 24% longer.
-- **No comparison with cuRobo or GCS.** Both are discussed in related work only. The conclusion's claim to outperform "optimization-based" planners rests on iDb-A*.
+- **No comparison with cuRobo or GCS.** Both are discussed in related work only, and the authors' later [Viewpoint](kinodynamic-planning-viewpoint-science-robotics.md) says a comprehensive comparison is still needed. The conclusion's claim to outperform "optimization-based" planners rests on iDb-A*.
 
 > [!warning] "Dynamically feasible" is only as strong as the limits checked
 > For a fully actuated arm, flatness is nearly free: any twice-differentiable joint trajectory corresponds to *some* torque. What makes it executable is the actuator limits. The method can check torque limits, but the paper does not state which velocity, acceleration or torque limits were used in the Franka and UR5 experiments, and it reports no torque data. This is a reading of the paper, not a claim it makes.
@@ -73,6 +73,7 @@ For iDb-A* and SST*, which keep improving a solution, the time is to the *first*
 
 - Differentially flat systems only. The arm example assumes full actuation, and contact is not treated.
 - Collision checks are sampled along the path. The authors name the failure: "tunneling effects with thin obstacles". Continuous-time checking is left for future work. "Collision-free" means up to the sampling resolution.
+- No task constraints that confine motion to a manifold, such as keeping a cup upright or two arms holding one object ([Viewpoint](kinodynamic-planning-viewpoint-science-robotics.md), opportunity 5).
 - Obstacles and robots are modelled as spheres in the experiments.
 - The hardware section reports demonstrations and one tracking comparison, with no trial counts or success rate.
 - The code is not yet out: the project page says it "will be released with the OMPL motion planning library" (read 2026-12-25).
@@ -90,7 +91,7 @@ For iDb-A* and SST*, which keep improving a solution, the time is to the *first*
 
 ## Related sources
 
-- [Rice News on the Science Robotics Viewpoint](rice-news-kinodynamic-planning-viewpoint.md) — the press account of the follow-up perspective article.
+- [Science Robotics Viewpoint](kinodynamic-planning-viewpoint-science-robotics.md) — the authors' follow-up research agenda; [Rice News](rice-news-kinodynamic-planning-viewpoint.md) is the press account.
 - [Think Fast and Far — ROP-RAS3](think-fast-and-far-rop-ras3-paper.md) — uses VAMP, the geometric predecessor, inside a POMDP solver.
 
 ## Open questions

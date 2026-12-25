@@ -7295,3 +7295,9 @@ Structure was sound: **0 broken file links, 0 orphans, 0 schema violations, all 
 - Main finding: timing a collision-free geometric path with TOPP-RA left 33% of simulated Franka trajectories in collision; FLASK had none, up to its sampling resolution.
 - Recorded against the headline: 95th-percentile time is worse than the baseline (14.65 vs 7.16 ms); slower on average in 2 of 7 environments; 90 µs is one real scene; one Table I case exceeds the paper's "10–20%" length claim; no cuRobo or GCS comparison; arm actuator limits not stated.
 - Not read: the Viewpoint itself (HTTP 403; bibliographic data and abstract from Crossref).
+
+## [2026-12-25] ingest | Science Robotics Viewpoint on kinodynamic planning (Duong & Kavraki)
+- Source: `raw/scirobotics.ael2794.pdf`, supplied by hand after the publisher refused the scripted fetch. **Local-only**: listed in `.gitignore` and not committed, as a copyrighted journal article. Fingerprinted on its page.
+- Created [the Viewpoint page](sources/kinodynamic-planning-viewpoint-science-robotics.md) with all seven opportunities. Closes the backlog item from the FLASK ingest.
+- Updated [Rice News](sources/rice-news-kinodynamic-planning-viewpoint.md) (points to the article), [FLASK](sources/flask-kinodynamic-planning-paper.md) (journal citation, manifold-constraint limit), [Lydia Kavraki](entities/lydia-kavraki.md), [Motion planning](concepts/robotics/motion-planning.md), [Task and motion planning](concepts/robotics/task-and-motion-planning.md), index, backlog.
+- New from the article: no manifold constraints yet; completeness and optimality analysis called unfinished, more cautious than the FLASK abstract; the authors themselves call for a comprehensive comparison with other planners.
