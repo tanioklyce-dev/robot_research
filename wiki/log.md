@@ -7287,3 +7287,11 @@ Structure was sound: **0 broken file links, 0 orphans, 0 schema violations, all 
 - Updated [Whole-body control](concepts/robotics/whole-body-control.md), [Impedance and admittance control](concepts/robotics/impedance-control.md), [Gravity compensation](concepts/robotics/gravity-compensation.md), [Contact-rich manipulation](concepts/robotics/contact-rich-manipulation.md), [Motion planning](concepts/robotics/motion-planning.md), [Safety filters](concepts/robotics/safety-filters.md), the glossary, the [OSCBF](sources/oscbf-paper.md) and [TidyBot++](sources/tidybot-plus-plus-paper.md) source pages (entity links), and the index.
 - Document quirks recorded: two sections numbered VII; the abstract calls the singularity section VIII.
 - Open: where the QP formulation entered (no intermediate source ingested); the artificial potential field paper (1985/1986) and the 1980 thesis are not ingested.
+
+## [2026-12-25] ingest | FLASK kinodynamic planning (Rice): press release and the underlying paper
+- Requested source: Rice News, 2026-12-21, captured as `raw/2026-12-25-rice-news-ultrafast-kinodynamic-planning.md`. It reports a Science Robotics **Viewpoint** and carries no benchmark data, so the results paper (arXiv 2603.16059v4, accepted at IEEE T-RO) was fetched and ingested as the primary.
+- Created [FLASK](sources/flask-kinodynamic-planning-paper.md), [Rice News](sources/rice-news-kinodynamic-planning-viewpoint.md) and [Lydia Kavraki](entities/lydia-kavraki.md).
+- Updated [Motion planning](concepts/robotics/motion-planning.md) (new section on planning with dynamics), [Optimal control](concepts/robotics/optimal-control.md), [ROP-RAS3](sources/think-fast-and-far-rop-ras3-paper.md) (entity link), index, backlog.
+- Main finding: timing a collision-free geometric path with TOPP-RA left 33% of simulated Franka trajectories in collision; FLASK had none, up to its sampling resolution.
+- Recorded against the headline: 95th-percentile time is worse than the baseline (14.65 vs 7.16 ms); slower on average in 2 of 7 environments; 90 µs is one real scene; one Table I case exceeds the paper's "10–20%" length claim; no cuRobo or GCS comparison; arm actuator limits not stated.
+- Not read: the Viewpoint itself (HTTP 403; bibliographic data and abstract from Crossref).

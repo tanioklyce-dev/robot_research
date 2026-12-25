@@ -10,6 +10,11 @@ tags: [backlog, lint, todo, knowledge-gaps]
 
 Deferred maintenance items and knowledge gaps surfaced during lint passes but not yet actioned. Pick these up in a future session. Newest section first. When an item is done, strike it and note the commit/date, or delete it.
 
+## [2026-12-25] From the FLASK / kinodynamic planning ingest
+- [ ] **Read the Science Robotics Viewpoint** (Duong & Kavraki, DOI 10.1126/scirobotics.ael2794). Paywalled; the seven research frontiers are known only through [Rice's press release](sources/rice-news-kinodynamic-planning-viewpoint.md).
+- [ ] **FLASK code**: due with an OMPL release per the [project page](https://kavrakilab.org/flask/). When out, check the default arm limits and whether it builds for Arm.
+- [ ] **VAMP (Thomason, Kingston & Kavraki 2024) and cuRobo** are cited across the wiki with no primary ingested.
+
 ## [2026-12-22] From the Jetson Agent Skills ingest
 - [ ] **Primary leads named by the [Jetson Agent Skills tutorial](sources/jetson-ai-lab-jetson-agent-skills.md)**, not ingested: `NVIDIA-AI-IOT/jetson-bsp-skills` (13 host-side BSP skills, no wiki page); a re-capture of `NVIDIA-AI-IOT/jetson-device-skills` (the [source page](sources/jetson-device-skills-github.md) dates from 2026-07 and lists 8 skills, the tutorial 14); the `nvidia/skills` catalog and the `skills` npm installer; the Jetson AI Lab "Reachy Mini assistant" tutorial (`/tutorials/reachy-mini-jetson-assistant/`).
 - [ ] **Which modules and JetPack releases do the Jetson video skills and the NemoClaw-sandbox install support?** The tutorial names none.

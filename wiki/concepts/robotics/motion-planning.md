@@ -2,8 +2,8 @@
 title: Motion planning (classical)
 type: concept
 created: 2026-07-04
-updated: 2026-12-22
-sources: 15
+updated: 2026-12-25
+sources: 17
 tags: [motion-planning, sampling-based, rrt, prm, trajectory-optimization, search, ompl, explicit-model, graphs-of-convex-sets, convex-optimization]
 ---
 
@@ -39,6 +39,14 @@ Two structural differences behind that, both worth keeping:
 - **Collision-freeness is continuous, not sampled.** SBMPs check collision at finitely many points along an edge; GCS constrains the trajectory to lie in the safe regions *for all* `t`, via the Bézier convex-hull property.
 - **The cost of the decomposition is human.** IRIS seed poses in the paper were placed **manually by inverse kinematics**; roadmap construction is automatic. The 53 s region build vs. 16 min roadmap build understates the asymmetry, because only one of them needed a person.
 
+## Planning with dynamics (kinodynamic planning)
+
+A geometric path says where to go, not whether the robot can follow it at speed. The usual recipe is to plan a path and then assign timing. In the [FLASK paper](../../sources/flask-kinodynamic-planning-paper.md)'s simulated Franka benchmark, that recipe (a VAMP path timed by TOPP-RA) left **33% of trajectories in collision**, because the timing step does not check obstacles.
+
+Planning with dynamics directly was slow because joining two states means solving a boundary value problem. **FLASK** solves it in closed form for *differentially flat* robots, whose state and controls can be computed from a few outputs and their derivatives. Joint angles serve for a fully actuated arm; position and yaw for a quadrotor. The joining path is a polynomial, which vectorized collision checking handles in batches on a CPU. Franka median **0.24 ms**, mean 3.49 ms, 95th percentile 14.65 ms; about 0.13 ms per plan in one real UR5 scene.
+
+Limits: flat systems only, no contact, and collision checks at sampled points, so thin obstacles can be missed. The paper does not state the actuator limits used on the arms, and does not compare with cuRobo or GCS. The authors' [Science Robotics Viewpoint](../../sources/rice-news-kinodynamic-planning-viewpoint.md) proposes multi-robot, edge-device and learned-dynamics extensions; these are not yet results.
+
 ## Relation to the learned stack
 
 - The wiki's learned-policy line ([Diffusion Policy](../../entities/diffusion-policy.md), [VLA models](../learning/vla-models.md)) *replaces* explicit planning with implicit models — strongest exactly where explicit models fail (contact-rich manipulation, clutter), weakest on guarantees and out-of-distribution setups ([Bekris et al. 2024](../../sources/state-of-robot-motion-generation-2024.md) §4).
@@ -48,8 +56,9 @@ Two structural differences behind that, both worth keeping:
 ## Key references
 
 - [The State of Robot Motion Generation (Bekris et al. 2024)](../../sources/state-of-robot-motion-generation-2024.md) — the organizing survey for this page.
-- [Motion Planning around Obstacles with Convex Optimization (Marcucci, Petersen, von Wrangel & Tedrake 2022 / Science Robotics 2023)](../../sources/gcs-motion-planning-paper.md) — the optimization-based family's strongest result and the page's only primary *method* source.
-- Kavraki et al. 1996 (PRM), LaValle 1998 (RRT), Karaman & Frazzoli 2011 (PRM*/RRT*) — foundational papers, not in `raw/`.
+- [Motion Planning around Obstacles with Convex Optimization (Marcucci, Petersen, von Wrangel & Tedrake 2022 / Science Robotics 2023)](../../sources/gcs-motion-planning-paper.md) — the optimization-based family's strongest result and the page's first primary *method* source.
+- [FLASK (Duong et al. 2026)](../../sources/flask-kinodynamic-planning-paper.md) — kinodynamic sampling-based planning via differential flatness and SIMD; primary source.
+- [Kavraki](../../entities/lydia-kavraki.md) et al. 1996 (PRM), LaValle 1998 (RRT), Karaman & Frazzoli 2011 (PRM*/RRT*) — foundational papers, not in `raw/`.
 - [MoveIt](../../entities/moveit.md) — the ROS-ecosystem motion-planning framework (OMPL-backed) the wiki already tracks on the platform side.
 
 ## Related concepts
@@ -68,4 +77,6 @@ Two structural differences behind that, both worth keeping:
 - [Planning with Graphs of Convex Sets (in the age of foundation models)](../../sources/tedrake-gcs-foundation-models-talk.md) — GCS displacing PRM in production; automatic region generation; the roadmap-as-design-complaint framing.
 - [Kober, Bagnell & Peters 2013](../../sources/kober-rl-robotics-survey-2013.md) — hierarchical decomposition and operational-space reductions as dimensionality-curse mitigations.
 - [Think Fast and Far — ROP-RAS3](../../sources/think-fast-and-far-rop-ras3-paper.md) — **VAMP** (Thomason, Kingston & Kavraki 2024), SIMD-vectorised sampling-based planning at *"kilohertz rates — tens of thousands of plans per second,"* used not as the planner but as an online macro-action generator inside a POMDP solver; robot-specific vector code compiled from a URDF.
+- [FLASK](../../sources/flask-kinodynamic-planning-paper.md) — dynamics added to the VAMP approach; retimed geometric paths collide in a third of benchmark problems.
+- [Rice News on the Science Robotics Viewpoint](../../sources/rice-news-kinodynamic-planning-viewpoint.md) — press account; proposed directions.
 - [Khatib 1987 — the operational space formulation](../../sources/khatib-1987-operational-space-formulation.md) — names artificial potential fields as the collision-avoidance companion of the task-space controller; the potential-field paper itself is not ingested.

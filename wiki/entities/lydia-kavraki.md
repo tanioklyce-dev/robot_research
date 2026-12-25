@@ -1,0 +1,30 @@
+---
+title: Lydia Kavraki
+type: entity
+subtype: person
+created: 2026-12-25
+updated: 2026-12-25
+sources: 4
+tags: [lydia-kavraki, rice, kavraki-lab, motion-planning, sampling-based-planning, prm, vamp, ompl, kinodynamic-planning, researcher]
+---
+
+**Lydia E. Kavraki** — University Professor at Rice University and director of its Ken Kennedy Institute ([Rice News 2026](../sources/rice-news-kinodynamic-planning-viewpoint.md)); a central figure in sampling-based [motion planning](../concepts/robotics/motion-planning.md), from the probabilistic roadmap (PRM, 1996) to today's vectorized planners.
+
+## Work covered in this wiki
+
+| Work | What it is |
+|---|---|
+| PRM (1996) | The multi-query roadmap planner, covered through the [Bekris et al. survey](../sources/state-of-robot-motion-generation-2024.md); the original paper is not ingested. |
+| VAMP (Thomason, Kingston & Kavraki 2024) | Geometric planning with SIMD-vectorized collision checks on a CPU. Not ingested directly; used inside [ROP-RAS3](../sources/think-fast-and-far-rop-ras3-paper.md). |
+| [ROP-RAS3](../sources/think-fast-and-far-rop-ras3-paper.md) (2026) | Co-author. Long-horizon planning under uncertainty, with VAMP generating candidate motions online. |
+| [FLASK](../sources/flask-kinodynamic-planning-paper.md) (2026) | Senior author. Extends the VAMP approach to dynamics, for differentially flat robots. |
+| [Science Robotics Viewpoint](../sources/rice-news-kinodynamic-planning-viewpoint.md) (2026, with Thai Duong) | Perspective article on where fast kinodynamic planning could go. Known here through Rice's press release and its abstract. |
+
+The lab's site also hosts the OMPL planning library, which [MoveIt](moveit.md) uses.
+
+## Mentioned in
+
+- [Rice News — ultrafast kinodynamic planning](../sources/rice-news-kinodynamic-planning-viewpoint.md)
+- [FLASK paper](../sources/flask-kinodynamic-planning-paper.md)
+- [Think Fast and Far — ROP-RAS3](../sources/think-fast-and-far-rop-ras3-paper.md)
+- [The State of Robot Motion Generation (Bekris et al. 2024)](../sources/state-of-robot-motion-generation-2024.md)
