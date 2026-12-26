@@ -7310,3 +7310,11 @@ Structure was sound: **0 broken file links, 0 orphans, 0 schema violations, all 
 - **Corrections:** [FLASK](sources/flask-kinodynamic-planning-paper.md) and [ROP-RAS3](sources/think-fast-and-far-rop-ras3-paper.md) said cuRobo had no entity page; it does. [Kinova Jaco](entities/kinova-jaco.md) no longer claims the only non-Stretch in-home study.
 - [Motion planning](concepts/robotics/motion-planning.md): new sections comparing the fast planners (with a warning that the papers are not like for like) and on planning under constraints. [Behavior trees](concepts/robotics/behavior-trees.md) and [Assistive robotics](concepts/robotics/assistive-robotics.md) gain FEAST; [in-home deployments](syntheses/assistive/long-term-in-home-robot-deployments.md) gains a row.
 - Partly read: the cuRobo report's kernel appendix and FEAST's appendices were searched, not read in full.
+
+## [2026-12-25] ingest | Third Thumb (Dani Clode Design): project page and the two Science Robotics papers behind it
+- Requested source: the designer's project page. It is rendered by script (a plain fetch returns only the site title), so the text was taken from JSON in the HTML. It has two paragraphs and no specifications, so the two main papers were ingested as primaries.
+- Created [project page](sources/dani-clode-design-third-thumb.md), [Clode et al. 2024](sources/clode-third-thumb-initial-usability.md), [Kieliba et al. 2021](sources/kieliba-third-thumb-neural-body-representation.md) and [Third Thumb](entities/third-thumb.md).
+- Updated [Assistive robotics](concepts/robotics/assistive-robotics.md) (new entry; toe pressure added to the table of command signals) and index. Its source count was recounted by grep, so it rises by more than three.
+- Kieliba et al. is an author manuscript without an open licence. **Local-only**, listed in `.gitignore`.
+- Recorded against the headline: users did worse than bare-handed controls on most tasks; the brain change was not significant in the direct group comparison (p = 0.16); neither study reports results for people with a hand impairment.
+- Not read: figures, films, supplementary materials. Later papers from the lab are known by abstract only; three studies are linked on the entity page. No pages for Clode, Makin or the Plasticity Lab.

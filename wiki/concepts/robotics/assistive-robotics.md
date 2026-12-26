@@ -3,7 +3,7 @@ title: Assistive Robotics
 type: concept
 created: 2026-05-09
 updated: 2026-12-25
-sources: 78
+sources: 86
 tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot, accessibility]
 ---
 
@@ -21,10 +21,11 @@ tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot
 - **[Carbonhand](../../entities/carbonhand.md)** (Bioservo) — a commercial tendon-driven soft glove, up to 20 N per finger on three fingers, about 700 g with a waist-worn unit. Like the tenoexo it keeps motors off the hand; unlike the tenoexo, which also drives the fingers open, it assists closing only. A six-week home trial in 63 people found a 1.9 kg gain in bare-hand grip and reported nothing measured with the glove on ([Kottink et al.](../../sources/kottink-carbonhand-home-use-therapy-effect.md)).
 - **[MyoPro](../../entities/myopro.md)** (Myomo) — a commercial rigid arm brace driven by the wearer's own muscle signals: powered elbow (about 7 N·m) and a three-finger grasp (about 11 N pinch), 1.4 to 1.8 kg on the arm, around $33k to $66k under Medicare's 2024 fee schedule. Where Carbonhand strengthens a grip the wearer can form, MyoPro moves an arm that barely moves. A maker-funded home study in 18 stroke survivors found tasks were completed far more often with it on ([Chang et al.](../../sources/chang-myopro-3-month-home-use.md)); a ten-person randomised pilot in spinal cord injury did not separate it from conventional therapy on the trained arm ([Androwis et al.](../../sources/androwis-myopro-sci-pilot-rct.md)). Specifications are from the [maker's pages](../../sources/myomo-myopro-product-pages.md). An earlier elbow-only brace added nothing to task practice in a 31-person stroke trial ([Page et al.](../../sources/page-myoelectric-bracing-stroke-rct.md)).
 - **With-device evidence for powered gloves is thin and mixed.** The Harvard fabric glove raised a hand-function score from 54% to 87% in nine people with spinal cord injury, with a 5 kg control box and a researcher pressing the buttons ([Cappello et al.](../../sources/cappello-fabric-soft-robotic-glove-sci.md)). An earlier glove built on Bioservo's technology made every daily task slower in 28 older adults ([Radder et al.](../../sources/radder-ironhand-feasibility-assistive-function.md)). Carbonhand's own manual gives about 8 hours of battery and warns that one carrying strap contains magnets ([Bioservo](../../sources/bioservo-carbonhand-manual-and-product-page.md)).
+- **[Third Thumb](../../entities/third-thumb.md)** (Dani Clode Design) — an extra robotic thumb, not a glove: it adds a digit to a healthy hand and does not strengthen a weak one. 99.3% of 596 members of the public could wear and operate it at first try ([Clode et al. 2024](../../sources/clode-third-thumb-initial-usability.md)), but after five days of training users still did worse on most tasks than people using their own five fingers ([Kieliba et al. 2021](../../sources/kieliba-third-thumb-neural-body-representation.md)). Neither study reports results for people with a hand impairment.
 
 #### How a worn hand robot knows what its wearer wants
 
-A powered glove or brace needs a command at the moment of grasp. The wiki's sources show four ways:
+A powered glove or brace needs a command at the moment of grasp. The wiki's sources show five ways:
 
 | Signal | Example | Needs from the wearer |
 |---|---|---|
@@ -32,6 +33,7 @@ A powered glove or brace needs a command at the moment of grasp. The wiki's sour
 | Muscle signals | [MyoPro](../../entities/myopro.md) | a usable signal in the weak arm |
 | Fingertip force | [Carbonhand](../../entities/carbonhand.md) | a grip already started |
 | Contact with the object | sensor glove for the tenoexo ([Hennig et al. 2020](../../sources/hennig-sensor-glove-grasp-intention.md)) | reaching and touching the object |
+| Toe pressure | [Third Thumb](../../entities/third-thumb.md), proportional ([Kieliba et al. 2021](../../sources/kieliba-third-thumb-neural-body-representation.md)) | controlled pressure from both big toes; not walking |
 
 The contact glove detected grasps with a 93.1% true positive and 97.6% true negative rate in **three able-bodied people**. One person with spinal cord injury tried it, and the abstract gives no figures for them. Only the abstract was read. Thin strain sensors on the finger joints are another possible input, shown so far only for hand tracking in one volunteer ([Dejace et al. 2019](../../sources/dejace-gallium-thin-film-motion-sensors.md)). The "needs" column is the wiki's reading.
 
@@ -132,7 +134,7 @@ Dated, scoreable predictions through 2030 (homes with an assistive mobile manipu
 
 ## Mentioned in
 
-> [!note] Curated list — **78** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **86** source pages link here; the ones below are those that shaped this page.
 
 - [FEAST (Jenamani et al. 2025)](../../sources/feast-mealtime-assistance-paper.md) — feeding, drinking and mouth wiping in two homes, adjusted by plain-language requests.
 - [Hello Robot NIA Phase IIB grant](../../sources/hello-robot-nia-phase-iib-grant.md) — a federally funded three-year study of a mobile manipulator for cognitive, not mobility, impairment.
@@ -140,6 +142,7 @@ Dated, scoreable predictions through 2030 (homes with an assistive mobile manipu
 - [ITU AI for Good — assistive robots](../../sources/itu-aiforgood-assistive-robots.md)
 - [RELab tenoexo](../../sources/relab-ethz-tenoexo.md)
 - [Sensor glove for grasp intention (Hennig et al. 2020)](../../sources/hennig-sensor-glove-grasp-intention.md) — contact with the object as the command for the tenoexo; abstract only
+- [Third Thumb first-use study (Clode et al. 2024)](../../sources/clode-third-thumb-initial-usability.md) and [training study (Kieliba et al. 2021)](../../sources/kieliba-third-thumb-neural-body-representation.md) — toe pressure as a command; an added digit instead of an assisted one
 - [Virginia Tech Assistive Robotics Lab](../../sources/virginia-tech-assistive-robotics-lab.md)
 - [Stanford HAI — AI Index Report 2026](../../sources/stanford-hai-ai-index-2026.md)
 - [HCR Lab Publications](../../sources/hcrlab-publications.md)
