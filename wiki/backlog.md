@@ -12,7 +12,9 @@ Deferred maintenance items and knowledge gaps surfaced during lint passes but no
 
 ## [2026-12-25] From the FLASK / kinodynamic planning ingest
 - [ ] **FLASK code**: due with an OMPL release per the [project page](https://kavrakilab.org/flask/). When out, check the default arm limits and whether it builds for Arm.
-- [ ] **VAMP (Thomason, Kingston & Kavraki 2024) and cuRobo** are cited across the wiki with no primary ingested.
+- [x] ~~VAMP and cuRobo cited with no primary ingested.~~ Both ingested 2026-12-25.
+- [ ] **cuRobo version 2**: the ingested report covers version 1 (2023). Look for a primary on what changed, including starting from motion and GPU memory.
+- [ ] **Same-problem comparison** of VAMP plus retiming, FLASK and cuRobo: none found in the ingested sources.
 
 ## [2026-12-22] From the Jetson Agent Skills ingest
 - [ ] **Primary leads named by the [Jetson Agent Skills tutorial](sources/jetson-ai-lab-jetson-agent-skills.md)**, not ingested: `NVIDIA-AI-IOT/jetson-bsp-skills` (13 host-side BSP skills, no wiki page); a re-capture of `NVIDIA-AI-IOT/jetson-device-skills` (the [source page](sources/jetson-device-skills-github.md) dates from 2026-07 and lists 8 skills, the tutorial 14); the `nvidia/skills` catalog and the `skills` npm installer; the Jetson AI Lab "Reachy Mini assistant" tutorial (`/tutorials/reachy-mini-jetson-assistant/`).

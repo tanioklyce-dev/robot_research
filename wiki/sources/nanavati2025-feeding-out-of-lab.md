@@ -46,5 +46,6 @@ End-to-end open-source robot-assisted feeding system designed for out-of-lab use
 - Long-term outcome: Does the system continue being used after the study period?
 
 ## Cited by
+- [FEAST (Jenamani et al. 2025)](feast-mealtime-assistance-paper.md) — a later in-home feeding system that compares against this one
 - [Aging in place](../concepts/robotics/aging-in-place.md)
 - [Amal Nanavati](../entities/amal-nanavati.md)

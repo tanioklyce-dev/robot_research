@@ -2,7 +2,7 @@
 title: Can RoboTwin 2.0 generate data for a 5-DoF arm? — experiment plan
 type: synthesis
 created: 2026-08-13
-updated: 2026-08-23
+updated: 2026-12-25
 tags: [robotwin, so-arm101, xlerobot, sourccey, 5-dof, kinematic-deficiency, curobo, sapien, data-generation, experiment-plan, projects]
 ---
 
@@ -177,7 +177,7 @@ Every branch is worth reporting. That is the mark of a well-posed experiment, an
 ## 5. Risks
 
 - **Calibration is under-documented.** `delta_matrix` / `global_trans_matrix` are RoboTwin-specific and the doc is terse. Mitigation: 76 open issues and an active community; ask early rather than reverse-engineering.
-- **CuRobo IK on a deficient arm may fail opaquely.** CuRobo solves IK as optimization — at 5 DoF against a 6-DoF pose target it will return a best-effort solution with residual orientation error rather than a clean "infeasible." **Log the residual explicitly**; otherwise near-misses get silently counted as planning failures and the interesting signal is lost.
+- **CuRobo IK on a deficient arm may fail opaquely.** CuRobo solves IK as optimization — at 5 DoF against a 6-DoF pose target it settles on a best-effort pose with residual orientation error, then judges success against a tolerance ([technical report](../../sources/curobo-technical-report.md): 5 mm and 5% orientation in its benchmark). **Log the residual explicitly**; otherwise near-misses get silently counted as planning failures and the interesting signal is lost.
 - **Scene scale.** RoboTwin's tabletops are sized for bigger arms; if the reachable-subset shrinks below ~15 tasks the comparison gets thin. Check reachability across all 50 tasks *before* committing to generation runs.
 - **A/H-series GPU stalls** — a documented issue. Prefer RTX-class hardware.
 - **Scope creep toward policy training.** This experiment ends at *data generation success*. Training a policy on the generated data and evaluating it is a **separate, larger** project; keeping them apart is what makes this one a week rather than a quarter.

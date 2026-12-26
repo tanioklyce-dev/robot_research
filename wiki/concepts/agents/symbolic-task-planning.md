@@ -2,8 +2,8 @@
 title: Symbolic task planning (PDDL and generalized planning)
 type: concept
 created: 2026-08-04
-updated: 2026-11-07
-sources: 9
+updated: 2026-12-25
+sources: 10
 tags: [pddl, symbolic-planning, generalized-planning, classical-ai, action-representation, llm-planning, program-synthesis]
 ---
 
@@ -68,5 +68,6 @@ It is a good catalogue of the gap between what a language instruction asks for a
 - [Chain-of-thought](../learning/chain-of-thought.md) — CoT summarization, with a measured non-uniform effect
 
 ## Mentioned in
+- [FEAST (Jenamani et al. 2025)](../../sources/feast-mealtime-assistance-paper.md) — PDDL and Fast Downward order the mealtime skills; the language model edits settings instead.
 - [Generalized Planning in PDDL Domains with Pretrained LLMs](../../sources/generalized-planning-pddl-llm-paper.md)
 - [allenai/ToyBlocks](../../sources/allenai-toyblocks-github.md) — PDDL as the whole task language for datagen and evaluation; its own audit of missing region, multi-support and disjunctive predicates.

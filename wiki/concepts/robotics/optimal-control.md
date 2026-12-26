@@ -3,7 +3,7 @@ title: Optimal control
 type: concept
 created: 2026-05-14
 updated: 2026-12-25
-sources: 38
+sources: 39
 tags: [optimal-control, mpc, lqr, pontryagin, hamilton-jacobi-bellman, dynamic-programming, brachystochrone, calculus-of-variations, control-theory, rl-bridge]
 ---
 
@@ -189,9 +189,10 @@ The "RL = adaptive optimal control" bridge is not a retrospective reading: [Kobe
 ## Mentioned in
 
 
-> [!note] Curated list — 38 source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — 39 source pages link here; the ones below are those that shaped this page.
 
 Sources with explicit OC vocabulary and a back-link to this hub:
+- [cuRobo technical report (2023)](../../sources/curobo-technical-report.md) — parallel trajectory optimization with constraints as penalties.
 - [FLASK](../../sources/flask-kinodynamic-planning-paper.md) — a linear-quadratic minimum-time problem solved in closed form as the connection step of a sampling-based planner; possible because differentially flat systems become linear after a change of variables.
 - [Sussmann & Willems 1997 — 300 Years of Optimal Control](../../sources/sussmann-willems-1997-300-years-optimal-control.md) (historical anchor)
 - [DS4DS 7.01 — Optimal Control, Introduction (Peitz & Wallscheid)](../../sources/ds4ds-7-01-optimal-control-intro.md) (modern-pedagogy companion)

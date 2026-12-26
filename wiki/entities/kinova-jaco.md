@@ -3,8 +3,8 @@ title: Kinova Jaco (assistive robotic arm)
 type: entity
 subtype: robot
 created: 2026-07-09
-updated: 2026-07-09
-sources: 5
+updated: 2026-12-25
+sources: 6
 tags: [jaco, kinova, assistive-robotics, wheelchair, robotic-arm, medical-device]
 ---
 
@@ -25,7 +25,7 @@ Sold as a reimbursable medical device in markets with insurance codes (Germany, 
 
 ## In research
 
-The Jaco lineage (Gen2 research edition, then Gen3) is standard academic assistive-manipulation hardware. In this wiki: [Nanavati et al. 2025](../sources/nanavati2025-feeding-out-of-lab.md) built their in-home **robot-assisted feeding** system on a Jaco Gen2 6-DOF with a custom force-torque-sensing fork (~$50k) — the only non-[Stretch](stretch.md) platform among the wiki's in-home deployment studies ([long-term in-home deployments](../syntheses/assistive/long-term-in-home-robot-deployments.md)), chosen because a single arm at face height fits feeding better than a mobile manipulator. Its three user-switchable operating modes are a case study in [levels of autonomy in assistive robotics](../syntheses/assistive/levels-of-autonomy-in-assistive-robotics.md).
+The Jaco lineage (Gen2 research edition, then Gen3) is standard academic assistive-manipulation hardware. In this wiki: [Nanavati et al. 2025](../sources/nanavati2025-feeding-out-of-lab.md) built their in-home **robot-assisted feeding** system on a Jaco Gen2 6-DOF with a custom force-torque-sensing fork (~$50k) — one of two non-[Stretch](stretch.md) platforms among the wiki's in-home assistive studies, both Kinova feeding arms ([long-term in-home deployments](../syntheses/assistive/long-term-in-home-robot-deployments.md)), chosen because a single arm at face height fits feeding better than a mobile manipulator. Its three user-switchable operating modes are a case study in [levels of autonomy in assistive robotics](../syntheses/assistive/levels-of-autonomy-in-assistive-robotics.md).
 
 ## Position in the platform landscape
 
@@ -36,6 +36,7 @@ The arm-only counterpoint to [Stretch](stretch.md): no mobility, so no fetch tas
 
 ## Mentioned in
 
+- [cuRobo technical report (2023)](../sources/curobo-technical-report.md) — a Jaco used as one of the deployment examples.
 - [Kinova Jaco product page + user guide](../sources/kinova-jaco-assistive-arm.md)
 - [Nanavati et al. 2025 — feeding out of the lab](../sources/nanavati2025-feeding-out-of-lab.md)
 - [Interface-aware arm teleoperation (IJRR 2025)](../sources/interface-aware-arm-teleoperation-sci-paper.md) — a 7-DoF Jaco driven by sip/puff by people with spinal cord injuries; the interface, not the arm, is the bottleneck

@@ -2,8 +2,8 @@
 title: End-User Robot Programming
 type: concept
 created: 2026-05-09
-updated: 2026-10-07
-sources: 14
+updated: 2026-12-25
+sources: 15
 tags: [eup, robot-programming, hri, accessibility, customization]
 ---
 
@@ -55,6 +55,7 @@ The authoring cost is trivially low — it is an `if/else` — and the measured 
 
 ## Mentioned in
 
+- [FEAST (Jenamani et al. 2025)](../../sources/feast-mealtime-assistance-paper.md) — users reshape a feeding robot by asking, and add their own gestures from a few examples.
 - [Flourish Robots — product site](../../sources/flourish-robots-website.md): a drag-and-drop task graph plus 30 minutes of phone-teleop demonstration, sold to consumers.
 - [Human-in-the-loop transfer learning in collision avoidance](../../sources/hitl-transfer-learning-collision-avoidance.md) — a hand-written rule as the prior, and where it stops paying.
 - [HCR Lab Publications](../../sources/hcrlab-publications.md)

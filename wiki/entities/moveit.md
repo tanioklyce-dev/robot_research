@@ -3,8 +3,8 @@ title: MoveIt
 type: entity
 subtype: software-framework
 created: 2026-05-28
-updated: 2026-05-28
-sources: 4
+updated: 2026-12-25
+sources: 5
 tags: [moveit, moveit2, ros2, motion-planning, kinematics, ompl, picknik, manipulation, lerobot-ros]
 ---
 
@@ -33,6 +33,7 @@ tags: [moveit, moveit2, ros2, motion-planning, kinematics, ompl, picknik, manipu
 
 ## Mentioned in
 
+- [VAMP (Thomason et al. 2024)](../sources/vamp-motions-in-microseconds-paper.md) — MoveIt/OMPL as a baseline: Panda median 16.6 ms against 0.04 ms.
 - [lerobot-ros GitHub](../sources/lerobot-ros-github.md) — MoveIt 2 + MoveIt Servo are required for Cartesian end-effector control mode.
 - [so101_ros2 readthedocs](../sources/so101-ros2-readthedocs.md) — used in the SO-101 controller stack.
 - [Elephant Robotics myBuddy 280](../sources/elephant-robotics-mybuddy-280.md) — ROS 1 + MoveIt as the canonical motion-planning stack.

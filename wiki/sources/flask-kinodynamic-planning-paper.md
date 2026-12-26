@@ -81,7 +81,8 @@ For iDb-A* and SST*, which keep improving a solution, the time is to the *first*
 ## Entities mentioned
 
 - [Lydia Kavraki](../entities/lydia-kavraki.md) — senior author.
-- Thai Duong, Clayton Ramsey, Zachary Kingston, Wil Thomason; VAMP, OMPL, cuRobo, Kino-PAX — no entity pages.
+- [VAMP](../entities/vamp.md), [cuRobo](../entities/curobo.md).
+- Thai Duong, Clayton Ramsey, Zachary Kingston, Wil Thomason; OMPL, Kino-PAX — no entity pages.
 
 ## Concepts touched
 
@@ -98,4 +99,4 @@ For iDb-A* and SST*, which keep improving a solution, the time is to the *first*
 
 - What limits were enforced on the arms, and how does planning time change when torque limits bind?
 - How does it compare with cuRobo on the same problems, counting total time to an executable trajectory?
-- Does it run at useful rates on an Arm edge board? The paper tests only a desktop x86 CPU.
+- Does it run at useful rates on an Arm edge board? The paper tests only a desktop x86 CPU. Its geometric predecessor does run on one ([VAMP](vamp-motions-in-microseconds-paper.md): 0.29 ms median on an Orange Pi 5B).

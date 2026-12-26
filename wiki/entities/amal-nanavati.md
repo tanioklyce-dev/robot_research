@@ -3,8 +3,8 @@ title: Amal Nanavati
 type: entity
 subtype: person
 created: 2026-05-09
-updated: 2026-05-16
-sources: 5
+updated: 2026-12-25
+sources: 6
 tags: [amal-nanavati, assistive-robotics, hcrlab, uw, par, feeding-robot, systematic-review]
 ---
 
@@ -27,6 +27,7 @@ Reflected on cross-institutional approaches to including PwD in PAR research des
 - [Assistive robotics](../concepts/robotics/assistive-robotics.md)
 
 ## Mentioned in
+- [FEAST (Jenamani et al. 2025)](../sources/feast-mealtime-assistance-paper.md) — compares against the Nanavati et al. feeding system.
 - [Lessons Learned — Robot-assisted Feeding System for Out-of-lab Use](../sources/nanavati2025-feeding-out-of-lab.md)
 - [Physically Assistive Robots — Systematic Review](../sources/nanavati2024-physically-assistive-robots-review.md)
 - [Multiple Ways of Working with Users](../sources/nanavati2024-multiple-ways-par.md)

@@ -3,7 +3,7 @@ title: Motion planning (classical)
 type: concept
 created: 2026-07-04
 updated: 2026-12-25
-sources: 18
+sources: 22
 tags: [motion-planning, sampling-based, rrt, prm, trajectory-optimization, search, ompl, explicit-model, graphs-of-convex-sets, convex-optimization]
 ---
 
@@ -47,6 +47,28 @@ Planning with dynamics directly was slow because joining two states means solvin
 
 Limits: flat systems only, no contact, and collision checks at sampled points, so thin obstacles can be missed. The paper does not state the actuator limits used on the arms, and does not compare with cuRobo or GCS. The authors' [Science Robotics Viewpoint](../../sources/kinodynamic-planning-viewpoint-science-robotics.md) adds that the method does not yet handle manifold constraints (a cup kept upright, two arms on one object), that completeness and optimality still need rigorous analysis, and that a broad comparison with other planners is missing. Its GPU, roadmap, edge-device and learned-dynamics directions are proposals, not results.
 
+## Fast planners compared
+
+| Planner | Hardware | Output | Panda time | World model |
+|---|---|---|---|---|
+| [VAMP](../../entities/vamp.md) | one CPU core | untimed path | mean 0.10 ms, plus 0.12 ms to simplify | known shapes |
+| VAMP on an Orange Pi 5B | Arm board, up to 7 W | untimed path | mean 0.70 ms, plus 1.03 ms to simplify | known shapes |
+| [VAMP with CAPT](../../sources/capt-collision-affording-point-trees-paper.md) | one CPU core | untimed path | mean 7.4 ms from point cloud to path | depth camera |
+| [FLASK](../../sources/flask-kinodynamic-planning-paper.md) | CPU | timed trajectory | mean 3.49 ms, median 0.24 ms | known shapes |
+| [cuRobo](../../entities/curobo.md) | RTX 4090 | timed, low-jerk trajectory | mean 50 ms | boxes in the benchmark; meshes or depth supported |
+| cuRobo on a Jetson AGX Orin | 60 W | timed, low-jerk trajectory | mean 220 ms | as above |
+
+> [!warning] Not a ranking
+> The rows come from separate papers, with different problem sets, outputs and success rules. No ingested source runs VAMP, FLASK and cuRobo on the same problems.
+
+What the table does show is that search time is no longer the obstacle for a single arm. With a depth camera, thinning the cloud and building the tree take about 7 ms and planning 0.2 ms. The open problems are elsewhere: space the camera cannot see (CAPT treats it as free, cuRobo assumes it is known), contact, and task constraints.
+
+## Planning under task constraints
+
+Carrying a full cup, opening a drawer or lifting a tray with two arms confines the robot to a thin surface in its configuration space. Random samples miss that surface and straight lines leave it. The [Kingston, Moll & Kavraki survey](../../sources/kingston-2018-constrained-motion-planning.md) names five remedies: loosen the constraint, project samples back onto the surface, step along its tangent, build a map of flat patches, or change coordinates so every point is valid. In 2018 there was no consensus on which suits what.
+
+The fast planners above largely leave this out. VAMP and CAPT do not treat it, FLASK's authors list it as future work, and cuRobo reports a preliminary trial with a cost term.
+
 ## Relation to the learned stack
 
 - The wiki's learned-policy line ([Diffusion Policy](../../entities/diffusion-policy.md), [VLA models](../learning/vla-models.md)) *replaces* explicit planning with implicit models — strongest exactly where explicit models fail (contact-rich manipulation, clutter), weakest on guarantees and out-of-distribution setups ([Bekris et al. 2024](../../sources/state-of-robot-motion-generation-2024.md) §4).
@@ -58,6 +80,9 @@ Limits: flat systems only, no contact, and collision checks at sampled points, s
 - [The State of Robot Motion Generation (Bekris et al. 2024)](../../sources/state-of-robot-motion-generation-2024.md) — the organizing survey for this page.
 - [Motion Planning around Obstacles with Convex Optimization (Marcucci, Petersen, von Wrangel & Tedrake 2022 / Science Robotics 2023)](../../sources/gcs-motion-planning-paper.md) — the optimization-based family's strongest result and the page's first primary *method* source.
 - [FLASK (Duong et al. 2026)](../../sources/flask-kinodynamic-planning-paper.md) — kinodynamic sampling-based planning via differential flatness and SIMD; primary source.
+- [VAMP](../../sources/vamp-motions-in-microseconds-paper.md) and [CAPT](../../sources/capt-collision-affording-point-trees-paper.md) — vectorized planning on a CPU, from known shapes and from point clouds.
+- [cuRobo technical report](../../sources/curobo-technical-report.md) — GPU trajectory optimization.
+- [Kingston, Moll & Kavraki 2018](../../sources/kingston-2018-constrained-motion-planning.md) — survey of planning under constraints.
 - [Kavraki](../../entities/lydia-kavraki.md) et al. 1996 (PRM), LaValle 1998 (RRT), Karaman & Frazzoli 2011 (PRM*/RRT*) — foundational papers, not in `raw/`.
 - [MoveIt](../../entities/moveit.md) — the ROS-ecosystem motion-planning framework (OMPL-backed) the wiki already tracks on the platform side.
 
@@ -72,6 +97,10 @@ Limits: flat systems only, no contact, and collision checks at sampled points, s
 
 ## Mentioned in
 
+- [VAMP (Thomason et al. 2024)](../../sources/vamp-motions-in-microseconds-paper.md) — vectorized planning on one CPU core; Arm-board timings.
+- [CAPT (Ramsey et al. 2024)](../../sources/capt-collision-affording-point-trees-paper.md) — the same planner fed by a depth camera; unseen space is treated as free.
+- [cuRobo technical report (2023)](../../sources/curobo-technical-report.md) — GPU trajectory optimization; about 85% success on a single attempt.
+- [Kingston, Moll & Kavraki 2018](../../sources/kingston-2018-constrained-motion-planning.md) — the five families of constrained planning.
 - [The State of Robot Motion Generation (Bekris et al. 2024)](../../sources/state-of-robot-motion-generation-2024.md)
 - [Motion Planning around Obstacles with Convex Optimization (GCS)](../../sources/gcs-motion-planning-paper.md) — the family-3 primary source; PRM comparison, maze binary-count argument, 14-DoF dual-arm scaling.
 - [Planning with Graphs of Convex Sets (in the age of foundation models)](../../sources/tedrake-gcs-foundation-models-talk.md) — GCS displacing PRM in production; automatic region generation; the roadmap-as-design-complaint framing.

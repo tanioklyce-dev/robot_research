@@ -3,8 +3,8 @@ title: Isaac ROS NVBlox (nvblox)
 type: entity
 subtype: software-framework
 created: 2026-06-13
-updated: 2026-11-10
-sources: 5
+updated: 2026-12-25
+sources: 6
 tags: [nvblox, isaac-ros, nvidia, 3d-mapping, perception, gpu, robotics, navigation]
 ---
 
@@ -39,5 +39,6 @@ Seeed packages nvblox as a one-command [`jetson-examples`](../sources/seeed-jets
 
 ## Mentioned in
 
+- [cuRobo technical report (2023)](../sources/curobo-technical-report.md) — supplies the distance field when obstacles come from a depth camera.
 - [Seeed jetson-examples — nvblox recipe (README)](../sources/seeed-jetson-examples-nvblox.md)
 - [R²D²: 3D perception and mapping](../sources/nvidia-r2d2-3d-perception-mapping-blog.md) — nvblox_torch and deep feature fusion.

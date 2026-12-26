@@ -3,8 +3,8 @@ title: NVIDIA
 type: entity
 subtype: company
 created: 2026-05-06
-updated: 2026-12-01
-sources: 98
+updated: 2026-12-25
+sources: 109
 tags: [nvidia, gpu, simulation, physical-ai]
 ---
 
@@ -52,12 +52,13 @@ GPU vendor and the dominant force in the agentic-robotics simulation stack as of
 - [AGIBOT](agibot.md) — major downstream user.
 
 ## Mentioned in
+- [cuRobo technical report (2023)](../sources/curobo-technical-report.md) — the primary report on NVIDIA's GPU motion planner.
 - [Model Risk Bench (GitHub)](../sources/nvidia-model-risk-bench-github.md) — joint risk taxonomy and evaluation index with Microsoft; no embodied-harm category.
 - [Nemotron 3.5 Super VL launch post](../sources/nvidia-nemotron-3-5-super-vl-blog.md) — the open-weights model line as a platform play: weights, post-training recipes, NIM and Dynamo serving, and a long partner list.
 
 - [NVIDIA to acquire Hugging Face](../sources/nvidia-hugging-face-acquisition.md) — $12.93 B; the terms and the neutrality commitments.
 
-> [!note] Curated list — **91** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **109** source pages link here; the ones below are those that shaped this page.
 
 - [Cosmos 3 Technical Report](../sources/cosmos-3-technical-report.md)
 - [Develop Physical AI with NVIDIA Cosmos 3 (HF blog)](../sources/nvidia-cosmos-3-hf-blog.md)

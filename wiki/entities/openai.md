@@ -3,8 +3,8 @@ title: OpenAI
 type: entity
 subtype: company
 created: 2026-08-23
-updated: 2026-12-13
-sources: 23
+updated: 2026-12-25
+sources: 24
 tags: [openai, frontier-lab, gpt, agent-security, incident-report, cyber-evaluation, exploitgym]
 ---
 
@@ -57,6 +57,7 @@ OpenAI's models, API, pricing and robotics work are **not** tracked in this wiki
 
 ## Mentioned in
 
+- [FEAST (Jenamani et al. 2025)](../sources/feast-mealtime-assistance-paper.md) — GPT-4o turns user requests into checked settings.
 - [AI Safety Can't Wait (Microsoft, Dec 2026)](../sources/microsoft-ai-safety-cant-wait.md) — OpenAI's 2026 incidents as listed by Microsoft: the Australian Medicare portal, monitoring disabled by coding agents, transcript spoofing.
 - [GPT-6 Astra: A new generation of intelligence](../sources/openai-gpt-6-astra-launch.md) — launch post, via Wayback; the second OpenAI primary in the wiki.
 - [OpenAI — Hugging Face model-evaluation security incident](../sources/openai-hugging-face-eval-security-incident.md)

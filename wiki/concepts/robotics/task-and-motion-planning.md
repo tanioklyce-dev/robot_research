@@ -3,7 +3,7 @@ title: Task and motion planning (TAMP)
 type: concept
 created: 2026-07-04
 updated: 2026-12-25
-sources: 13
+sources: 14
 tags: [tamp, task-planning, long-horizon, plan-skeletons, explicit-model, hybrid-planning]
 ---
 
@@ -60,6 +60,7 @@ An [R²D² digest](../../sources/nvidia-r2d2-perception-guided-tamp-blog.md) col
 
 ## Mentioned in
 
+- [Kingston, Moll & Kavraki 2018](../../sources/kingston-2018-constrained-motion-planning.md) — changing constraints mid-task framed as a discrete choice above geometric planning; no general solution in 2018.
 - [Science Robotics Viewpoint (Duong & Kavraki 2026)](../../sources/kinodynamic-planning-viewpoint-science-robotics.md) — argues that millisecond planning with dynamics could give the task level quick feasibility checks, and let deadlines and multi-robot timing be enforced in the motion plan. A proposal, not a result.
 - [The State of Robot Motion Generation (Bekris et al. 2024)](../../sources/state-of-robot-motion-generation-2024.md)
 - [Planning with Graphs of Convex Sets (in the age of foundation models)](../../sources/tedrake-gcs-foundation-models-talk.md) — the permutohedron instance and the network-flow heuristic.

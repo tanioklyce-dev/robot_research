@@ -3,8 +3,8 @@ title: NVIDIA Jetson AGX Orin
 type: entity
 subtype: hardware
 created: 2026-08-29
-updated: 2026-12-22
-sources: 14
+updated: 2026-12-25
+sources: 15
 tags: [jetson, jetson-agx-orin, nvidia, edge-ai, onboard-compute, ampere, dla, pva, nvpmodel, super-mode, robotics, vla]
 ---
 
@@ -132,6 +132,7 @@ JetPack 7.2 (Jetson Linux r39.2, 2026-06-02) extended JetPack 7 to the whole Ori
 
 ## Mentioned in
 
+- [cuRobo technical report (2023)](../sources/curobo-technical-report.md) — motion planning averages 0.22 s at 60 W and 0.48 s at 15 W.
 - [Jetson AI Lab models catalogue (2026-12-22)](../sources/jetson-ai-lab-models-catalogue.md) — 46 of 58 models ticked for AGX Orin 64GB; vendor tok/s; serve images.
 - [Robots take on the heavy lifting (NVIDIA blog, GTC D.C. 2026)](../sources/nvidia-blog-robots-heavy-lifting-gtc-dc-2026.md) — Rovex hospital-stretcher robots run on AGX Orin (NVIDIA's claim).
 

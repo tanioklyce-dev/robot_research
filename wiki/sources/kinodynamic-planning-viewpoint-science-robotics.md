@@ -63,5 +63,5 @@ A six-page **Viewpoint**: an argument and a research agenda, with no new experim
 
 ## Open questions
 
-- Can the closed-form connection survive a manifold constraint, or does projection onto the manifold break it?
+- Can the closed-form connection survive a manifold constraint, or does projection onto the manifold break it? The [2018 survey](kingston-2018-constrained-motion-planning.md) sets out the options.
 - How does flatness-based planning compare with cuRobo and [GCS](../concepts/robotics/graphs-of-convex-sets.md) on shared problems? The authors call for such a study.

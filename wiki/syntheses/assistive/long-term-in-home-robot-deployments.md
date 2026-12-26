@@ -2,7 +2,7 @@
 title: Long-term in-home robot deployments — what we know
 type: synthesis
 created: 2026-05-09
-updated: 2026-09-12
+updated: 2026-12-25
 tags: [in-home, deployment, longitudinal, henry-evans, stretch, hcrlab, rum, ok-robot, hello-robot, assistive-robotics]
 ---
 
@@ -20,6 +20,7 @@ What does the wiki actually know about deploying mobile manipulators in real hom
 | **Years (longitudinal)** | [HCR Lab + Hello Robot Henry Evans deployments](../../sources/maya-cakmak-research.md) | [Stretch](../../entities/stretch.md) | 1 | Summers 2021, 2022, 2023 — ~4 weeks each, 3 years recurring | Self-feeding, face wiping, scratching, lotion, percussion vest, printer, card games with granddaughter, handing a rose to wife Jane. EUP tool prototyped specifically for Henry in summer 2022. | Restored agency; reduced caregiver burden; expanding task set each year. Continuing under NIH grant. |
 | **Years (longitudinal, commercial)** | [TechCrunch — Hello Robot in homes](../../sources/techcrunch-hello-robot-homes-2026.md) | [Stretch](../../entities/stretch.md) | 1 (Keith Platt, quadriplegic, board member) | 2024 → 2026, ongoing | Self-serve protein shake, reading glasses, teeth brushing; voice iPhone app; nav autonomous, manipulation teleoperated | Shake task ~2 h unassisted at first → *"within a few minutes"* with practice; no failure data |
 | **Days (in-home)** | [Nanavati et al. 2025](../../sources/nanavati2025-feeding-out-of-lab.md) | [Kinova JACO](../../entities/kinova-jaco.md) 6-DOF + custom F/T fork (~$50k) | 1 | 5 days, 10 meals | Self-feeding in real home contexts — multiple meals, multiple environments within the home. | CR2 fed himself across diverse contexts; HRI 2025 Best Systems Paper Finalist. Earliest in-home deployment of an open-source feeding system. |
+| **Days (in-home)** | [FEAST — Jenamani et al. 2025](../../sources/feast-mealtime-assistance-paper.md) | [Kinova](../../entities/kinova.md) Gen3 7-DoF + motorized fork | 2 (both co-authors) | 5 days, 6 meals | Feeding, drinking, mouth wiping; settings changed by plain-language request | 89% bite pickup, 93% transfer; 18 researcher interventions. RSS 2025 Best Paper. |
 | **Day** | [IEEE Spectrum — Stretch assistive](../../sources/ieee-spectrum-stretch-assistive.md) (2023) | [Stretch](../../entities/stretch.md) | 1 (Henry Evans) | Snapshot reporting | Scratching, blanket moves, retrieving items, transporting laundry, cards, meals, delivering flowers. | Public narrative documentation of the assistive use case; predates the HCR Lab summer-deployment papers. |
 | **Hours per home (broad)** | [Robot Utility Models Paper (Etukuru et al. 2024)](../../sources/robot-utility-models-paper.md) | [Stretch](../../entities/stretch.md) | 25 evaluation homes (5 per task × 5 tasks) | Hours each (10 trials/env, 1.31 avg retries) | Door opening, drawer opening, reorientation, tissue pickup, bag pickup. | 90% average success (74.4% raw + 15.6% mLLM-retry). Cross-embodiment to xArm 7: −10pt drop. |
 | **Hours per home (broad)** | [OK-Robot project page](../../sources/ok-robot-project-page.md) | [Stretch](../../entities/stretch.md) | 10 NYC homes | Hours per home; 171 pick-and-drop tasks total | Open-vocabulary pick-and-drop. | 58.5% overall; 82% in uncluttered homes. Top failure: semantic memory retrieval, manipulation poses, hardware. |
@@ -54,7 +55,7 @@ The 90% RUM number is the wiki's high-water mark for **broad real-home deploymen
 RUM's "diversity > quantity" finding (25 demos × 40 environments beats 200 × 5; [RUM paper §ablations](../../sources/robot-utility-models-paper.md)) is the strongest evidence for breadth. But the HCR Lab summers and the Nanavati 2025 in-home study are where you see what *broad-trained policies still don't handle*: a particular kitchen layout, a particular caregiver routine, a particular user's preferred object positions, environments with specific lighting and clutter. These are the regimes where personalization (per-user EUP, per-home tuning) starts to matter more than per-task generalization.
 
 ### 5. The deployments cluster around Stretch
-Of the seven deployment-shape rows in the table above, **six use Stretch**. The seventh (Nanavati 2025 feeding) is on Kinova JACO because the form factor — a single arm at face height — fits the feeding task better. The pattern is unambiguous: *if you want to do real-home work in 2024–2026, you use Stretch.* Discussed at length in [Stretch as the de-facto assistive-robotics platform](stretch-as-assistive-platform.md).
+Of the real-robot rows in the table above, **all but two use Stretch**. The exceptions (Nanavati 2025 and FEAST) are feeding systems on Kinova arms, because the form factor — a single arm at face height — fits the feeding task better. The pattern is unambiguous: *if you want to do real-home work in 2024–2026, you use Stretch.* Discussed at length in [Stretch as the de-facto assistive-robotics platform](stretch-as-assistive-platform.md).
 
 ---
 

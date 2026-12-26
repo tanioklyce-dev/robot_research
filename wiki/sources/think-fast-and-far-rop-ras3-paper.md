@@ -72,7 +72,7 @@ On seven simulated problems — 2D/3D navigation with localisation only at landm
 
 - [Stretch](../entities/stretch.md) — Stretch 3 pedestrian-dodging demonstration.
 - [Franka Panda](../entities/franka-panda.md) — the 7-DoF arm in the three manipulation simulations.
-- [Lydia Kavraki](../entities/lydia-kavraki.md); Hanna Kurniawati, Zachary Kingston, Wil Thomason — no entity pages; VAMP and cuRobo — no entity pages.
+- [Lydia Kavraki](../entities/lydia-kavraki.md); Hanna Kurniawati, Zachary Kingston, Wil Thomason — no entity pages. [VAMP](../entities/vamp.md), [cuRobo](../entities/curobo.md).
 
 ## Concepts touched
 

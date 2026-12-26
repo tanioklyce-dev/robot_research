@@ -3,8 +3,8 @@ title: Kinova
 type: entity
 subtype: company
 created: 2026-07-09
-updated: 2026-07-09
-sources: 3
+updated: 2026-12-25
+sources: 4
 tags: [kinova, assistive-robotics, robotic-arm, medical-device, canada, research-hardware]
 ---
 
@@ -19,7 +19,7 @@ tags: [kinova, assistive-robotics, robotic-arm, medical-device, canada, research
 ## Products
 
 - **[Jaco assistive arm](kinova-jaco.md)** — the flagship: wheelchair-mounted, ~US$35k, marketed as a medical device, sold primarily into markets with insurance reimbursement codes (Germany, Netherlands).
-- **Research manipulators** — Jaco Gen2 and the Gen3 line; standard academic hardware for assistive-manipulation research. In the wiki: the [feeding system](../sources/nanavati2025-feeding-out-of-lab.md) deployed in-home by Nanavati et al. runs on a Jaco Gen2 6-DOF (~$50k research configuration).
+- **Research manipulators** — Jaco Gen2 and the Gen3 line; standard academic hardware for assistive-manipulation research. In the wiki: the [feeding system](../sources/nanavati2025-feeding-out-of-lab.md) deployed in-home by Nanavati et al. runs on a Jaco Gen2 6-DOF (~$50k research configuration). Cornell's [FEAST](../sources/feast-mealtime-assistance-paper.md) mealtime robot, tested in two homes, uses a Gen3 7-DoF.
 
 ## Business model note
 
@@ -27,6 +27,7 @@ Kinova's stated strategy is to concentrate on jurisdictions where the arm is **r
 
 ## Mentioned in
 
+- [FEAST (Jenamani et al. 2025)](../sources/feast-mealtime-assistance-paper.md) — Gen3 7-DoF arm in two homes.
 - [Kinova Jaco product page + user guide](../sources/kinova-jaco-assistive-arm.md)
 - [Nanavati et al. 2025 — feeding out of the lab](../sources/nanavati2025-feeding-out-of-lab.md)
 - [Stretch as the de-facto assistive platform](../syntheses/assistive/stretch-as-assistive-platform.md)

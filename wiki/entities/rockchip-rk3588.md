@@ -3,8 +3,8 @@ title: Rockchip RK3588
 type: entity
 subtype: product
 created: 2026-09-13
-updated: 2026-09-13
-sources: 6
+updated: 2026-12-25
+sources: 7
 tags: [rk3588, rockchip, soc, arm, npu, edge-ai, single-board-computer, onboard-compute, memory-bandwidth]
 ---
 
@@ -56,6 +56,7 @@ The NPU is reached through [RKNN-Toolkit2](rknn-toolkit2.md), whose [operator li
 - [Microduck](microduck.md) — a shipped robot on the RK3566, with an end-to-end NPU measurement.
 
 ## Mentioned in
+- [VAMP (Thomason et al. 2024)](../sources/vamp-motions-in-microseconds-paper.md) — arm planning on an Orange Pi 5B: Panda median 0.29 ms. The paper names the board, not the chip.
 - [RK3588 Architecture Deep Dive (Turing Pi)](../sources/turingpi-rk3588-architecture-deep-dive.md)
 - [airockchip/rknn-toolkit2](../sources/rknn-toolkit2-github.md) — supported platform; generation split vs RK3576
 - [RK1828 vs Jetson Orin NX vs Hailo-8 (Geniatech)](../sources/geniatech-rk1828-vs-orin-nx-vs-hailo-8.md) — as proposed host for the RK1828

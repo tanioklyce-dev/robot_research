@@ -2,8 +2,8 @@
 title: Assistive Robotics
 type: concept
 created: 2026-05-09
-updated: 2026-12-13
-sources: 77
+updated: 2026-12-25
+sources: 78
 tags: [assistive-robotics, disability, rehabilitation, exoskeleton, social-robot, accessibility]
 ---
 
@@ -65,7 +65,9 @@ The wiki's assistive coverage argues about autonomy levels and interfaces; [PACS
 
 The result that matters for this page: an unsafeguarded diffusion policy performing that task **violated its safety constraint in 85% of timesteps** while succeeding 63% of the time. With a path-consistent safety filter, success was unchanged (0.63) and violations went to zero. Assistive manipulation near the face is exactly the regime where **task success and safety are separate measurements** — see [safety filters for learned policies](safety-filters.md). (Caveat: the quantitative feeding runs use a printed face with a cut-out mouth; the real human appears only in qualitative tests.)
 
-Compare [Nanavati et al. 2025](../../sources/nanavati2025-feeding-out-of-lab.md), the wiki's out-of-lab feeding study, which reaches the same domain from the user-study side.
+Compare [Nanavati et al. 2025](../../sources/nanavati2025-feeding-out-of-lab.md), an out-of-lab feeding study that reaches the same domain from the user-study side.
+
+[FEAST](../../sources/feast-mealtime-assistance-paper.md) (Cornell, RSS 2025 Best Paper) adds drinking and mouth wiping, and lets users change the robot by asking. A language model may only edit settings within preset limits. Two users, both co-authors, ate six meals at home with 18 researcher interventions. Its mechanical answer to the force problem is a fork holder that breaks away under excess load.
 
 ## Real-world household task performance (2025 data)
 
@@ -130,8 +132,9 @@ Dated, scoreable predictions through 2030 (homes with an assistive mobile manipu
 
 ## Mentioned in
 
-> [!note] Curated list — **77** source pages link here; the ones below are those that shaped this page.
+> [!note] Curated list — **78** source pages link here; the ones below are those that shaped this page.
 
+- [FEAST (Jenamani et al. 2025)](../../sources/feast-mealtime-assistance-paper.md) — feeding, drinking and mouth wiping in two homes, adjusted by plain-language requests.
 - [Hello Robot NIA Phase IIB grant](../../sources/hello-robot-nia-phase-iib-grant.md) — a federally funded three-year study of a mobile manipulator for cognitive, not mobility, impairment.
 - [IEEE Spectrum — Stretch assistive robot](../../sources/ieee-spectrum-stretch-assistive.md)
 - [ITU AI for Good — assistive robots](../../sources/itu-aiforgood-assistive-robots.md)

@@ -2,8 +2,8 @@
 title: Behavior trees
 type: concept
 created: 2026-08-04
-updated: 2026-08-04
-sources: 7
+updated: 2026-12-25
+sources: 8
 tags: [behavior-trees, task-switching, modularity, reactivity, finite-state-machines, subsumption-architecture, action-representation, safety, ros2, nav2, behaviortree-cpp]
 ---
 
@@ -47,7 +47,9 @@ This is **structural** readability, not action readability — a distinction not
 
 The book gives **safety by construction** (guard conditions placed ahead of the actions they protect, Ch. 3.4), a state-space formulation supporting **proofs** about safety, robustness, and efficiency (Ch. 5), and **stochastic BTs** that convert to a discrete-time Markov chain to yield **success probability and expected time to completion** analytically (Ch. 9).
 
-The [guardrails for robot agents](../../syntheses/agents/guardrails-for-robot-agents.md) synthesis found the **execution rail ships empty** in every stack examined. BTs are a 20-year-old, formally analyzed candidate for exactly that layer, with a shipped ROS ecosystem — and no ingested robot stack in this wiki uses one for it. That is a gap worth closing, not a settled tradeoff.
+The [guardrails for robot agents](../../syntheses/agents/guardrails-for-robot-agents.md) synthesis found the **execution rail ships empty** in every stack examined. BTs are a 20-year-old, formally analyzed candidate for exactly that layer, with a shipped ROS ecosystem — and the closest ingested case is FEAST, below.
+
+**A deployed example.** [FEAST](../../sources/feast-mealtime-assistance-paper.md), a feeding robot tested in two homes, uses behavior trees as the boundary for a language model. The model may change exposed settings within preset ranges and add three kinds of step (pause, wait for gesture, retract). Ordinary code checks each edit. It still misapplied a request once, within the permitted range, and the user had to notice: the check limits harm, not misunderstanding.
 
 ## Planning and learning
 
@@ -114,6 +116,7 @@ Computer games (the origin), autonomous vehicles, industrial robotics, the **Ama
 - [AI guardrails](../safety/ai-guardrails.md) — the execution rail BTs could fill
 
 ## Mentioned in
+- [FEAST (Jenamani et al. 2025)](../../sources/feast-mealtime-assistance-paper.md) — a language model edits behavior-tree settings inside checked limits; used in two homes.
 - [Behavior Trees in Robotics and AI: An Introduction](../../sources/behavior-trees-book.md) — the formalism
 - [BehaviorTree.CPP documentation](../../sources/behaviortree-cpp-docs.md) — the engine
 - [Nav2 Behavior Trees documentation](../../sources/nav2-behavior-trees-docs.md) — the production instance

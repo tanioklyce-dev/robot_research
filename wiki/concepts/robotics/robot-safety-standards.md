@@ -2,8 +2,8 @@
 title: Robot safety standards (ISO 13482 and the machinery-safety framework)
 type: concept
 created: 2026-07-08
-updated: 2026-12-22
-sources: 35
+updated: 2026-12-25
+sources: 36
 tags: [iso-13482, iso-10218, ts-15066, iso-iec-tr-5469, iso-iec-ts-22440, iso-pas-8800, iec-62998, safety-standards, certification, ce-marking, service-robots, personal-care-robots, assistive, regulation, functional-safety, nvidia-halos]
 ---
 
@@ -97,6 +97,7 @@ That is the wiki's **first ingested instance of a learned policy held to a machi
 ISO 13482 remains the only game in town for non-industrial robot safety certification, but uptake is a trickle and the 2025 service-robot reframe is its bid for relevance in the delivery/commercial wave. No ingested source yet documents a learned-policy robot achieving certification. Watch items: final publication of the revision; EU Machinery Regulation application (2027-01); any VLA-era certification precedent.
 
 ## Mentioned in
+- [FEAST (Jenamani et al. 2025)](../../sources/feast-mealtime-assistance-paper.md) — a research feeding robot self-assessed against ISO 13482; not a certification.
 - [UL Solutions: first AI safety certification for robot software](../../sources/ul-solutions-ul-3115-lg-robot-ai.md) — UL 3115 applied to robot AI software; machine safety (UL 1740) evaluated separately.
 - [LG UL 3115 certification](../../sources/lg-ul-3115-certification-vla.md) — what LG says was certified and what was not.
 - [Humanoids Daily on LG's UL 3115 certificate](../../sources/humanoids-daily-lg-ul-3115.md) — UL 3115 as an outline; UL 3300 (secondary).
